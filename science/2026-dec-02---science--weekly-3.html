@@ -424,7 +424,7 @@ const CHAPTERS = {
         answers: ["Sun", "Torch", "Star"],
         explain: "The Sun, a torch and stars give out their own light. The Moon and table do not." },
       { type: "fill", q: "Look at the picture. What is the dark area behind the box called?",
-        pic: SHADOW_SVG, accept: ["shadow"],
+        pic: shadowSvg(), accept: ["shadow"],
         explain: "The box blocks the light, so a shadow is formed behind it." },
       { type: "mcq", q: "Read the passage. Which object is the source of light?",
         passage: "Aman turned on a torch in a dark room. He placed a book in front of the torch. A dark patch appeared on the wall behind the book.",
@@ -486,7 +486,7 @@ function rulerSvg(cm) {
     <rect x="10" y="40" width="280" height="18" fill="#f7e7b5" stroke="#8a6d3b"/>${ticks}</svg>`;
 }
 /* Simple picture: light source, opaque box, and the shadow it makes. */
-const SHADOW_SVG = `<svg viewBox="0 0 320 120" style="max-width:340px;width:100%">
+function shadowSvg() { return `<svg viewBox="0 0 320 120" style="max-width:340px;width:100%">
   <circle cx="30" cy="60" r="20" fill="#ffd54f"/>
   <line x1="55" y1="60" x2="110" y2="60" stroke="#ffb300" stroke-dasharray="4 3"/>
   <rect x="120" y="35" width="40" height="50" fill="#8d6e63"/>
@@ -495,7 +495,12 @@ const SHADOW_SVG = `<svg viewBox="0 0 320 120" style="max-width:340px;width:100%
   <text x="30" y="108" font-size="11" text-anchor="middle" fill="currentColor">Light</text>
   <text x="140" y="108" font-size="11" text-anchor="middle" fill="currentColor">Box</text>
   <text x="255" y="108" font-size="11" text-anchor="middle" fill="currentColor">Shadow</text>
-</svg>`;
+</svg>`; }
+/* Returns the current local date and time in the format a datetime-local input uses. */
+function localNowValue() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
 
 const $ = (id) => document.getElementById(id);
 const norm = (s) => String(s).toLowerCase().trim().replace(/\.$/, "").replace(/\s+/g, " ");
@@ -551,11 +556,19 @@ function buildChapter(key) {
     html += `</div>`;
   });
   html += `<div class="row" style="margin-top:12px">
+      <label for="${key}-when"><b>Date and time of this attempt:</b></label>
+      <input type="datetime-local" id="${key}-when" required aria-required="true">
+    </div>
+    <div class="row" style="margin-top:12px">
       <button data-submit="${key}">Submit answers</button>
+      <button class="secondary" data-save="${key}">Save progress</button>
       <button class="secondary" data-reset="${key}">Clear answers</button>
+      <span class="muted" id="${key}-draft-status" aria-live="polite"></span>
     </div></div>
     <div id="${key}-result"></div>`;
   box.innerHTML = html;
+  $(key + "-when").value = localNowValue();
+  restoreDraft(key);
 }
 
 function getAnswer(key, i, q) {
@@ -632,6 +645,13 @@ function resultItemHtml(it) {
 function submitChapter(key) {
   const ch = CHAPTERS[key];
   const studentName = $("name").value.trim() || "Student";
+  const enteredAt = $(key + "-when").value;
+  if (!enteredAt) {
+    alert("Please enter the date and time before submitting.");
+    $(key + "-when").focus();
+    return;
+  }
+  const whenText = enteredAt.replace("T", " ");
   const items = [];
   let score = 0;
   let graded = 0;
@@ -650,11 +670,12 @@ function submitChapter(key) {
   const pct = total ? Math.round((score / total) * 100) : 0;
   const attempt = {
     id: Date.now(), student: studentName, chapter: key, chapterTitle: ch.title,
-    date: new Date().toISOString(), score, total, pct, items
+    enteredAt, submittedAt: new Date().toISOString(), score, total, pct, items
   };
   const all = loadResults();
   all.push(attempt);
   const saved = saveResults(all);
+  if (saved) { try { localStorage.removeItem(draftKey(key)); } catch (e) {} }
 
   const cheer = pct >= 80 ? "Excellent work! 🌟"
     : pct >= 50 ? "Good effort! Look at the red answers and try again."
@@ -667,6 +688,7 @@ function submitChapter(key) {
   $(key + "-result").innerHTML = `
     <div class="card">
       <h2>Result – ${escapeHtml(studentName)}</h2>
+      <p class="muted">Date and time: <b>${escapeHtml(whenText)}</b></p>
       <div class="score-big">${score} / ${total} (${pct}%)</div>
       <p>${cheer}</p>
       ${ungradedNote}
@@ -704,9 +726,9 @@ function renderHistory() {
     return;
   }
   const rows = [...all].reverse().map((a) => {
-    const d = new Date(a.date);
+    const when = a.enteredAt ? a.enteredAt.replace("T", " ") : new Date(a.date).toLocaleString();
     return `<tr>
-      <td>${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
+      <td>${escapeHtml(when)}</td>
       <td>${escapeHtml(a.student)}</td>
       <td>${escapeHtml(a.chapterTitle)}</td>
       <td><span class="pill">${a.score}/${a.total} (${a.pct}%)</span></td>
@@ -714,7 +736,7 @@ function renderHistory() {
     </tr>`;
   }).join("");
   $("history-table").innerHTML = `<div style="overflow-x:auto"><table>
-    <thead><tr><th>When</th><th>Student</th><th>Chapter</th><th>Score</th><th></th></tr></thead>
+    <thead><tr><th>Date &amp; time entered</th><th>Student</th><th>Chapter</th><th>Score</th><th></th></tr></thead>
     <tbody>${rows}</tbody></table></div>`;
 }
 
@@ -745,6 +767,59 @@ function clearResults() {
   renderHistory();
 }
 
+/* ---------- Draft (progress) save: lets Saanvi leave and come back later ---------- */
+const DRAFT_PREFIX = "saanvi-science-draft-v1-";
+function draftKey(key) { return DRAFT_PREFIX + key; }
+
+function saveDraft(key, announce) {
+  const payload = { savedAt: new Date().toISOString(), answers: CHAPTERS[key].questions.map((q, i) => getAnswer(key, i, q)) };
+  let ok = true;
+  try { localStorage.setItem(draftKey(key), JSON.stringify(payload)); } catch (e) { ok = false; }
+  const status = $(key + "-draft-status");
+  if (status) {
+    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    status.textContent = !ok ? "Could not save progress in this browser."
+      : announce ? `Progress saved at ${time}. You can leave and come back later.`
+      : `Auto-saved at ${time}`;
+  }
+}
+
+function restoreDraft(key) {
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(draftKey(key)) || "null"); } catch (e) { draft = null; }
+  if (!draft || !Array.isArray(draft.answers)) return;
+  CHAPTERS[key].questions.forEach((q, i) => {
+    const v = draft.answers[i];
+    const name = `${key}-q${i}`;
+    if (v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length)) return;
+    switch (q.type) {
+      case "mcq":
+        document.querySelectorAll(`input[name="${name}"]`).forEach((r) => { r.checked = r.value === v; });
+        break;
+      case "multi":
+        document.querySelectorAll(`input[name="${name}"]`).forEach((c) => { c.checked = v.includes(c.value); });
+        break;
+      case "match":
+        v.forEach((val, j) => { const s = $(`${name}-m${j}`); if (s) s.value = val; });
+        break;
+      default:
+        $(name).value = v;
+    }
+  });
+  const status = $(key + "-draft-status");
+  if (status) status.textContent = `Your saved progress from ${new Date(draft.savedAt).toLocaleString()} has been restored.`;
+}
+
+/* Auto-save whenever an answer changes inside a chapter (not the date/time field). */
+function autoSave(e) {
+  const view = e.target.closest && e.target.closest(".view");
+  if (!view) return;
+  const key = view.id.replace("view-", "");
+  if (CHAPTERS[key] && e.target.id !== key + "-when") saveDraft(key, false);
+}
+document.addEventListener("input", autoSave);
+document.addEventListener("change", autoSave);
+
 /* ---------- Navigation & events ---------- */
 function showView(name) {
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("hidden", v.id !== "view-" + name));
@@ -758,6 +833,7 @@ document.addEventListener("click", (e) => {
   if (!t) return;
   if (t.dataset.view) showView(t.dataset.view);
   else if (t.dataset.submit) submitChapter(t.dataset.submit);
+  else if (t.dataset.save) saveDraft(t.dataset.save, true);
   else if (t.dataset.reset) {
     const key = t.dataset.reset;
     document.querySelectorAll(`#view-${key} input, #view-${key} textarea, #view-${key} select`).forEach((el) => {
@@ -765,6 +841,8 @@ document.addEventListener("click", (e) => {
       else el.value = "";
     });
     $(key + "-result").innerHTML = "";
+    try { localStorage.removeItem(draftKey(key)); } catch (e) {}
+    $(key + "-draft-status").textContent = "Answers cleared.";
   }
   else if (t.dataset.viewAttempt) showAttempt(t.dataset.viewAttempt);
 });
