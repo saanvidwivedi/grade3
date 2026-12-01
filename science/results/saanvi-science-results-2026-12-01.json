@@ -1,0 +1,1526 @@
+[
+  {
+    "id": 1796126116742,
+    "student": "Saanvi",
+    "chapter": "ch7",
+    "chapterTitle": "Chapter 7: Measurement",
+    "enteredAt": "2026-01-12T17:25",
+    "submittedAt": "2026-12-01T11:55:16.742Z",
+    "score": 41,
+    "total": 54,
+    "pct": 76,
+    "items": [
+      {
+        "no": 1,
+        "question": "Which unit is used to measure the length of a pencil?",
+        "given": "Centimetre (cm)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Centimetre (cm)",
+        "explain": "A pencil is short, so we measure it in centimetres."
+      },
+      {
+        "no": 2,
+        "question": "Which unit is best for measuring the distance between two cities?",
+        "given": "Kilometre (km)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Kilometre (km)",
+        "explain": "Very long distances are measured in kilometres."
+      },
+      {
+        "no": 3,
+        "question": "1 metre = ___ centimetres.",
+        "given": "1000",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "100",
+        "explain": "1 metre is equal to 100 centimetres."
+      },
+      {
+        "no": 4,
+        "question": "Name an instrument used to measure length.",
+        "given": "measuring tape",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "ruler",
+        "explain": "A ruler (or scale) and a measuring tape are used to measure length."
+      },
+      {
+        "no": 5,
+        "question": "Which unit is used to measure the mass of a bag of rice?",
+        "given": "Kilogram (kg)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Kilogram (kg)",
+        "explain": "Mass is measured in kilograms (kg) and grams (g)."
+      },
+      {
+        "no": 6,
+        "question": "Name an instrument used to measure mass (weight).",
+        "given": "physical balance",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "weighing scale",
+        "explain": "A weighing scale or a balance is used to find the mass of an object."
+      },
+      {
+        "no": 7,
+        "question": "Which unit is used to measure the volume of milk?",
+        "given": "Litre",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Litre",
+        "explain": "Liquids are measured in litres (L) or millilitres (mL)."
+      },
+      {
+        "no": 8,
+        "question": "Which of these is a unit of time?",
+        "given": "Hour",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Hour",
+        "explain": "Time is measured in seconds, minutes and hours."
+      },
+      {
+        "no": 9,
+        "question": "How many seconds are there in 1 minute?",
+        "given": "60",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "60",
+        "explain": "1 minute = 60 seconds."
+      },
+      {
+        "no": 10,
+        "question": "Which instrument is used to measure time?",
+        "given": "Clock",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Clock",
+        "explain": "A clock (or watch, or stopwatch) tells us the time."
+      },
+      {
+        "no": 11,
+        "question": "A measuring cylinder is used to measure the ___ of a liquid.",
+        "given": "volume",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "volume",
+        "explain": "Measuring cylinders show how much space (volume) the liquid takes."
+      },
+      {
+        "no": 12,
+        "question": "Which of these is a non-standard unit of length?",
+        "given": "Hand span",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Hand span",
+        "explain": "A hand span is not the same for everyone, so it is a non-standard unit. Centimetre, metre and kilometre are standard units."
+      },
+      {
+        "no": 13,
+        "question": "Why do we use standard units for measuring?",
+        "given": "So that everyone measures and understands the same way",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "So that everyone measures and understands the same way",
+        "explain": "Standard units give the same result for everyone, anywhere in the world."
+      },
+      {
+        "no": 14,
+        "question": "Which is heavier: 1 kg of cotton or 1 kg of iron?",
+        "given": "Iron",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Both weigh the same",
+        "explain": "1 kg is 1 kg. Both weigh the same, even though iron looks heavier."
+      },
+      {
+        "no": 15,
+        "question": "Which is the most suitable unit to measure the height of a door?",
+        "given": "Centimetre (cm)",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Metre (m)",
+        "explain": "A door is tall, so metres are the best unit."
+      },
+      {
+        "no": 16,
+        "question": "How many metres are there in 1 kilometre?",
+        "given": "100",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "1000",
+        "explain": "1 kilometre = 1000 metres."
+      },
+      {
+        "no": 17,
+        "question": "How many centimetres are there in 2 metres?",
+        "given": "200",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "200",
+        "explain": "1 metre = 100 cm, so 2 metres = 200 cm."
+      },
+      {
+        "no": 18,
+        "question": "Which is the best unit to measure the length of a classroom?",
+        "given": "Metre (m)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Metre (m)",
+        "explain": "A classroom is a few metres long."
+      },
+      {
+        "no": 19,
+        "question": "What does a weighing scale measure?",
+        "given": "Mass (weight)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Mass (weight)",
+        "explain": "A weighing scale tells us how heavy something is, which is its mass."
+      },
+      {
+        "no": 20,
+        "question": "How many grams are there in 1 kilogram?",
+        "given": "1000",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "1000",
+        "explain": "1 kilogram = 1000 grams."
+      },
+      {
+        "no": 21,
+        "question": "Which unit is best for a small amount of mass, like a pinch of salt?",
+        "given": "Gram (g)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Gram (g)",
+        "explain": "Small masses are measured in grams."
+      },
+      {
+        "no": 22,
+        "question": "A bucket holds 10 litres of water. What does the litre measure?",
+        "given": "Volume",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Volume",
+        "explain": "Litres measure how much space a liquid takes up, which is its volume."
+      },
+      {
+        "no": 23,
+        "question": "Which of these is a standard unit of time?",
+        "given": "Second",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Second",
+        "explain": "Seconds are a standard unit of time. The others are not standard units."
+      },
+      {
+        "no": 24,
+        "question": "How many hours are there in one day?",
+        "given": "24",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "24",
+        "explain": "A day has 24 hours."
+      },
+      {
+        "no": 25,
+        "question": "Which tool is best for measuring the length of a curved rope?",
+        "given": "Measuring tape",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Measuring tape",
+        "explain": "A flexible measuring tape can follow a curve."
+      },
+      {
+        "no": 26,
+        "question": "Which of these is NOT a unit of length?",
+        "given": "Kilogram",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Kilogram",
+        "explain": "Kilogram measures mass. Metre, centimetre and kilometre measure length."
+      },
+      {
+        "no": 27,
+        "question": "Which list is in the correct order from smallest unit to largest unit?",
+        "given": "cm, m, km",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "cm, m, km",
+        "explain": "A centimetre is the smallest, then a metre, then a kilometre."
+      },
+      {
+        "no": 28,
+        "question": "Name one non-standard unit of length.",
+        "given": "footspan",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "hand span",
+        "explain": "Hand span, footsteps, pencils and paper clips are non-standard units because they differ from person to person."
+      },
+      {
+        "no": 29,
+        "question": "Which of these would be measured in kilograms?",
+        "given": "The weight of a school bag",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "The weight of a school bag",
+        "explain": "Weight (mass) is measured in kilograms."
+      },
+      {
+        "no": 30,
+        "question": "Which unit of time is longer?",
+        "given": "Minute",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Minute",
+        "explain": "1 minute = 60 seconds, so a minute is longer than a second."
+      },
+      {
+        "no": 31,
+        "question": "Which tool is used to measure the time taken to run a race?",
+        "given": "(not answered)",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Stopwatch",
+        "explain": "A stopwatch starts and stops to measure short times accurately."
+      },
+      {
+        "no": 32,
+        "question": "Write the short symbol for kilogram.",
+        "given": "kg",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "kg",
+        "explain": "The symbol for kilogram is kg."
+      },
+      {
+        "no": 33,
+        "question": "A pencil starts at the 0 mark and ends at the 15 cm mark on a ruler. How long is the pencil?",
+        "given": "15 cm",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "15 cm",
+        "explain": "The length is the distance from 0 to 15, which is 15 cm."
+      },
+      {
+        "no": 34,
+        "question": "Why do we start measuring from the 0 mark on a ruler?",
+        "given": "Because the ruler's measuring starts at 0",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Because the ruler's measuring starts at 0",
+        "explain": "Starting at 0 gives the correct length. Starting at another mark gives a wrong answer."
+      },
+      {
+        "no": 35,
+        "question": "Which unit would you use to measure the mass of a watermelon?",
+        "given": "Kilogram (kg)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Kilogram (kg)",
+        "explain": "A watermelon is heavy, so its mass is measured in kilograms."
+      },
+      {
+        "no": 36,
+        "question": "Spell the word for the process of finding how long, heavy or large something is.",
+        "given": "length,weight",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "measurement",
+        "explain": "Measurement is finding the length, mass, volume or time of something."
+      },
+      {
+        "no": 37,
+        "question": "Spell the word for the amount a container can hold.",
+        "given": "volume",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "capacity",
+        "explain": "Capacity is how much a container can hold, such as 1 litre for a bottle."
+      },
+      {
+        "no": 38,
+        "question": "Spell the word for a tool used to measure or to do a job, such as a ruler or a balance.",
+        "given": "digital balance",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "instrument",
+        "explain": "A ruler, a clock and a balance are all instruments."
+      },
+      {
+        "no": 39,
+        "question": "Spell the full name of the unit written as kg.",
+        "given": "kilogram",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "kilogram",
+        "explain": "kg is short for kilogram."
+      },
+      {
+        "no": 40,
+        "question": "Spell the full name of the unit written as L.",
+        "given": "litres",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "litre",
+        "explain": "L is short for litre."
+      },
+      {
+        "no": 41,
+        "question": "Spell the word for a measure that is the same for everyone, everywhere.",
+        "given": "standard",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "standard",
+        "explain": "Standard units are the same for everyone, such as metre and kilogram."
+      },
+      {
+        "no": 42,
+        "question": "Spell the word for how much space a liquid takes up.",
+        "given": "volume",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "volume",
+        "explain": "Volume is the space a liquid or solid takes up. Litres measure volume."
+      },
+      {
+        "no": 43,
+        "question": "Match each unit with what it measures.",
+        "given": "Metre → Length; Kilogram → Mass; Litre → Volume; Second → Time",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Metre → Length; Kilogram → Mass; Litre → Volume; Second → Time",
+        "explain": "Metre measures length, kilogram measures mass, litre measures volume and second measures time."
+      },
+      {
+        "no": 44,
+        "question": "Which of these are standard units of length?",
+        "given": "Metre, Centimetre, Kilometre",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Metre, Centimetre, Kilometre",
+        "explain": "Metre, centimetre and kilometre are standard units. Hand span and pencil length are not."
+      },
+      {
+        "no": 45,
+        "question": "Write one way a standard unit is different from a non-standard unit.",
+        "given": "standard unit shows the accurate measurement of an object.",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Any answer that includes: everyone, same, fixed, anywhere, all people, universal",
+        "explain": "Standard units are the same for everyone, everywhere. Non-standard units change from person to person."
+      },
+      {
+        "no": 46,
+        "question": "Explain why we need standard units of measurement. Give two examples of standard units.",
+        "given": "we need standard units of measurement so that everyone gets the exact same measurement,no matter who measures the object. ex cm, litre",
+        "correct": false,
+        "ungraded": true,
+        "correctAnswer": "We need standard units so that everyone measures in the same way and gets the same result, wherever they are. Examples: metre (length), kilogram (mass), litre (volume) and second (time).",
+        "explain": "Mention that everyone uses the same units, and give two standard units."
+      },
+      {
+        "no": 47,
+        "question": "1 hour = ___ minutes.",
+        "given": "60",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "60",
+        "explain": "1 hour = 60 minutes."
+      },
+      {
+        "no": 48,
+        "question": "1 litre = ___ millilitres.",
+        "given": "1000",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "1000",
+        "explain": "1 litre = 1000 millilitres (mL)."
+      },
+      {
+        "no": 49,
+        "question": "Which is longer: 1 metre or 90 centimetres? Explain why.",
+        "given": "1m because 1m = 100 cm",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Any answer that includes: 100, 1 metre is longer, metre is longer, 100 cm",
+        "explain": "1 metre = 100 cm, which is more than 90 cm."
+      },
+      {
+        "no": 50,
+        "question": "Read the passage. What did Ria measure on the weighing scale?",
+        "given": "bag of rice",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "mass",
+        "explain": "The scale measured the mass (weight) of the rice: 2 kilograms."
+      },
+      {
+        "no": 51,
+        "question": "Read the passage again. How much water did Ria pour into the jug?",
+        "given": "500 millilitres (mL)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "500 millilitres (mL)",
+        "explain": "The passage says 500 millilitres."
+      },
+      {
+        "no": 52,
+        "question": "Look at the picture. How long is the pencil in centimetres?",
+        "given": "8",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "8",
+        "explain": "The pencil ends at the 8 cm mark."
+      },
+      {
+        "no": 53,
+        "question": "Name the instrument shown in the picture.",
+        "given": "physical balance",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "weighing scale",
+        "explain": "This is a weighing scale. It measures mass."
+      },
+      {
+        "no": 54,
+        "question": "Name two units used to measure time.",
+        "given": "hour,minute",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Any answer that includes: second, minute, hour, day",
+        "explain": "Seconds, minutes and hours are units of time."
+      },
+      {
+        "no": 55,
+        "question": "Which unit should you use to measure the amount of milk in a glass?",
+        "given": "Millilitre (mL)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Millilitre (mL)",
+        "explain": "Small amounts of liquid are measured in millilitres."
+      }
+    ]
+  },
+  {
+    "id": 1796130932673,
+    "student": "Saanvi",
+    "chapter": "ch8",
+    "chapterTitle": "Chapter 8: Light and Sound",
+    "enteredAt": "2026-01-12T18:45",
+    "submittedAt": "2026-12-01T13:15:32.673Z",
+    "score": 40,
+    "total": 53,
+    "pct": 75,
+    "items": [
+      {
+        "no": 1,
+        "question": "Which of these is a natural source of light?",
+        "given": "Sun",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Sun",
+        "explain": "The Sun makes its own light. Tube lights, torches and phones are made by people."
+      },
+      {
+        "no": 2,
+        "question": "Objects that give out their own light are called ___ objects.",
+        "given": "Luminous",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Luminous",
+        "explain": "Luminous objects, like the Sun and a torch, give out their own light."
+      },
+      {
+        "no": 3,
+        "question": "Which of these is a non-luminous object?",
+        "given": "Moon",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Moon",
+        "explain": "The Moon does not make its own light. It shines because it reflects sunlight."
+      },
+      {
+        "no": 4,
+        "question": "A shadow is formed when light is ___ by an object.",
+        "given": "blocked",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "blocked",
+        "explain": "An object blocks the light, so a dark shadow is formed behind it."
+      },
+      {
+        "no": 5,
+        "question": "Name an object that allows light to pass through it completely.",
+        "given": "glass",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "glass",
+        "explain": "Transparent objects, like clear glass, water and air, let light pass through."
+      },
+      {
+        "no": 6,
+        "question": "Which of these is an opaque object?",
+        "given": "Wooden door",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Wooden door",
+        "explain": "Opaque objects, like a wooden door, do not let light pass through."
+      },
+      {
+        "no": 7,
+        "question": "An object that lets only some light pass through (so things behind it look blurred) is called ___.",
+        "given": "paper",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "translucent",
+        "explain": "Translucent objects, like thin paper or frosted glass, let some light through."
+      },
+      {
+        "no": 8,
+        "question": "Light travels in ___ lines.",
+        "given": "(not answered)",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "straight",
+        "explain": "Light always travels in straight lines."
+      },
+      {
+        "no": 9,
+        "question": "Which object is the best reflector of light?",
+        "given": "Mirror",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Mirror",
+        "explain": "A mirror has a smooth, shiny surface that reflects light very well."
+      },
+      {
+        "no": 10,
+        "question": "Sound is produced by ___ of objects.",
+        "given": "strike",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "vibration",
+        "explain": "When an object vibrates (shakes very quickly), it makes a sound."
+      },
+      {
+        "no": 11,
+        "question": "Sound can travel through:",
+        "given": "Solids, liquids and gases",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Solids, liquids and gases",
+        "explain": "Sound can travel through solids, liquids and gases."
+      },
+      {
+        "no": 12,
+        "question": "Which body part do we use to hear sounds?",
+        "given": "Ears",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Ears",
+        "explain": "We hear sounds with our ears."
+      },
+      {
+        "no": 13,
+        "question": "A drum that is beaten very hard makes a ___ sound.",
+        "given": "loud or unplesant",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "loud",
+        "explain": "Hitting harder makes the vibrations bigger, so the sound is loud."
+      },
+      {
+        "no": 14,
+        "question": "Which of these makes a high-pitched sound?",
+        "given": "A whistle",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "A whistle",
+        "explain": "A whistle makes a thin, high-pitched sound. Thunder and roars are low-pitched."
+      },
+      {
+        "no": 15,
+        "question": "An echo is formed when sound ___.",
+        "given": "bounces back from a hard surface",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "bounces back from a hard surface",
+        "explain": "Sound bounces off hard surfaces like walls and hills and comes back to us as an echo."
+      },
+      {
+        "no": 16,
+        "question": "Which of these is an artificial (man-made) source of light?",
+        "given": "Candle",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Candle",
+        "explain": "A candle is made by people. The Sun and stars are natural sources of light."
+      },
+      {
+        "no": 17,
+        "question": "Which of these does NOT give out its own light?",
+        "given": "Table",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Table",
+        "explain": "A table is non-luminous. We see it because light reflects off it."
+      },
+      {
+        "no": 18,
+        "question": "The Sun is a ___ object.",
+        "given": "luminous",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "luminous",
+        "explain": "The Sun gives out its own light, so it is luminous."
+      },
+      {
+        "no": 19,
+        "question": "A shadow is always formed on the side ___ the light source.",
+        "given": "opposite",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "opposite",
+        "explain": "The object blocks the light on the side away from the light source, so the shadow appears there."
+      },
+      {
+        "no": 20,
+        "question": "Which change makes the shadow of an object bigger?",
+        "given": "Moving the object closer to the torch",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Moving the object closer to the torch",
+        "explain": "When the object is closer to the light, it blocks more light and the shadow grows bigger."
+      },
+      {
+        "no": 21,
+        "question": "Which object is transparent?",
+        "given": "Clean glass",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Clean glass",
+        "explain": "Clean glass lets light pass through, so we can see things clearly through it."
+      },
+      {
+        "no": 22,
+        "question": "Frosted glass is an example of a ___ object.",
+        "given": "translucent",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "translucent",
+        "explain": "Frosted glass lets some light through but blurs what is behind it."
+      },
+      {
+        "no": 23,
+        "question": "Which material is best for a bathroom window that lets light in but keeps people from seeing inside?",
+        "given": "Frosted glass",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Frosted glass",
+        "explain": "Frosted glass is translucent. It lets light in but hides what is inside."
+      },
+      {
+        "no": 24,
+        "question": "Which of these is NOT a good reflector of light?",
+        "given": "Black cloth",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Black cloth",
+        "explain": "A dark, dull cloth absorbs most of the light instead of reflecting it."
+      },
+      {
+        "no": 25,
+        "question": "Which travels faster?",
+        "given": "Light",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Light",
+        "explain": "Light travels much faster than sound."
+      },
+      {
+        "no": 26,
+        "question": "In a completely dark room, what can we NOT do?",
+        "given": "See objects",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "See objects",
+        "explain": "We need light to see. Our other senses still work in the dark."
+      },
+      {
+        "no": 27,
+        "question": "Which of these is a source of sound?",
+        "given": "Ringing bell",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Ringing bell",
+        "explain": "A ringing bell vibrates and makes sound. The others stay still and silent."
+      },
+      {
+        "no": 28,
+        "question": "A sound made by a vibrating object reaches our ears through the ___.",
+        "given": "(not answered)",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "air",
+        "explain": "Sound travels through air (a medium) to reach our ears."
+      },
+      {
+        "no": 29,
+        "question": "Which sound is called music?",
+        "given": "A violin playing a tune",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "A violin playing a tune",
+        "explain": "Music is a pleasant sound made in a regular, organised way."
+      },
+      {
+        "no": 30,
+        "question": "Which sound has a LOW pitch?",
+        "given": "A mosquito's buzz",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Thunder",
+        "explain": "Thunder is a deep, low-pitched sound. Whistles, buzzes and squeaks are high-pitched."
+      },
+      {
+        "no": 31,
+        "question": "What do we call the sound that is repeated back to us by a wall or a hill?",
+        "given": "echo",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "echo",
+        "explain": "A repeated sound that bounces back is called an echo."
+      },
+      {
+        "no": 32,
+        "question": "Why can we usually NOT hear an echo in an open field?",
+        "given": "There is no hard surface to reflect the sound",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "There is no hard surface to reflect the sound",
+        "explain": "Echoes need a hard surface, such as a wall or a hill, to bounce the sound back."
+      },
+      {
+        "no": 33,
+        "question": "What does sound need in order to travel?",
+        "given": "A medium such as air, water or a solid",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "A medium such as air, water or a solid",
+        "explain": "Sound needs a medium to travel through. It cannot travel through empty space."
+      },
+      {
+        "no": 34,
+        "question": "Which of these can block sound?",
+        "given": "A thick wall",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "A thick wall",
+        "explain": "Thick walls absorb and block much of the sound from outside."
+      },
+      {
+        "no": 35,
+        "question": "Which is a good way to protect your ears from very loud sounds?",
+        "given": "Keep the volume low",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Keep the volume low",
+        "explain": "Loud sounds can harm our ears, so keep the volume low."
+      },
+      {
+        "no": 36,
+        "question": "Spell the word for objects that give out their own light.",
+        "given": "luminous",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "luminous",
+        "explain": "Luminous objects, like the Sun and a torch, make their own light."
+      },
+      {
+        "no": 37,
+        "question": "Spell the word for the bouncing back of light from a shiny surface.",
+        "given": "mirror",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "reflection",
+        "explain": "A mirror shows reflection because it sends light back to our eyes."
+      },
+      {
+        "no": 38,
+        "question": "Spell the word for the dark shape formed when light is blocked.",
+        "given": "shadow",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "shadow",
+        "explain": "A shadow is formed when an object blocks light."
+      },
+      {
+        "no": 39,
+        "question": "Spell the word that means relating to the sky or outer space.",
+        "given": "celestial",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "celestial",
+        "explain": "The Sun, the Moon and stars are celestial objects."
+      },
+      {
+        "no": 40,
+        "question": "Spell the word for the quick back-and-forth movement that makes sound.",
+        "given": "ossilation",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "vibration",
+        "explain": "Sound is produced by vibrations."
+      },
+      {
+        "no": 41,
+        "question": "Spell the word for a sound that is repeated back by a hard surface.",
+        "given": "echo",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "echo",
+        "explain": "An echo is sound bouncing back from a wall or hill."
+      },
+      {
+        "no": 42,
+        "question": "Spell the word for objects that do not let any light pass through.",
+        "given": "opque",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "opaque",
+        "explain": "A wooden door is opaque."
+      },
+      {
+        "no": 43,
+        "question": "Match each word with its meaning.",
+        "given": "Transparent → Lets all light pass through; Translucent → Lets some light pass through; Opaque → Lets no light pass through",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Transparent → Lets all light pass through; Translucent → Lets some light pass through; Opaque → Lets no light pass through",
+        "explain": "Transparent lets all light through, translucent lets some through and opaque lets none through."
+      },
+      {
+        "no": 44,
+        "question": "Which of these are luminous (they give out their own light)?",
+        "given": "Sun, Moon, Torch, Star",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Sun, Torch, Star",
+        "explain": "The Sun, a torch and stars give out their own light. The Moon and table do not."
+      },
+      {
+        "no": 45,
+        "question": "Look at the picture. What is the dark area behind the box called?",
+        "given": "shadow",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "shadow",
+        "explain": "The box blocks the light, so a shadow is formed behind it."
+      },
+      {
+        "no": 46,
+        "question": "Read the passage. Which object is the source of light?",
+        "given": "Torch",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Torch",
+        "explain": "The torch gives out light, so it is the source of light."
+      },
+      {
+        "no": 47,
+        "question": "Read the passage. Why did the dark patch appear on the wall?",
+        "given": "he placed a book in front of the torch",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Any answer that includes: block, stop, obstruct",
+        "explain": "The book blocked the light from the torch, so a shadow (dark patch) was formed."
+      },
+      {
+        "no": 48,
+        "question": "Name one object that makes a sound when it is struck or shaken.",
+        "given": "rubber band",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Any answer that includes: bell, drum, guitar, violin, tabla, clap, rattle, tambourine",
+        "explain": "Bells, drums and guitars make sound when they vibrate."
+      },
+      {
+        "no": 49,
+        "question": "Describe how sound is produced and how it reaches your ears.",
+        "given": "when it is struck or shaken",
+        "correct": false,
+        "ungraded": true,
+        "correctAnswer": "Sound is produced when an object vibrates. The vibrations travel through a medium such as air as sound waves. When the waves reach our ears, they make the eardrum vibrate, and we hear the sound.",
+        "explain": "Mention vibration, a medium such as air, and the ear."
+      },
+      {
+        "no": 50,
+        "question": "Light travels much faster than ___.",
+        "given": "sound",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "sound",
+        "explain": "Light is much faster than sound."
+      },
+      {
+        "no": 51,
+        "question": "Which of these shows reflection of light?",
+        "given": "A mirror sending back a torch beam",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "A mirror sending back a torch beam",
+        "explain": "A mirror reflects light back, which is reflection."
+      },
+      {
+        "no": 52,
+        "question": "Look at the picture. Name this object. It makes a sound when it is struck.",
+        "given": "bell",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "bell",
+        "explain": "This is a bell. Striking it makes it vibrate and produce sound."
+      },
+      {
+        "no": 53,
+        "question": "Which of these can sound travel through?",
+        "given": "All of the above",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "All of the above",
+        "explain": "Sound can travel through air, water and wood."
+      },
+      {
+        "no": 54,
+        "question": "Spell the word for how loud or soft a sound is.",
+        "given": "pleasent",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "volume",
+        "explain": "Volume is how loud or soft a sound is."
+      },
+      {
+        "no": 55,
+        "question": "Explain the difference between transparent, translucent and opaque objects. Give one example of each.",
+        "given": "(not answered)",
+        "correct": false,
+        "ungraded": true,
+        "correctAnswer": "A transparent object lets all light pass through, for example clear glass. A translucent object lets some light pass through and blurs what is behind it, for example frosted glass or thin paper. An opaque object lets no light pass through, for example a wooden door.",
+        "explain": "Use the meaning of each word and one example for each."
+      }
+    ]
+  },
+  {
+    "id": 1796130999798,
+    "student": "Saanvi",
+    "chapter": "ch7",
+    "chapterTitle": "Chapter 7: Measurement",
+    "enteredAt": "2026-12-01T17:30",
+    "submittedAt": "2026-12-01T13:16:39.798Z",
+    "score": 42,
+    "total": 54,
+    "pct": 78,
+    "items": [
+      {
+        "no": 1,
+        "question": "Which unit is used to measure the length of a pencil?",
+        "given": "Centimetre (cm)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Centimetre (cm)",
+        "explain": "A pencil is short, so we measure it in centimetres."
+      },
+      {
+        "no": 2,
+        "question": "Which unit is best for measuring the distance between two cities?",
+        "given": "Kilometre (km)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Kilometre (km)",
+        "explain": "Very long distances are measured in kilometres."
+      },
+      {
+        "no": 3,
+        "question": "1 metre = ___ centimetres.",
+        "given": "1000",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "100",
+        "explain": "1 metre is equal to 100 centimetres."
+      },
+      {
+        "no": 4,
+        "question": "Name an instrument used to measure length.",
+        "given": "measuring tape",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "ruler",
+        "explain": "A ruler (or scale) and a measuring tape are used to measure length."
+      },
+      {
+        "no": 5,
+        "question": "Which unit is used to measure the mass of a bag of rice?",
+        "given": "Kilogram (kg)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Kilogram (kg)",
+        "explain": "Mass is measured in kilograms (kg) and grams (g)."
+      },
+      {
+        "no": 6,
+        "question": "Name an instrument used to measure mass (weight).",
+        "given": "physical balance",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "weighing scale",
+        "explain": "A weighing scale or a balance is used to find the mass of an object."
+      },
+      {
+        "no": 7,
+        "question": "Which unit is used to measure the volume of milk?",
+        "given": "Litre",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Litre",
+        "explain": "Liquids are measured in litres (L) or millilitres (mL)."
+      },
+      {
+        "no": 8,
+        "question": "Which of these is a unit of time?",
+        "given": "Hour",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Hour",
+        "explain": "Time is measured in seconds, minutes and hours."
+      },
+      {
+        "no": 9,
+        "question": "How many seconds are there in 1 minute?",
+        "given": "60",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "60",
+        "explain": "1 minute = 60 seconds."
+      },
+      {
+        "no": 10,
+        "question": "Which instrument is used to measure time?",
+        "given": "Clock",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Clock",
+        "explain": "A clock (or watch, or stopwatch) tells us the time."
+      },
+      {
+        "no": 11,
+        "question": "A measuring cylinder is used to measure the ___ of a liquid.",
+        "given": "volume",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "volume",
+        "explain": "Measuring cylinders show how much space (volume) the liquid takes."
+      },
+      {
+        "no": 12,
+        "question": "Which of these is a non-standard unit of length?",
+        "given": "Hand span",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Hand span",
+        "explain": "A hand span is not the same for everyone, so it is a non-standard unit. Centimetre, metre and kilometre are standard units."
+      },
+      {
+        "no": 13,
+        "question": "Why do we use standard units for measuring?",
+        "given": "So that everyone measures and understands the same way",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "So that everyone measures and understands the same way",
+        "explain": "Standard units give the same result for everyone, anywhere in the world."
+      },
+      {
+        "no": 14,
+        "question": "Which is heavier: 1 kg of cotton or 1 kg of iron?",
+        "given": "Iron",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Both weigh the same",
+        "explain": "1 kg is 1 kg. Both weigh the same, even though iron looks heavier."
+      },
+      {
+        "no": 15,
+        "question": "Which is the most suitable unit to measure the height of a door?",
+        "given": "Centimetre (cm)",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Metre (m)",
+        "explain": "A door is tall, so metres are the best unit."
+      },
+      {
+        "no": 16,
+        "question": "How many metres are there in 1 kilometre?",
+        "given": "100",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "1000",
+        "explain": "1 kilometre = 1000 metres."
+      },
+      {
+        "no": 17,
+        "question": "How many centimetres are there in 2 metres?",
+        "given": "200",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "200",
+        "explain": "1 metre = 100 cm, so 2 metres = 200 cm."
+      },
+      {
+        "no": 18,
+        "question": "Which is the best unit to measure the length of a classroom?",
+        "given": "Metre (m)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Metre (m)",
+        "explain": "A classroom is a few metres long."
+      },
+      {
+        "no": 19,
+        "question": "What does a weighing scale measure?",
+        "given": "Mass (weight)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Mass (weight)",
+        "explain": "A weighing scale tells us how heavy something is, which is its mass."
+      },
+      {
+        "no": 20,
+        "question": "How many grams are there in 1 kilogram?",
+        "given": "1000",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "1000",
+        "explain": "1 kilogram = 1000 grams."
+      },
+      {
+        "no": 21,
+        "question": "Which unit is best for a small amount of mass, like a pinch of salt?",
+        "given": "Gram (g)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Gram (g)",
+        "explain": "Small masses are measured in grams."
+      },
+      {
+        "no": 22,
+        "question": "A bucket holds 10 litres of water. What does the litre measure?",
+        "given": "Volume",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Volume",
+        "explain": "Litres measure how much space a liquid takes up, which is its volume."
+      },
+      {
+        "no": 23,
+        "question": "Which of these is a standard unit of time?",
+        "given": "Second",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Second",
+        "explain": "Seconds are a standard unit of time. The others are not standard units."
+      },
+      {
+        "no": 24,
+        "question": "How many hours are there in one day?",
+        "given": "24",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "24",
+        "explain": "A day has 24 hours."
+      },
+      {
+        "no": 25,
+        "question": "Which tool is best for measuring the length of a curved rope?",
+        "given": "Measuring tape",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Measuring tape",
+        "explain": "A flexible measuring tape can follow a curve."
+      },
+      {
+        "no": 26,
+        "question": "Which of these is NOT a unit of length?",
+        "given": "Kilogram",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Kilogram",
+        "explain": "Kilogram measures mass. Metre, centimetre and kilometre measure length."
+      },
+      {
+        "no": 27,
+        "question": "Which list is in the correct order from smallest unit to largest unit?",
+        "given": "cm, m, km",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "cm, m, km",
+        "explain": "A centimetre is the smallest, then a metre, then a kilometre."
+      },
+      {
+        "no": 28,
+        "question": "Name one non-standard unit of length.",
+        "given": "footspan",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "hand span",
+        "explain": "Hand span, footsteps, pencils and paper clips are non-standard units because they differ from person to person."
+      },
+      {
+        "no": 29,
+        "question": "Which of these would be measured in kilograms?",
+        "given": "The weight of a school bag",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "The weight of a school bag",
+        "explain": "Weight (mass) is measured in kilograms."
+      },
+      {
+        "no": 30,
+        "question": "Which unit of time is longer?",
+        "given": "Minute",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Minute",
+        "explain": "1 minute = 60 seconds, so a minute is longer than a second."
+      },
+      {
+        "no": 31,
+        "question": "Which tool is used to measure the time taken to run a race?",
+        "given": "Stopwatch",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Stopwatch",
+        "explain": "A stopwatch starts and stops to measure short times accurately."
+      },
+      {
+        "no": 32,
+        "question": "Write the short symbol for kilogram.",
+        "given": "kg",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "kg",
+        "explain": "The symbol for kilogram is kg."
+      },
+      {
+        "no": 33,
+        "question": "A pencil starts at the 0 mark and ends at the 15 cm mark on a ruler. How long is the pencil?",
+        "given": "15 cm",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "15 cm",
+        "explain": "The length is the distance from 0 to 15, which is 15 cm."
+      },
+      {
+        "no": 34,
+        "question": "Why do we start measuring from the 0 mark on a ruler?",
+        "given": "Because the ruler's measuring starts at 0",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Because the ruler's measuring starts at 0",
+        "explain": "Starting at 0 gives the correct length. Starting at another mark gives a wrong answer."
+      },
+      {
+        "no": 35,
+        "question": "Which unit would you use to measure the mass of a watermelon?",
+        "given": "Kilogram (kg)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Kilogram (kg)",
+        "explain": "A watermelon is heavy, so its mass is measured in kilograms."
+      },
+      {
+        "no": 36,
+        "question": "Spell the word for the process of finding how long, heavy or large something is.",
+        "given": "length,weight",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "measurement",
+        "explain": "Measurement is finding the length, mass, volume or time of something."
+      },
+      {
+        "no": 37,
+        "question": "Spell the word for the amount a container can hold.",
+        "given": "volume",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "capacity",
+        "explain": "Capacity is how much a container can hold, such as 1 litre for a bottle."
+      },
+      {
+        "no": 38,
+        "question": "Spell the word for a tool used to measure or to do a job, such as a ruler or a balance.",
+        "given": "digital balance",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "instrument",
+        "explain": "A ruler, a clock and a balance are all instruments."
+      },
+      {
+        "no": 39,
+        "question": "Spell the full name of the unit written as kg.",
+        "given": "kilogram",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "kilogram",
+        "explain": "kg is short for kilogram."
+      },
+      {
+        "no": 40,
+        "question": "Spell the full name of the unit written as L.",
+        "given": "litres",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "litre",
+        "explain": "L is short for litre."
+      },
+      {
+        "no": 41,
+        "question": "Spell the word for a measure that is the same for everyone, everywhere.",
+        "given": "standard",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "standard",
+        "explain": "Standard units are the same for everyone, such as metre and kilogram."
+      },
+      {
+        "no": 42,
+        "question": "Spell the word for how much space a liquid takes up.",
+        "given": "volume",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "volume",
+        "explain": "Volume is the space a liquid or solid takes up. Litres measure volume."
+      },
+      {
+        "no": 43,
+        "question": "Match each unit with what it measures.",
+        "given": "Metre → Length; Kilogram → Mass; Litre → Volume; Second → Time",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Metre → Length; Kilogram → Mass; Litre → Volume; Second → Time",
+        "explain": "Metre measures length, kilogram measures mass, litre measures volume and second measures time."
+      },
+      {
+        "no": 44,
+        "question": "Which of these are standard units of length?",
+        "given": "Metre, Centimetre, Kilometre",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Metre, Centimetre, Kilometre",
+        "explain": "Metre, centimetre and kilometre are standard units. Hand span and pencil length are not."
+      },
+      {
+        "no": 45,
+        "question": "Write one way a standard unit is different from a non-standard unit.",
+        "given": "standard unit shows the accurate measurement of an object.",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "Any answer that includes: everyone, same, fixed, anywhere, all people, universal",
+        "explain": "Standard units are the same for everyone, everywhere. Non-standard units change from person to person."
+      },
+      {
+        "no": 46,
+        "question": "Explain why we need standard units of measurement. Give two examples of standard units.",
+        "given": "we need standard units of measurement so that everyone gets the exact same measurement,no matter who measures the object. ex cm, litre",
+        "correct": false,
+        "ungraded": true,
+        "correctAnswer": "We need standard units so that everyone measures in the same way and gets the same result, wherever they are. Examples: metre (length), kilogram (mass), litre (volume) and second (time).",
+        "explain": "Mention that everyone uses the same units, and give two standard units."
+      },
+      {
+        "no": 47,
+        "question": "1 hour = ___ minutes.",
+        "given": "60",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "60",
+        "explain": "1 hour = 60 minutes."
+      },
+      {
+        "no": 48,
+        "question": "1 litre = ___ millilitres.",
+        "given": "1000",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "1000",
+        "explain": "1 litre = 1000 millilitres (mL)."
+      },
+      {
+        "no": 49,
+        "question": "Which is longer: 1 metre or 90 centimetres? Explain why.",
+        "given": "1m because 1m = 100 cm",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Any answer that includes: 100, 1 metre is longer, metre is longer, 100 cm",
+        "explain": "1 metre = 100 cm, which is more than 90 cm."
+      },
+      {
+        "no": 50,
+        "question": "Read the passage. What did Ria measure on the weighing scale?",
+        "given": "bag of rice",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "mass",
+        "explain": "The scale measured the mass (weight) of the rice: 2 kilograms."
+      },
+      {
+        "no": 51,
+        "question": "Read the passage again. How much water did Ria pour into the jug?",
+        "given": "500 millilitres (mL)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "500 millilitres (mL)",
+        "explain": "The passage says 500 millilitres."
+      },
+      {
+        "no": 52,
+        "question": "Look at the picture. How long is the pencil in centimetres?",
+        "given": "8",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "8",
+        "explain": "The pencil ends at the 8 cm mark."
+      },
+      {
+        "no": 53,
+        "question": "Name the instrument shown in the picture.",
+        "given": "physical balance",
+        "correct": false,
+        "ungraded": false,
+        "correctAnswer": "weighing scale",
+        "explain": "This is a weighing scale. It measures mass."
+      },
+      {
+        "no": 54,
+        "question": "Name two units used to measure time.",
+        "given": "hour,minute",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Any answer that includes: second, minute, hour, day",
+        "explain": "Seconds, minutes and hours are units of time."
+      },
+      {
+        "no": 55,
+        "question": "Which unit should you use to measure the amount of milk in a glass?",
+        "given": "Millilitre (mL)",
+        "correct": true,
+        "ungraded": false,
+        "correctAnswer": "Millilitre (mL)",
+        "explain": "Small amounts of liquid are measured in millilitres."
+      }
+    ]
+  }
+]
