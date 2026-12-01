@@ -60,7 +60,19 @@
           background: var(--line); }
   .good { color: var(--ok); font-weight: 600; }
   .bad { color: var(--bad); font-weight: 600; }
-  @media (max-width: 480px) { main { padding: 12px; } .card { padding: 12px; } }
+  textarea { font: inherit; width: 100%; max-width: 560px; padding: 10px; border: 1px solid var(--line);
+             border-radius: 8px; background: var(--card); color: var(--ink); }
+  select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); max-width: 100%; }
+  .mrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .mrow > span { min-width: 150px; font-weight: 600; }
+  .passage { background: var(--bg); border-left: 4px solid var(--brand); padding: 10px 12px;
+             border-radius: 8px; margin: 10px 0; }
+  .passage p { margin: 4px 0 0; }
+  .pic { margin: 8px 0; padding: 8px; background: var(--bg); border-radius: 8px; text-align: center; }
+  .emoji { font-size: 72px; line-height: 1.1; }
+  .result-item.neutral { border-left: 5px solid var(--brand); }
+  @media (max-width: 480px) { main { padding: 12px; } .card { padding: 12px; } .mrow > span { min-width: 100%; } }
 </style>
 </head>
 <body>
@@ -218,7 +230,65 @@ const CHAPTERS = {
         answer: "Because the ruler's measuring starts at 0", explain: "Starting at 0 gives the correct length. Starting at another mark gives a wrong answer." },
       { type: "mcq", q: "Which unit would you use to measure the mass of a watermelon?",
         options: ["Kilogram (kg)", "Metre (m)", "Litre (L)", "Hour (h)"],
-        answer: "Kilogram (kg)", explain: "A watermelon is heavy, so its mass is measured in kilograms." }
+        answer: "Kilogram (kg)", explain: "A watermelon is heavy, so its mass is measured in kilograms." },
+
+      /* ---- Part B: spelling, relationships, matching, pictures, passages, short and long answers ---- */
+      { type: "fill", q: "Spell the word for the process of finding how long, heavy or large something is.",
+        accept: ["measurement"], explain: "Measurement is finding the length, mass, volume or time of something." },
+      { type: "fill", q: "Spell the word for the amount a container can hold.",
+        accept: ["capacity"], explain: "Capacity is how much a container can hold, such as 1 litre for a bottle." },
+      { type: "fill", q: "Spell the word for a tool used to measure or to do a job, such as a ruler or a balance.",
+        accept: ["instrument"], explain: "A ruler, a clock and a balance are all instruments." },
+      { type: "fill", q: "Spell the full name of the unit written as kg.",
+        accept: ["kilogram"], explain: "kg is short for kilogram." },
+      { type: "fill", q: "Spell the full name of the unit written as L.",
+        accept: ["litre", "liter"], explain: "L is short for litre." },
+      { type: "fill", q: "Spell the word for a measure that is the same for everyone, everywhere.",
+        accept: ["standard"], explain: "Standard units are the same for everyone, such as metre and kilogram." },
+      { type: "fill", q: "Spell the word for how much space a liquid takes up.",
+        accept: ["volume"], explain: "Volume is the space a liquid or solid takes up. Litres measure volume." },
+      { type: "match", q: "Match each unit with what it measures.",
+        pairs: [["Metre", "Length"], ["Kilogram", "Mass"], ["Litre", "Volume"], ["Second", "Time"]],
+        rights: ["Volume", "Time", "Length", "Mass"],
+        explain: "Metre measures length, kilogram measures mass, litre measures volume and second measures time." },
+      { type: "multi", q: "Which of these are standard units of length?",
+        options: ["Metre", "Hand span", "Centimetre", "Pencil length", "Kilometre"],
+        answers: ["Metre", "Centimetre", "Kilometre"],
+        explain: "Metre, centimetre and kilometre are standard units. Hand span and pencil length are not." },
+      { type: "short", q: "Write one way a standard unit is different from a non-standard unit.",
+        keywords: ["everyone", "same", "fixed", "anywhere", "all people", "universal"],
+        explain: "Standard units are the same for everyone, everywhere. Non-standard units change from person to person." },
+      { type: "long", q: "Explain why we need standard units of measurement. Give two examples of standard units.",
+        model: "We need standard units so that everyone measures in the same way and gets the same result, wherever they are. Examples: metre (length), kilogram (mass), litre (volume) and second (time).",
+        explain: "Mention that everyone uses the same units, and give two standard units." },
+      { type: "fill", q: "1 hour = ___ minutes.",
+        accept: ["60", "sixty"], explain: "1 hour = 60 minutes." },
+      { type: "fill", q: "1 litre = ___ millilitres.",
+        accept: ["1000", "1,000", "thousand"], explain: "1 litre = 1000 millilitres (mL)." },
+      { type: "short", q: "Which is longer: 1 metre or 90 centimetres? Explain why.",
+        keywords: ["100", "1 metre is longer", "metre is longer", "100 cm"],
+        explain: "1 metre = 100 cm, which is more than 90 cm." },
+      { type: "fill", q: "Read the passage. What did Ria measure on the weighing scale?",
+        passage: "Ria measured her bag of rice on a weighing scale. It showed 2 kilograms. Then she measured her pencil with a ruler. The pencil was 15 centimetres long. Finally, she poured 500 millilitres of water into a jug.",
+        accept: ["mass", "weight", "mass of the rice", "weight of the rice", "rice", "bag of rice", "2 kilograms", "2 kg"],
+        explain: "The scale measured the mass (weight) of the rice: 2 kilograms." },
+      { type: "mcq", q: "Read the passage again. How much water did Ria pour into the jug?",
+        passage: "Ria measured her bag of rice on a weighing scale. It showed 2 kilograms. Then she measured her pencil with a ruler. The pencil was 15 centimetres long. Finally, she poured 500 millilitres of water into a jug.",
+        options: ["500 millilitres (mL)", "500 litres (L)", "5 litres (L)", "50 millilitres (mL)"],
+        answer: "500 millilitres (mL)", explain: "The passage says 500 millilitres." },
+      { type: "fill", q: "Look at the picture. How long is the pencil in centimetres?",
+        pic: rulerSvg(8), accept: ["8", "8 cm", "eight", "eight centimetres"],
+        explain: "The pencil ends at the 8 cm mark." },
+      { type: "fill", q: "Name the instrument shown in the picture.",
+        pic: '<div class="emoji">⚖️</div>',
+        accept: ["weighing scale", "balance", "weighing machine", "scale", "spring balance", "weighing balance"],
+        explain: "This is a weighing scale. It measures mass." },
+      { type: "short", q: "Name two units used to measure time.",
+        keywords: ["second", "minute", "hour", "day"],
+        explain: "Seconds, minutes and hours are units of time." },
+      { type: "mcq", q: "Which unit should you use to measure the amount of milk in a glass?",
+        options: ["Millilitre (mL)", "Kilogram (kg)", "Kilometre (km)", "Hour (h)"],
+        answer: "Millilitre (mL)", explain: "Small amounts of liquid are measured in millilitres." }
     ]
   },
   ch8: {
@@ -328,7 +398,65 @@ const CHAPTERS = {
         answer: "A thick wall", explain: "Thick walls absorb and block much of the sound from outside." },
       { type: "mcq", q: "Which is a good way to protect your ears from very loud sounds?",
         options: ["Keep the volume low", "Put your ears close to the speaker", "Shout to be heard", "Play music all night"],
-        answer: "Keep the volume low", explain: "Loud sounds can harm our ears, so keep the volume low." }
+        answer: "Keep the volume low", explain: "Loud sounds can harm our ears, so keep the volume low." },
+
+      /* ---- Part B: spelling, relationships, matching, pictures, passages, short and long answers ---- */
+      { type: "fill", q: "Spell the word for objects that give out their own light.",
+        accept: ["luminous"], explain: "Luminous objects, like the Sun and a torch, make their own light." },
+      { type: "fill", q: "Spell the word for the bouncing back of light from a shiny surface.",
+        accept: ["reflection"], explain: "A mirror shows reflection because it sends light back to our eyes." },
+      { type: "fill", q: "Spell the word for the dark shape formed when light is blocked.",
+        accept: ["shadow"], explain: "A shadow is formed when an object blocks light." },
+      { type: "fill", q: "Spell the word that means relating to the sky or outer space.",
+        accept: ["celestial"], explain: "The Sun, the Moon and stars are celestial objects." },
+      { type: "fill", q: "Spell the word for the quick back-and-forth movement that makes sound.",
+        accept: ["vibration"], explain: "Sound is produced by vibrations." },
+      { type: "fill", q: "Spell the word for a sound that is repeated back by a hard surface.",
+        accept: ["echo"], explain: "An echo is sound bouncing back from a wall or hill." },
+      { type: "fill", q: "Spell the word for objects that do not let any light pass through.",
+        accept: ["opaque"], explain: "A wooden door is opaque." },
+      { type: "match", q: "Match each word with its meaning.",
+        pairs: [["Transparent", "Lets all light pass through"], ["Translucent", "Lets some light pass through"], ["Opaque", "Lets no light pass through"]],
+        rights: ["Lets no light pass through", "Lets all light pass through", "Lets some light pass through"],
+        explain: "Transparent lets all light through, translucent lets some through and opaque lets none through." },
+      { type: "multi", q: "Which of these are luminous (they give out their own light)?",
+        options: ["Sun", "Moon", "Torch", "Table", "Star"],
+        answers: ["Sun", "Torch", "Star"],
+        explain: "The Sun, a torch and stars give out their own light. The Moon and table do not." },
+      { type: "fill", q: "Look at the picture. What is the dark area behind the box called?",
+        pic: SHADOW_SVG, accept: ["shadow"],
+        explain: "The box blocks the light, so a shadow is formed behind it." },
+      { type: "mcq", q: "Read the passage. Which object is the source of light?",
+        passage: "Aman turned on a torch in a dark room. He placed a book in front of the torch. A dark patch appeared on the wall behind the book.",
+        options: ["Book", "Wall", "Torch", "Dark patch"],
+        answer: "Torch", explain: "The torch gives out light, so it is the source of light." },
+      { type: "short", q: "Read the passage. Why did the dark patch appear on the wall?",
+        passage: "Aman turned on a torch in a dark room. He placed a book in front of the torch. A dark patch appeared on the wall behind the book.",
+        keywords: ["block", "stop", "obstruct"],
+        explain: "The book blocked the light from the torch, so a shadow (dark patch) was formed." },
+      { type: "short", q: "Name one object that makes a sound when it is struck or shaken.",
+        keywords: ["bell", "drum", "guitar", "violin", "tabla", "clap", "rattle", "tambourine"],
+        explain: "Bells, drums and guitars make sound when they vibrate." },
+      { type: "long", q: "Describe how sound is produced and how it reaches your ears.",
+        model: "Sound is produced when an object vibrates. The vibrations travel through a medium such as air as sound waves. When the waves reach our ears, they make the eardrum vibrate, and we hear the sound.",
+        explain: "Mention vibration, a medium such as air, and the ear." },
+      { type: "fill", q: "Light travels much faster than ___.",
+        accept: ["sound"], explain: "Light is much faster than sound." },
+      { type: "mcq", q: "Which of these shows reflection of light?",
+        options: ["A shadow on the wall", "A mirror sending back a torch beam", "A glass window letting light in", "A dark room"],
+        answer: "A mirror sending back a torch beam", explain: "A mirror reflects light back, which is reflection." },
+      { type: "fill", q: "Look at the picture. Name this object. It makes a sound when it is struck.",
+        pic: '<div class="emoji">🔔</div>',
+        accept: ["bell", "hand bell", "school bell", "temple bell"],
+        explain: "This is a bell. Striking it makes it vibrate and produce sound." },
+      { type: "mcq", q: "Which of these can sound travel through?",
+        options: ["Only air", "Water", "Wood", "All of the above"],
+        answer: "All of the above", explain: "Sound can travel through air, water and wood." },
+      { type: "fill", q: "Spell the word for how loud or soft a sound is.",
+        accept: ["volume"], explain: "Volume is how loud or soft a sound is." },
+      { type: "long", q: "Explain the difference between transparent, translucent and opaque objects. Give one example of each.",
+        model: "A transparent object lets all light pass through, for example clear glass. A translucent object lets some light pass through and blurs what is behind it, for example frosted glass or thin paper. An opaque object lets no light pass through, for example a wooden door.",
+        explain: "Use the meaning of each word and one example for each." }
     ]
   }
 };
@@ -345,6 +473,30 @@ function saveResults(list) {
 }
 
 /* ---------- Helpers ---------- */
+/* Draws a ruler (0-10 cm) with a yellow pencil of the given length in cm. */
+function rulerSvg(cm) {
+  let ticks = "";
+  for (let i = 0; i <= 10; i++) {
+    const x = 10 + i * 28;
+    ticks += `<line x1="${x}" y1="40" x2="${x}" y2="58" stroke="#8a6d3b"/>` +
+             `<text x="${x}" y="72" font-size="11" text-anchor="middle" fill="currentColor">${i}</text>`;
+  }
+  return `<svg viewBox="0 0 320 84" style="max-width:340px;width:100%">
+    <rect x="10" y="8" width="${cm * 28}" height="16" rx="3" fill="#ffd54f" stroke="#8a6d3b"/>
+    <rect x="10" y="40" width="280" height="18" fill="#f7e7b5" stroke="#8a6d3b"/>${ticks}</svg>`;
+}
+/* Simple picture: light source, opaque box, and the shadow it makes. */
+const SHADOW_SVG = `<svg viewBox="0 0 320 120" style="max-width:340px;width:100%">
+  <circle cx="30" cy="60" r="20" fill="#ffd54f"/>
+  <line x1="55" y1="60" x2="110" y2="60" stroke="#ffb300" stroke-dasharray="4 3"/>
+  <rect x="120" y="35" width="40" height="50" fill="#8d6e63"/>
+  <line x1="165" y1="60" x2="230" y2="60" stroke="#ffb300" stroke-dasharray="4 3"/>
+  <rect x="230" y="35" width="50" height="50" fill="#424242" opacity="0.8"/>
+  <text x="30" y="108" font-size="11" text-anchor="middle" fill="currentColor">Light</text>
+  <text x="140" y="108" font-size="11" text-anchor="middle" fill="currentColor">Box</text>
+  <text x="255" y="108" font-size="11" text-anchor="middle" fill="currentColor">Shadow</text>
+</svg>`;
+
 const $ = (id) => document.getElementById(id);
 const norm = (s) => String(s).toLowerCase().trim().replace(/\.$/, "").replace(/\s+/g, " ");
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) =>
@@ -356,14 +508,45 @@ function buildChapter(key) {
   const box = $("view-" + key);
   let html = `<div class="card"><h2>${ch.title}</h2>
     <p class="muted">Answer every question, then press <b>Submit answers</b>.</p>`;
+  let prevPassage = null;
   ch.questions.forEach((q, i) => {
+    const name = `${key}-q${i}`;
+    if (q.passage && q.passage !== prevPassage) {
+      html += `<div class="passage"><b>Read this:</b><p>${escapeHtml(q.passage)}</p></div>`;
+    }
+    prevPassage = q.passage || null;
+    if (q.pic) html += `<div class="pic">${q.pic}</div>`;   // pic is written by us, not by the user
     html += `<div class="q"><div class="q-title">Q${i + 1}. ${escapeHtml(q.q)}</div>`;
-    if (q.type === "mcq") {
-      q.options.forEach((opt, j) => {
-        html += `<label class="opt"><input type="radio" name="${key}-q${i}" value="${escapeHtml(opt)}">${escapeHtml(opt)}</label>`;
-      });
-    } else {
-      html += `<input type="text" id="${key}-q${i}" placeholder="Type your answer" aria-label="Answer ${i + 1}">`;
+    switch (q.type) {
+      case "mcq":
+        q.options.forEach((opt) => {
+          html += `<label class="opt"><input type="radio" name="${name}" value="${escapeHtml(opt)}">${escapeHtml(opt)}</label>`;
+        });
+        break;
+      case "multi":
+        q.options.forEach((opt) => {
+          html += `<label class="opt"><input type="checkbox" name="${name}" value="${escapeHtml(opt)}">${escapeHtml(opt)}</label>`;
+        });
+        html += `<p class="muted">Tick all the correct answers.</p>`;
+        break;
+      case "match":
+        html += `<div class="match">`;
+        q.pairs.forEach((p, j) => {
+          const opts = q.rights.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+          html += `<div class="mrow"><span>${escapeHtml(p[0])}</span>
+                   <select id="${name}-m${j}"><option value="">-- choose --</option>${opts}</select></div>`;
+        });
+        html += `</div>`;
+        break;
+      case "short":
+        html += `<textarea id="${name}" rows="2" placeholder="Write your answer here" aria-label="Answer ${i + 1}"></textarea>`;
+        break;
+      case "long":
+        html += `<textarea id="${name}" rows="5" placeholder="Write your answer here" aria-label="Answer ${i + 1}"></textarea>
+                 <p class="muted">This answer is not marked automatically. The model answer will be shown after you submit.</p>`;
+        break;
+      default: // fill-in and spelling
+        html += `<input type="text" id="${name}" placeholder="Type your answer" aria-label="Answer ${i + 1}">`;
     }
     html += `</div>`;
   });
@@ -376,17 +559,73 @@ function buildChapter(key) {
 }
 
 function getAnswer(key, i, q) {
-  if (q.type === "mcq") {
-    const sel = document.querySelector(`input[name="${key}-q${i}"]:checked`);
-    return sel ? sel.value : "";
+  const name = `${key}-q${i}`;
+  switch (q.type) {
+    case "mcq": {
+      const sel = document.querySelector(`input[name="${name}"]:checked`);
+      return sel ? sel.value : "";
+    }
+    case "multi":
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((c) => c.value);
+    case "match":
+      return q.pairs.map((p, j) => $(`${name}-m${j}`).value);
+    case "short":
+    case "long":
+      return $(name).value.trim();
+    default:
+      return $(name).value.trim();
   }
-  return $(`${key}-q${i}`).value.trim();
 }
 
+/* Returns true/false, or null when the question is not marked automatically. */
 function isCorrect(q, given) {
-  if (!given) return false;
-  if (q.type === "mcq") return given === q.answer;
-  return q.accept.map(norm).includes(norm(given));
+  switch (q.type) {
+    case "mcq":
+      return !!given && given === q.answer;
+    case "multi":
+      return given.length === q.answers.length && q.answers.every((a) => given.includes(a));
+    case "match":
+      return q.pairs.every((p, j) => given[j] === p[1]);
+    case "short":
+      return !!given && q.keywords.some((k) => norm(given).includes(norm(k)));
+    case "long":
+      return null;
+    default:
+      return !!given && q.accept.map(norm).includes(norm(given));
+  }
+}
+
+function shownAnswer(q, given) {
+  if (q.type === "multi") return given.length ? given.join(", ") : "(not answered)";
+  if (q.type === "match") {
+    return q.pairs.map((p, j) => `${p[0]} → ${given[j] || "(not answered)"}`).join("; ");
+  }
+  return given || "(not answered)";
+}
+
+function correctAnswerText(q) {
+  switch (q.type) {
+    case "mcq": return q.answer;
+    case "multi": return q.answers.join(", ");
+    case "match": return q.pairs.map((p) => `${p[0]} → ${p[1]}`).join("; ");
+    case "short": return "Any answer that includes: " + q.keywords.join(", ");
+    case "long": return q.model;
+    default: return q.accept[0];
+  }
+}
+
+function resultItemHtml(it) {
+  const cls = it.ungraded ? "neutral" : (it.correct ? "right" : "wrong");
+  const mark = it.ungraded ? "✎" : (it.correct ? "✔" : "✘");
+  let extra = "";
+  if (it.ungraded) extra = `<div>Model answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`;
+  else if (!it.correct) extra = `<div>Correct answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`;
+  return `<div class="result-item ${cls}">
+    <div><b>${mark} Q${it.no}.</b> ${escapeHtml(it.question)}</div>
+    <div>Your answer: <b>${escapeHtml(it.given)}</b></div>
+    ${extra}
+    ${it.explain ? `<div class="muted">${escapeHtml(it.explain)}</div>` : ""}
+  </div>`;
 }
 
 /* ---------- Submit ---------- */
@@ -395,19 +634,20 @@ function submitChapter(key) {
   const studentName = $("name").value.trim() || "Student";
   const items = [];
   let score = 0;
+  let graded = 0;
 
   ch.questions.forEach((q, i) => {
     const given = getAnswer(key, i, q);
     const ok = isCorrect(q, given);
-    if (ok) score++;
+    if (ok !== null) { graded++; if (ok) score++; }
     items.push({
-      no: i + 1, question: q.q, given: given || "(not answered)", correct: ok,
-      correctAnswer: q.type === "mcq" ? q.answer : q.accept[0], explain: q.explain
+      no: i + 1, question: q.q, given: shownAnswer(q, given), correct: ok === true,
+      ungraded: ok === null, correctAnswer: correctAnswerText(q), explain: q.explain || ""
     });
   });
 
-  const total = ch.questions.length;
-  const pct = Math.round((score / total) * 100);
+  const total = graded;
+  const pct = total ? Math.round((score / total) * 100) : 0;
   const attempt = {
     id: Date.now(), student: studentName, chapter: key, chapterTitle: ch.title,
     date: new Date().toISOString(), score, total, pct, items
@@ -420,19 +660,16 @@ function submitChapter(key) {
     : pct >= 50 ? "Good effort! Look at the red answers and try again."
     : "Keep going! Re-read the chapter with Mom or Dad and try again.";
 
-  const rows = items.map((it) => `
-    <div class="result-item ${it.correct ? "right" : "wrong"}">
-      <div><b>${it.correct ? "✔" : "✘"} Q${it.no}.</b> ${escapeHtml(it.question)}</div>
-      <div>Your answer: <b>${escapeHtml(it.given)}</b></div>
-      ${it.correct ? "" : `<div>Correct answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`}
-      <div class="muted">${escapeHtml(it.explain)}</div>
-    </div>`).join("");
+  const rows = items.map(resultItemHtml).join("");
+  const ungradedNote = items.some((it) => it.ungraded)
+    ? `<p class="muted">Long-answer questions (marked ✎) are not scored. Compare them with the model answer.</p>` : "";
 
   $(key + "-result").innerHTML = `
     <div class="card">
       <h2>Result – ${escapeHtml(studentName)}</h2>
       <div class="score-big">${score} / ${total} (${pct}%)</div>
       <p>${cheer}</p>
+      ${ungradedNote}
       ${saved ? "" : `<p class="bad">Could not save this result in the browser. Use "Download results" before closing.</p>`}
       <p class="muted">Saved to <b>My Results</b>.</p>
       ${rows}
@@ -485,12 +722,7 @@ function showAttempt(id) {
   const a = loadResults().find((x) => String(x.id) === String(id));
   if (!a) return;
   $("detail-title").textContent = `${a.chapterTitle} – ${a.score}/${a.total} (${a.pct}%)`;
-  $("detail-body").innerHTML = a.items.map((it) => `
-    <div class="result-item ${it.correct ? "right" : "wrong"}">
-      <div><b>${it.correct ? "✔" : "✘"} Q${it.no}.</b> ${escapeHtml(it.question)}</div>
-      <div>Answer given: <b>${escapeHtml(it.given)}</b></div>
-      ${it.correct ? "" : `<div>Correct answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`}
-    </div>`).join("");
+  $("detail-body").innerHTML = a.items.map(resultItemHtml).join("");
   $("detail-card").hidden = false;
   $("detail-card").scrollIntoView({ behavior: "smooth" });
 }
@@ -528,9 +760,9 @@ document.addEventListener("click", (e) => {
   else if (t.dataset.submit) submitChapter(t.dataset.submit);
   else if (t.dataset.reset) {
     const key = t.dataset.reset;
-    CHAPTERS[key].questions.forEach((q, i) => {
-      if (q.type === "mcq") document.querySelectorAll(`input[name="${key}-q${i}"]`).forEach((r) => (r.checked = false));
-      else $(`${key}-q${i}`).value = "";
+    document.querySelectorAll(`#view-${key} input, #view-${key} textarea, #view-${key} select`).forEach((el) => {
+      if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+      else el.value = "";
     });
     $(key + "-result").innerHTML = "";
   }
