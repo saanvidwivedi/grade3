@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saanvi – Grade 3 Science Assessment</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --card: #ffffff; --ink: #1d2733; --muted: #5b6878;
+    --brand: #1f4e79; --ok: #2e7d32; --bad: #c62828; --line: #dde4ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101820; --card: #1a2531; --ink: #e8eef5; --muted: #9fb0c3;
+      --brand: #7fb3e6; --ok: #6fcf7a; --bad: #ff8a80; --line: #2c3a4a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101820; --card: #1a2531; --ink: #e8eef5; --muted: #9fb0c3;
+    --brand: #7fb3e6; --ok: #6fcf7a; --bad: #ff8a80; --line: #2c3a4a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: var(--brand); color: #fff; padding: 18px 16px; }
+  header h1 { margin: 0; font-size: 1.3rem; }
+  header p { margin: 4px 0 0; opacity: .9; font-size: .95rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          padding: 16px; margin-bottom: 16px; }
+  h2 { color: var(--brand); margin: 0 0 8px; font-size: 1.2rem; }
+  h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 10px 0 12px;
+            margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .topbar #topbar-status { display: block; margin-top: 6px; font-size: .9rem; }
+  button, .btn { font: inherit; border: 0; border-radius: 8px; padding: 10px 14px;
+                 background: var(--brand); color: #fff; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+  button.danger { background: var(--bad); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.tab.active { background: var(--ink); color: var(--bg); }
+  input[type="text"], input[type="search"] {
+    font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--card); color: var(--ink); width: 100%; max-width: 360px; }
+  .q { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .q:last-of-type { border-bottom: 0; }
+  .q-title { font-weight: 600; margin-bottom: 8px; }
+  .opt { display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+         margin: 6px 0; cursor: pointer; }
+  .opt input { margin-right: 8px; }
+  .opt.selected { border-color: var(--brand); background: rgba(31,78,121,.08); }
+  .result-item { padding: 10px; border-radius: 8px; margin: 8px 0; border: 1px solid var(--line); }
+  .result-item.right { border-left: 5px solid var(--ok); }
+  .result-item.wrong { border-left: 5px solid var(--bad); }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .score-big { font-size: 2rem; font-weight: 700; color: var(--brand); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hidden { display: none !important; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .85rem;
+          background: var(--line); }
+  .good { color: var(--ok); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  textarea { font: inherit; width: 100%; max-width: 560px; padding: 10px; border: 1px solid var(--line);
+             border-radius: 8px; background: var(--card); color: var(--ink); }
+  select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); max-width: 100%; }
+  .mrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .mrow > span { min-width: 150px; font-weight: 600; }
+  .passage { background: var(--bg); border-left: 4px solid var(--brand); padding: 10px 12px;
+             border-radius: 8px; margin: 10px 0; }
+  .passage p { margin: 4px 0 0; }
+  .pic { margin: 8px 0; padding: 8px; background: var(--bg); border-radius: 8px; text-align: center; }
+  .emoji { font-size: 72px; line-height: 1.1; }
+  .result-item.neutral { border-left: 5px solid var(--brand); }
+  @media (max-width: 480px) { main { padding: 12px; } .card { padding: 12px; } .mrow > span { min-width: 100%; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Grade 3 Science Assessment – <span id="header-name">Saanvi</span></h1>
+  <p>Chapter 7: Measurement &nbsp;•&nbsp; Chapter 8: Light and Sound</p>
+</header>
+
+<main>
+
+  <!-- Name + navigation -->
+  <div class="card">
+    <div class="row">
+      <label for="name"><b>Student name:</b></label>
+      <input type="text" id="name" value="Saanvi" aria-label="Student name">
+    </div>
+  </div>
+
+  <nav class="topbar" aria-label="Assessment navigation">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-view="ch7">Chapter 7: Measurement</button>
+      <button class="tab" data-view="ch8">Chapter 8: Light and Sound</button>
+      <button class="tab" data-view="history">My Results</button>
+      <button class="secondary" id="save-all">Save progress</button>
+    </div>
+    <span class="muted" id="topbar-status" aria-live="polite"></span>
+  </nav>
+
+  <!-- Quiz views are generated by JavaScript -->
+  <section id="view-ch7" class="view"></section>
+  <section id="view-ch8" class="view hidden"></section>
+
+  <!-- Results / history view -->
+  <section id="view-history" class="view hidden">
+    <div class="card">
+      <h2>My Results</h2>
+      <p class="muted">After each submit, a result file is saved (choose the <b>results</b> folder in the project if asked, or check your Downloads folder). Commit that file to git. To view results on another computer, open this page there and use <b>Import results file</b>.</p>
+      <div id="summary"></div>
+    </div>
+    <div class="card">
+      <h3>All attempts</h3>
+      <div id="history-table"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="download" class="secondary">Download results (.json)</button>
+        <button id="clear" class="danger">Clear all results</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label for="import-file"><b>Import results file (.json):</b></label>
+        <input type="file" id="import-file" accept=".json,application/json">
+      </div>
+      <p class="muted" id="import-status" aria-live="polite"></p>
+    </div>
+    <div class="card" id="detail-card" hidden>
+      <h3 id="detail-title"></h3>
+      <div id="detail-body"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------- Questions: retest on last attempt's weak areas (max 15 per chapter) ---------- */
+const CHAPTERS = {
+  ch7: {
+    title: "Chapter 7: Measurement",
+    questions: [
+      { type: "mcq", q: "Which unit is best to measure the height of a tall building?",
+        options: ["Millimetre (mm)", "Centimetre (cm)", "Metre (m)", "Gram (g)"],
+        answer: "Metre (m)", explain: "A tall building is measured in metres. Centimetres would give very big numbers." },
+      { type: "fill", q: "How many centimetres make 1 metre? Write the number.",
+        accept: ["100", "100 cm", "hundred"], explain: "1 metre = 100 centimetres." },
+      { type: "fill", q: "1 kilometre = ___ metres.",
+        accept: ["1000", "1,000", "thousand"], explain: "1 kilometre = 1000 metres. 'Kilo' means thousand." },
+      { type: "mcq", q: "Which tool is used to find the mass of fruit in a shop?",
+        options: ["Ruler", "Weighing scale", "Measuring tape", "Stopwatch"],
+        answer: "Weighing scale", explain: "A weighing scale tells us the mass (how heavy) of an object." },
+      { type: "mcq", q: "Which is heavier: 1 kg of feathers or 1 kg of stones?",
+        options: ["Feathers", "Stones", "Both weigh the same", "It depends on the colour"],
+        answer: "Both weigh the same", explain: "Both have a mass of 1 kg. Feathers look bigger, but they weigh the same." },
+      { type: "mcq", q: "Which unit is best to measure the length of a swimming pool?",
+        options: ["Millimetre (mm)", "Metre (m)", "Gram (g)", "Litre (L)"],
+        answer: "Metre (m)", explain: "A swimming pool is long, so metres are the best unit." },
+      { type: "fill", q: "Name the tool used to measure the time taken for a race.",
+        accept: ["stopwatch", "stop watch", "timer"],
+        explain: "A stopwatch starts and stops to measure time accurately." },
+      { type: "fill", q: "Spell the word for how much a container can hold.",
+        accept: ["capacity"], explain: "Capacity is how much a container can hold. A 1-litre bottle has a capacity of 1 litre." },
+      { type: "fill", q: "Spell the word for a tool used to measure, such as a ruler, a clock or a balance.",
+        accept: ["instrument"], explain: "A ruler, a clock and a balance are all instruments." },
+      { type: "fill", q: "Spell the full name of the unit written as m.",
+        accept: ["metre", "meter"], explain: "m is short for metre." },
+      { type: "fill", q: "Write the symbol (short form) for centimetre.",
+        accept: ["cm"], explain: "The symbol for centimetre is cm." },
+      { type: "short", q: "Write one way a standard unit is different from a non-standard unit.",
+        keywords: ["everyone", "same", "fixed", "anywhere", "all people", "universal"],
+        explain: "Standard units are the same for everyone, everywhere. Non-standard units change from person to person." },
+      { type: "long", q: "Why is a hand span NOT a good unit for measuring the length of a table? Name one standard unit that would be better.",
+        model: "A hand span is different for different people, because some hands are bigger than others. Everyone would get a different measurement. A standard unit such as the metre or the centimetre gives the same result for everyone, so it would be better.",
+        explain: "Mention that hand spans differ from person to person, and name one standard unit." },
+      { type: "fill", q: "Name the instrument shown in the picture.",
+        pic: '<div class="emoji">⚖️</div>',
+        accept: ["weighing scale", "balance", "weighing machine", "scale", "spring balance", "weighing balance"],
+        explain: "This is a weighing scale. It measures mass." },
+      { type: "mcq", q: "Ria used her footstep to measure the room. Why is a footstep NOT a standard unit?",
+        options: ["It is too small to measure a room", "It is different for different people", "It is always the same length", "It cannot be written down"],
+        answer: "It is different for different people",
+        explain: "Footsteps are different for different people, so they are non-standard units." }
+    ]
+  },
+  ch8: {
+    title: "Chapter 8: Light and Sound",
+    questions: [
+      { type: "fill", q: "Thin paper lets some light through and blurs the view behind it. What type of object is it? Write one word.",
+        accept: ["translucent", "translucent object"],
+        explain: "Thin paper and frosted glass are translucent: they let some light through." },
+      { type: "mcq", q: "Light always travels in ___ lines.",
+        options: ["Curved", "Straight", "Zig-zag", "Circular"],
+        answer: "Straight", explain: "Light always travels in straight lines." },
+      { type: "mcq", q: "What causes every sound?",
+        options: ["Light", "Vibration", "Shadow", "Colour"],
+        answer: "Vibration", explain: "Sound is produced when an object vibrates (shakes very quickly)." },
+      { type: "mcq", q: "When a drum is beaten very hard, the sound it makes is ___.",
+        options: ["soft", "loud", "dark", "bright"],
+        answer: "loud", explain: "Harder beats make bigger vibrations, so the sound is loud." },
+      { type: "mcq", q: "Which sound has a LOW pitch?",
+        options: ["A bird chirping", "A mosquito buzzing", "A tiny bell ringing", "A big bass drum"],
+        answer: "A big bass drum", explain: "Big drums make deep, low-pitched sounds. Chirps, buzzes and tiny bells are high-pitched." },
+      { type: "fill", q: "Sound reaches our ears through the ___.",
+        accept: ["air", "medium"], explain: "Sound travels through a medium such as air to reach our ears." },
+      { type: "match", q: "Match each object with what it does to light.",
+        pairs: [["Clear glass", "Lets all light pass through"], ["Frosted glass", "Lets some light pass through"], ["Wooden door", "Lets no light pass through"]],
+        rights: ["Lets no light pass through", "Lets all light pass through", "Lets some light pass through"],
+        explain: "Clear glass is transparent (all light passes), frosted glass is translucent (some light passes), and a wooden door is opaque (no light passes)." },
+      { type: "multi", q: "Which of these are luminous (they give out their own light)?",
+        options: ["Candle", "Moon", "Firefly", "Mirror", "Sun"],
+        answers: ["Candle", "Firefly", "Sun"],
+        explain: "A candle flame, a firefly and the Sun make their own light. The Moon and a mirror only reflect light." },
+      { type: "fill", q: "Spell the word for the bouncing back of light from a surface.",
+        accept: ["reflection"], explain: "Reflection is when light bounces back, as it does from a mirror." },
+      { type: "fill", q: "Spell the word for the very fast back-and-forth movement of an object that makes sound.",
+        accept: ["vibration", "vibrations"], explain: "Vibration is a quick back-and-forth movement." },
+      { type: "fill", q: "Spell the word for a material that does not let any light pass through.",
+        accept: ["opaque"], explain: "A wooden door is opaque." },
+      { type: "fill", q: "Spell the word for how loud or soft a sound is.",
+        accept: ["volume"], explain: "Volume is how loud or soft a sound is." },
+      { type: "short", q: "Name two objects that make a sound when they are struck or shaken.",
+        keywords: ["bell", "drum", "guitar", "violin", "tabla", "tambourine", "rattle"],
+        explain: "Bells, drums, rattles and tambourines make sound when they vibrate." },
+      { type: "short", q: "Read the passage. Why did the dark shape appear on the wall?",
+        passage: "Meera switched on a lamp in her room. She held her hand between the lamp and the wall. A dark shape of her hand appeared on the wall.",
+        keywords: ["block", "stop", "obstruct"],
+        explain: "Her hand blocked the light from the lamp, so a shadow was formed." },
+      { type: "long", q: "Explain the difference between transparent, translucent and opaque objects. Give one example of each.",
+        model: "A transparent object lets all light pass through, for example clear glass. A translucent object lets some light pass through and blurs what is behind it, for example frosted glass or thin paper. An opaque object lets no light pass through, for example a wooden door.",
+        explain: "Use the meaning of each word and one example for each." }
+    ]
+  }
+};
+
+/* ---------- Storage (localStorage, with safe fallback) ---------- */
+const STORE_KEY = "saanvi-science-results-v1";
+const ASSESSMENT_ID = "2026-dec-02---science--weekly-4";   // must match the file name (without .html)
+function loadResults() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+  catch (e) { return []; }
+}
+function saveResults(list) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); return true; }
+  catch (e) { return false; }
+}
+
+/* ---------- Helpers ---------- */
+/* Draws a ruler (0-10 cm) with a yellow pencil of the given length in cm. */
+function rulerSvg(cm) {
+  let ticks = "";
+  for (let i = 0; i <= 10; i++) {
+    const x = 10 + i * 28;
+    ticks += `<line x1="${x}" y1="40" x2="${x}" y2="58" stroke="#8a6d3b"/>` +
+             `<text x="${x}" y="72" font-size="11" text-anchor="middle" fill="currentColor">${i}</text>`;
+  }
+  return `<svg viewBox="0 0 320 84" style="max-width:340px;width:100%">
+    <rect x="10" y="8" width="${cm * 28}" height="16" rx="3" fill="#ffd54f" stroke="#8a6d3b"/>
+    <rect x="10" y="40" width="280" height="18" fill="#f7e7b5" stroke="#8a6d3b"/>${ticks}</svg>`;
+}
+/* Simple picture: light source, opaque box, and the shadow it makes. */
+function shadowSvg() { return `<svg viewBox="0 0 320 120" style="max-width:340px;width:100%">
+  <circle cx="30" cy="60" r="20" fill="#ffd54f"/>
+  <line x1="55" y1="60" x2="110" y2="60" stroke="#ffb300" stroke-dasharray="4 3"/>
+  <rect x="120" y="35" width="40" height="50" fill="#8d6e63"/>
+  <line x1="165" y1="60" x2="230" y2="60" stroke="#ffb300" stroke-dasharray="4 3"/>
+  <rect x="230" y="35" width="50" height="50" fill="#424242" opacity="0.8"/>
+  <text x="30" y="108" font-size="11" text-anchor="middle" fill="currentColor">Light</text>
+  <text x="140" y="108" font-size="11" text-anchor="middle" fill="currentColor">Box</text>
+  <text x="255" y="108" font-size="11" text-anchor="middle" fill="currentColor">Shadow</text>
+</svg>`; }
+/* Returns the current local date and time in the format a datetime-local input uses. */
+function localNowValue() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+const $ = (id) => document.getElementById(id);
+const norm = (s) => String(s).toLowerCase().trim().replace(/\.$/, "").replace(/\s+/g, " ");
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- Build quiz views ---------- */
+function buildChapter(key) {
+  const ch = CHAPTERS[key];
+  const box = $("view-" + key);
+  let html = `<div class="card"><h2>${ch.title}</h2>
+    <p class="muted">Answer every question, then press <b>Submit answers</b>.</p>`;
+  let prevPassage = null;
+  ch.questions.forEach((q, i) => {
+    const name = `${key}-q${i}`;
+    if (q.passage && q.passage !== prevPassage) {
+      html += `<div class="passage"><b>Read this:</b><p>${escapeHtml(q.passage)}</p></div>`;
+    }
+    prevPassage = q.passage || null;
+    if (q.pic) html += `<div class="pic">${q.pic}</div>`;   // pic is written by us, not by the user
+    html += `<div class="q"><div class="q-title">Q${i + 1}. ${escapeHtml(q.q)}</div>`;
+    switch (q.type) {
+      case "mcq":
+        q.options.forEach((opt) => {
+          html += `<label class="opt"><input type="radio" name="${name}" value="${escapeHtml(opt)}">${escapeHtml(opt)}</label>`;
+        });
+        break;
+      case "multi":
+        q.options.forEach((opt) => {
+          html += `<label class="opt"><input type="checkbox" name="${name}" value="${escapeHtml(opt)}">${escapeHtml(opt)}</label>`;
+        });
+        html += `<p class="muted">Tick all the correct answers.</p>`;
+        break;
+      case "match":
+        html += `<div class="match">`;
+        q.pairs.forEach((p, j) => {
+          const opts = q.rights.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+          html += `<div class="mrow"><span>${escapeHtml(p[0])}</span>
+                   <select id="${name}-m${j}"><option value="">-- choose --</option>${opts}</select></div>`;
+        });
+        html += `</div>`;
+        break;
+      case "short":
+        html += `<textarea id="${name}" rows="2" placeholder="Write your answer here" aria-label="Answer ${i + 1}"></textarea>`;
+        break;
+      case "long":
+        html += `<textarea id="${name}" rows="5" placeholder="Write your answer here" aria-label="Answer ${i + 1}"></textarea>
+                 <p class="muted">This answer is not marked automatically. The model answer will be shown after you submit.</p>`;
+        break;
+      default: // fill-in and spelling
+        html += `<input type="text" id="${name}" placeholder="Type your answer" aria-label="Answer ${i + 1}">`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="row" style="margin-top:12px">
+      <label for="${key}-when"><b>Date and time of this attempt:</b></label>
+      <input type="datetime-local" id="${key}-when" required aria-required="true">
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button data-submit="${key}">Submit answers</button>
+      <button class="secondary" data-reset="${key}">Clear answers</button>
+      <span class="muted" id="${key}-draft-status" aria-live="polite"></span>
+    </div></div>
+    <div id="${key}-result"></div>`;
+  box.innerHTML = html;
+  $(key + "-when").value = localNowValue();
+  restoreDraft(key);
+}
+
+function getAnswer(key, i, q) {
+  const name = `${key}-q${i}`;
+  switch (q.type) {
+    case "mcq": {
+      const sel = document.querySelector(`input[name="${name}"]:checked`);
+      return sel ? sel.value : "";
+    }
+    case "multi":
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((c) => c.value);
+    case "match":
+      return q.pairs.map((p, j) => $(`${name}-m${j}`).value);
+    case "short":
+    case "long":
+      return $(name).value.trim();
+    default:
+      return $(name).value.trim();
+  }
+}
+
+/* Returns true/false, or null when the question is not marked automatically. */
+function isCorrect(q, given) {
+  switch (q.type) {
+    case "mcq":
+      return !!given && given === q.answer;
+    case "multi":
+      return given.length === q.answers.length && q.answers.every((a) => given.includes(a));
+    case "match":
+      return q.pairs.every((p, j) => given[j] === p[1]);
+    case "short":
+      return !!given && q.keywords.some((k) => norm(given).includes(norm(k)));
+    case "long":
+      return null;
+    default:
+      return !!given && q.accept.map(norm).includes(norm(given));
+  }
+}
+
+function shownAnswer(q, given) {
+  if (q.type === "multi") return given.length ? given.join(", ") : "(not answered)";
+  if (q.type === "match") {
+    return q.pairs.map((p, j) => `${p[0]} → ${given[j] || "(not answered)"}`).join("; ");
+  }
+  return given || "(not answered)";
+}
+
+function correctAnswerText(q) {
+  switch (q.type) {
+    case "mcq": return q.answer;
+    case "multi": return q.answers.join(", ");
+    case "match": return q.pairs.map((p) => `${p[0]} → ${p[1]}`).join("; ");
+    case "short": return "Any answer that includes: " + q.keywords.join(", ");
+    case "long": return q.model;
+    default: return q.accept[0];
+  }
+}
+
+function resultItemHtml(it) {
+  const cls = it.ungraded ? "neutral" : (it.correct ? "right" : "wrong");
+  const mark = it.ungraded ? "✎" : (it.correct ? "✔" : "✘");
+  let extra = "";
+  if (it.ungraded) extra = `<div>Model answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`;
+  else if (!it.correct) extra = `<div>Correct answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`;
+  return `<div class="result-item ${cls}">
+    <div><b>${mark} Q${it.no}.</b> ${escapeHtml(it.question)}</div>
+    <div>Your answer: <b>${escapeHtml(it.given)}</b></div>
+    ${extra}
+    ${it.explain ? `<div class="muted">${escapeHtml(it.explain)}</div>` : ""}
+  </div>`;
+}
+
+/* ---------- Submit ---------- */
+function submitChapter(key) {
+  const ch = CHAPTERS[key];
+  const studentName = $("name").value.trim() || "Student";
+  const enteredAt = $(key + "-when").value;
+  if (!enteredAt) {
+    alert("Please enter the date and time before submitting.");
+    $(key + "-when").focus();
+    return;
+  }
+  const whenText = enteredAt.replace("T", " ");
+  const items = [];
+  let score = 0;
+  let graded = 0;
+
+  ch.questions.forEach((q, i) => {
+    const given = getAnswer(key, i, q);
+    const ok = isCorrect(q, given);
+    if (ok !== null) { graded++; if (ok) score++; }
+    items.push({
+      no: i + 1, question: q.q, given: shownAnswer(q, given), correct: ok === true,
+      ungraded: ok === null, correctAnswer: correctAnswerText(q), explain: q.explain || ""
+    });
+  });
+
+  const total = graded;
+  const pct = total ? Math.round((score / total) * 100) : 0;
+  const attempt = {
+    id: Date.now(), assessmentId: ASSESSMENT_ID, student: studentName, chapter: key, chapterTitle: ch.title,
+    enteredAt, submittedAt: new Date().toISOString(), score, total, pct, items
+  };
+  const all = loadResults();
+  all.push(attempt);
+  const saved = saveResults(all);
+  if (saved) {
+    try { localStorage.removeItem(draftKey(key)); } catch (e) {}
+    // Save the result as a file for git (called directly from the click, so the browser allows the save dialog)
+    saveAttemptFile(attempt).then((how) => {
+      $("topbar-status").textContent = how === "saved" ? "Result file saved. Commit it to git."
+        : how === "downloaded" ? "Result file downloaded. Move it into the results folder and commit it to git."
+        : how === "cancelled" ? "Result file not saved. Use Download results in My Results."
+        : "";
+    });
+  }
+
+  const cheer = pct >= 80 ? "Excellent work! 🌟"
+    : pct >= 50 ? "Good effort! Look at the red answers and try again."
+    : "Keep going! Re-read the chapter with Mom or Dad and try again.";
+
+  const rows = items.map(resultItemHtml).join("");
+  const ungradedNote = items.some((it) => it.ungraded)
+    ? `<p class="muted">Long-answer questions (marked ✎) are not scored. Compare them with the model answer.</p>` : "";
+
+  $(key + "-result").innerHTML = `
+    <div class="card">
+      <h2>Result – ${escapeHtml(studentName)}</h2>
+      <p class="muted">Date and time: <b>${escapeHtml(whenText)}</b></p>
+      <div class="score-big">${score} / ${total} (${pct}%)</div>
+      <p>${cheer}</p>
+      ${ungradedNote}
+      ${saved ? "" : `<p class="bad">Could not save this result in the browser. Use "Download results" before closing.</p>`}
+      <p class="muted">Saved to <b>My Results</b>.</p>
+      ${rows}
+    </div>`;
+  $(key + "-result").scrollIntoView({ behavior: "smooth" });
+  renderHistory();
+}
+
+/* ---------- Result files (for git, and for viewing on another computer) ---------- */
+function resultFileName(a) {
+  const safeName = String(a.student).replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "student";
+  const stamp = String(a.enteredAt || a.submittedAt).replace(/[:T]/g, "-");
+  return `${ASSESSMENT_ID}--${safeName}--${a.chapter}--${stamp}.json`;
+}
+
+/* Saves one attempt as a .json file. Returns "saved", "downloaded" or "cancelled". */
+async function saveAttemptFile(a) {
+  const name = resultFileName(a);
+  const text = JSON.stringify({ format: "assessment-result", version: 1, assessmentId: ASSESSMENT_ID, attempts: [a] }, null, 2);
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: name,
+        types: [{ description: "Assessment result", accept: { "application/json": [".json"] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(text);
+      await writable.close();
+      return "saved";
+    } catch (e) {
+      if (e && e.name === "AbortError") return "cancelled";
+      // any other problem: fall back to a normal download below
+    }
+  }
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return "downloaded";
+}
+
+/* Reads results from a file (one attempt, a list, or a file saved by this page) and merges new ones. */
+function importResultsText(text) {
+  let data;
+  try { data = JSON.parse(text); } catch (e) { return "That file is not valid JSON."; }
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.attempts) ? data.attempts : null);
+  if (!list) return "This file does not contain assessment results.";
+  const valid = list.filter((a) => a && a.id && CHAPTERS[a.chapter] && Array.isArray(a.items) && typeof a.score === "number");
+  const mine = valid.filter((a) => !a.assessmentId || a.assessmentId === ASSESSMENT_ID);
+  if (!mine.length) return "No results for this assessment were found in that file.";
+  const all = loadResults();
+  const ids = new Set(all.map((a) => String(a.id)));
+  let added = 0;
+  mine.forEach((a) => {
+    if (!ids.has(String(a.id))) { all.push(a); ids.add(String(a.id)); added++; }
+  });
+  if (!saveResults(all)) return "Could not save the imported results in this browser.";
+  renderHistory();
+  return `Imported ${added} new result(s). ${mine.length - added} were already here.`;
+}
+
+/* ---------- History view ---------- */
+function renderHistory() {
+  const all = loadResults();
+  const byChapter = { ch7: [], ch8: [] };
+  all.forEach((a) => byChapter[a.chapter] && byChapter[a.chapter].push(a));
+
+  const summaryRow = (key) => {
+    const list = byChapter[key];
+    if (!list.length) return `<tr><td>${CHAPTERS[key].title}</td><td colspan="3" class="muted">Not attempted yet</td></tr>`;
+    const best = Math.max(...list.map((a) => a.pct));
+    const last = list[list.length - 1];
+    return `<tr><td>${CHAPTERS[key].title}</td><td>${list.length}</td>
+      <td>${best}%</td><td>${last.score}/${last.total} (${last.pct}%)</td></tr>`;
+  };
+
+  $("summary").innerHTML = `
+    <table>
+      <thead><tr><th>Chapter</th><th>Attempts</th><th>Best</th><th>Latest</th></tr></thead>
+      <tbody>${summaryRow("ch7")}${summaryRow("ch8")}</tbody>
+    </table>`;
+
+  if (!all.length) {
+    $("history-table").innerHTML = `<p class="muted">No attempts yet. Complete a chapter to see results here.</p>`;
+    return;
+  }
+  const rows = [...all].reverse().map((a) => {
+    const when = a.enteredAt ? a.enteredAt.replace("T", " ") : new Date(a.date).toLocaleString();
+    return `<tr>
+      <td>${escapeHtml(when)}</td>
+      <td>${escapeHtml(a.student)}</td>
+      <td>${escapeHtml(a.chapterTitle)}</td>
+      <td><span class="pill">${a.score}/${a.total} (${a.pct}%)</span></td>
+      <td><button class="secondary" data-view-attempt="${a.id}">View</button></td>
+    </tr>`;
+  }).join("");
+  $("history-table").innerHTML = `<div style="overflow-x:auto"><table>
+    <thead><tr><th>Date &amp; time entered</th><th>Student</th><th>Chapter</th><th>Score</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+function showAttempt(id) {
+  const a = loadResults().find((x) => String(x.id) === String(id));
+  if (!a) return;
+  $("detail-title").textContent = `${a.chapterTitle} – ${a.score}/${a.total} (${a.pct}%)`;
+  $("detail-body").innerHTML = a.items.map(resultItemHtml).join("");
+  $("detail-card").hidden = false;
+  $("detail-card").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ---------- Download / clear ---------- */
+function downloadResults() {
+  const blob = new Blob([JSON.stringify(loadResults(), null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `saanvi-science-results-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function clearResults() {
+  if (!confirm("Delete ALL saved results on this device? This cannot be undone.")) return;
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  $("detail-card").hidden = true;
+  renderHistory();
+}
+
+/* ---------- Draft (progress) save: lets Saanvi leave and come back later ---------- */
+const DRAFT_PREFIX = "saanvi-science-draft-weekly-4-";
+function draftKey(key) { return DRAFT_PREFIX + key; }
+
+function saveDraft(key, announce) {
+  const payload = { savedAt: new Date().toISOString(), answers: CHAPTERS[key].questions.map((q, i) => getAnswer(key, i, q)) };
+  let ok = true;
+  try { localStorage.setItem(draftKey(key), JSON.stringify(payload)); } catch (e) { ok = false; }
+  const status = $(key + "-draft-status");
+  if (status) {
+    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    status.textContent = !ok ? "Could not save progress in this browser."
+      : announce ? `Progress saved at ${time}. You can leave and come back later.`
+      : `Auto-saved at ${time}`;
+  }
+}
+
+/* Saves both chapters at once; used by the Save progress button in the top bar. */
+function saveAllProgress() {
+  Object.keys(CHAPTERS).forEach((key) => saveDraft(key, false));
+  const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  $("topbar-status").textContent = `All progress saved at ${time}. You can leave and come back later.`;
+}
+
+function restoreDraft(key) {
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(draftKey(key)) || "null"); } catch (e) { draft = null; }
+  if (!draft || !Array.isArray(draft.answers)) return;
+  CHAPTERS[key].questions.forEach((q, i) => {
+    const v = draft.answers[i];
+    const name = `${key}-q${i}`;
+    if (v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length)) return;
+    switch (q.type) {
+      case "mcq":
+        document.querySelectorAll(`input[name="${name}"]`).forEach((r) => { r.checked = r.value === v; });
+        break;
+      case "multi":
+        document.querySelectorAll(`input[name="${name}"]`).forEach((c) => { c.checked = v.includes(c.value); });
+        break;
+      case "match":
+        v.forEach((val, j) => { const s = $(`${name}-m${j}`); if (s) s.value = val; });
+        break;
+      default:
+        $(name).value = v;
+    }
+  });
+  const status = $(key + "-draft-status");
+  if (status) status.textContent = `Your saved progress from ${new Date(draft.savedAt).toLocaleString()} has been restored.`;
+}
+
+/* Keep the header and browser tab title in step with the student name box. */
+function updateNameDisplay() {
+  const name = $("name").value.trim() || "Student";
+  $("header-name").textContent = name;
+  document.title = `${name} – Grade 3 Science Assessment`;
+}
+$("name").addEventListener("input", updateNameDisplay);
+updateNameDisplay();
+
+/* Auto-save whenever an answer changes inside a chapter (not the date/time field). */
+function autoSave(e) {
+  const view = e.target.closest && e.target.closest(".view");
+  if (!view) return;
+  const key = view.id.replace("view-", "");
+  if (CHAPTERS[key] && e.target.id !== key + "-when") saveDraft(key, false);
+}
+document.addEventListener("input", autoSave);
+document.addEventListener("change", autoSave);
+
+/* ---------- Navigation & events ---------- */
+function showView(name) {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("hidden", v.id !== "view-" + name));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+  if (name === "history") renderHistory();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.view) showView(t.dataset.view);
+  else if (t.dataset.submit) submitChapter(t.dataset.submit);
+  else if (t.id === "save-all") saveAllProgress();
+  else if (t.dataset.reset) {
+    const key = t.dataset.reset;
+    document.querySelectorAll(`#view-${key} input, #view-${key} textarea, #view-${key} select`).forEach((el) => {
+      if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+      else el.value = "";
+    });
+    $(key + "-result").innerHTML = "";
+    try { localStorage.removeItem(draftKey(key)); } catch (e) {}
+    $(key + "-draft-status").textContent = "Answers cleared.";
+  }
+  else if (t.dataset.viewAttempt) showAttempt(t.dataset.viewAttempt);
+});
+
+$("download").addEventListener("click", downloadResults);
+$("clear").addEventListener("click", clearResults);
+$("import-file").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  let message;
+  try { message = importResultsText(await file.text()); }
+  catch (err) { message = "Could not read that file."; }
+  $("import-status").textContent = message;
+  e.target.value = "";
+});
+
+buildChapter("ch7");
+buildChapter("ch8");
+renderHistory();
+</script>
+</body>
+</html>
