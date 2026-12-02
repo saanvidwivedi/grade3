@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saanvi – Grade 3 Social Studies Assessment</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --card: #ffffff; --ink: #1d2733; --muted: #5b6878;
+    --brand: #1f4e79; --ok: #2e7d32; --bad: #c62828; --line: #dde4ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101820; --card: #1a2531; --ink: #e8eef5; --muted: #9fb0c3;
+      --brand: #7fb3e6; --ok: #6fcf7a; --bad: #ff8a80; --line: #2c3a4a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101820; --card: #1a2531; --ink: #e8eef5; --muted: #9fb0c3;
+    --brand: #7fb3e6; --ok: #6fcf7a; --bad: #ff8a80; --line: #2c3a4a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: var(--brand); color: #fff; padding: 18px 16px; }
+  header h1 { margin: 0; font-size: 1.3rem; }
+  header p { margin: 4px 0 0; opacity: .9; font-size: .95rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          padding: 16px; margin-bottom: 16px; }
+  h2 { color: var(--brand); margin: 0 0 8px; font-size: 1.2rem; }
+  h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 10px 0 12px;
+            margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .topbar #topbar-status { display: block; margin-top: 6px; font-size: .9rem; }
+  button, .btn { font: inherit; border: 0; border-radius: 8px; padding: 10px 14px;
+                 background: var(--brand); color: #fff; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+  button.danger { background: var(--bad); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.tab.active { background: var(--ink); color: var(--bg); }
+  input[type="text"], input[type="search"] {
+    font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--card); color: var(--ink); width: 100%; max-width: 360px; }
+  .q { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .q:last-of-type { border-bottom: 0; }
+  .q-title { font-weight: 600; margin-bottom: 8px; }
+  .opt { display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+         margin: 6px 0; cursor: pointer; }
+  .opt input { margin-right: 8px; }
+  .opt.selected { border-color: var(--brand); background: rgba(31,78,121,.08); }
+  .result-item { padding: 10px; border-radius: 8px; margin: 8px 0; border: 1px solid var(--line); }
+  .result-item.right { border-left: 5px solid var(--ok); }
+  .result-item.wrong { border-left: 5px solid var(--bad); }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .score-big { font-size: 2rem; font-weight: 700; color: var(--brand); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hidden { display: none !important; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .85rem;
+          background: var(--line); }
+  .good { color: var(--ok); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  textarea { font: inherit; width: 100%; max-width: 560px; padding: 10px; border: 1px solid var(--line);
+             border-radius: 8px; background: var(--card); color: var(--ink); }
+  select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); max-width: 100%; }
+  .mrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .mrow > span { min-width: 150px; font-weight: 600; }
+  .passage { background: var(--bg); border-left: 4px solid var(--brand); padding: 10px 12px;
+             border-radius: 8px; margin: 10px 0; }
+  .passage p { margin: 4px 0 0; }
+  .pic { margin: 8px 0; padding: 8px; background: var(--bg); border-radius: 8px; text-align: center; }
+  .emoji { font-size: 72px; line-height: 1.1; }
+  .result-item.neutral { border-left: 5px solid var(--brand); }
+  @media (max-width: 480px) { main { padding: 12px; } .card { padding: 12px; } .mrow > span { min-width: 100%; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Grade 3 Social Studies Assessment – <span id="header-name">Saanvi</span></h1>
+  <p>Chapter 9: Diversity in Festivals and Dance &nbsp;•&nbsp; Chapter 11: Introducing the Past</p>
+</header>
+
+<main>
+
+  <!-- Name + navigation -->
+  <div class="card">
+    <div class="row">
+      <label for="name"><b>Student name:</b></label>
+      <input type="text" id="name" value="Saanvi" aria-label="Student name">
+    </div>
+  </div>
+
+  <nav class="topbar" aria-label="Assessment navigation">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-view="ch9">Chapter 9: Diversity in Festivals and Dance</button>
+      <button class="tab" data-view="ch11">Chapter 11: Introducing the Past</button>
+      <button class="tab" data-view="history">My Results</button>
+      <button class="secondary" id="save-all">Save progress</button>
+    </div>
+    <span class="muted" id="topbar-status" aria-live="polite"></span>
+  </nav>
+
+  <!-- Quiz views are generated by JavaScript -->
+  <section id="view-ch9" class="view"></section>
+  <section id="view-ch11" class="view hidden"></section>
+
+  <!-- Results / history view -->
+  <section id="view-history" class="view hidden">
+    <div class="card">
+      <h2>My Results</h2>
+      <p class="muted">After each submit, a result file is saved (choose the <b>results</b> folder in the project if asked, or check your Downloads folder). Commit that file to git. To view results on another computer, open this page there and use <b>Import results file</b>.</p>
+      <div id="summary"></div>
+    </div>
+    <div class="card">
+      <h3>All attempts</h3>
+      <div id="history-table"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="download" class="secondary">Download results (.json)</button>
+        <button id="clear" class="danger">Clear all results</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label for="import-file"><b>Import results file (.json):</b></label>
+        <input type="file" id="import-file" accept=".json,application/json">
+      </div>
+      <p class="muted" id="import-status" aria-live="polite"></p>
+    </div>
+    <div class="card" id="detail-card" hidden>
+      <h3 id="detail-title"></h3>
+      <div id="detail-body"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------- Questions (social studies, chapters 9 and 11) ---------- */
+const CHAPTERS = {
+  ch9: {
+    title: "Chapter 9: Diversity in Festivals and Dance",
+    questions: [
+      { type: "mcq", q: "What is a festival?",
+        options: ["A day when people celebrate an important or joyous event", "A test in school", "A long journey", "A kind of food"],
+        answer: "A day when people celebrate an important or joyous event",
+        explain: "A festival is a special day when people celebrate together with family and friends." },
+      { type: "fill", q: "Guru Nanak Gurpurab marks the birth of the first Sikh guru, Guru ___.",
+        accept: ["nanak", "guru nanak", "nanak dev"],
+        explain: "Guru Nanak was the first Sikh guru. Gurpurab celebrates his birth." },
+      { type: "mcq", q: "Where do people offer prayers on Guru Nanak Gurpurab?",
+        options: ["Mosques", "Gurdwaras", "Churches", "Libraries"],
+        answer: "Gurdwaras",
+        explain: "People pray in gurdwaras, which are Sikh places of worship." },
+      { type: "mcq", q: "Which free meal is served in gurdwaras on Gurpurab?",
+        options: ["Langar", "Sewain", "Carols", "Tinsel"],
+        answer: "Langar",
+        explain: "Langar is a meal served free of charge to everyone in a gurdwara." },
+      { type: "fill", q: "Eid-ul-Fitr marks the end of a month-long ___.",
+        accept: ["fast", "fasting", "roza"],
+        explain: "Eid-ul-Fitr is celebrated after the month of Ramadan, when people fast." },
+      { type: "mcq", q: "What do elders give to children on Eid?",
+        options: ["Eidi", "Diyas", "Tinsel", "Rakhi"],
+        answer: "Eidi",
+        explain: "On Eid, elders give Eidi, which means gifts or money, to children." },
+      { type: "fill", q: "Dussehra celebrates Lord Ram's victory over the ten-headed ___.",
+        accept: ["ravan", "ravana"],
+        explain: "Dussehra reminds us that good always wins over evil." },
+      { type: "mcq", q: "On which day of Navratri is Dussehra celebrated?",
+        options: ["First day", "Fifth day", "Tenth day", "Last day of the year"],
+        answer: "Tenth day",
+        explain: "Dussehra is celebrated on the tenth day of Navratri." },
+      { type: "fill", q: "Diwali is also known as the festival of ___.",
+        accept: ["lights", "light"],
+        explain: "People light diyas and lamps during Diwali." },
+      { type: "fill", q: "Diwali celebrates the return of Lord Ram to ___ after 14 years of exile.",
+        accept: ["ayodhya"],
+        explain: "Lord Ram returned to Ayodhya after 14 years away." },
+      { type: "mcq", q: "On which date is Christmas celebrated?",
+        options: ["25 December", "26 January", "2 October", "15 August"],
+        answer: "25 December",
+        explain: "Christmas is celebrated on 25 December every year." },
+      { type: "mcq", q: "What do people sing in church on Christmas Eve?",
+        options: ["Carols", "Lullabies", "Tongue twisters", "Nursery rhymes"],
+        answer: "Carols",
+        explain: "Carols are festive songs sung during Christmas." },
+      { type: "mcq", q: "Rakhsha Bandhan celebrates the bond between ___.",
+        options: ["siblings", "farmers", "teachers", "kings"],
+        answer: "siblings",
+        explain: "On Rakhsha Bandhan, brothers and sisters tie rakhi on each other's wrist." },
+      { type: "fill", q: "Pongal is a harvest festival celebrated in the state of ___.",
+        accept: ["tamil nadu", "tamilnadu"],
+        explain: "Pongal is celebrated in Tamil Nadu to thank the sun and the rain." },
+      { type: "mcq", q: "Which harvest festival is celebrated in Kerala with flower rangolis and boat races?",
+        options: ["Onam", "Lohri", "Bihu", "Baisakhi"],
+        answer: "Onam",
+        explain: "Onam is the harvest festival of Kerala." },
+      { type: "mcq", q: "Lohri is celebrated in Punjab with a ___.",
+        options: ["bonfire", "fireworks", "boat race", "kite festival"],
+        answer: "bonfire",
+        explain: "People sing, dance and gather around a bonfire during Lohri." },
+      { type: "mcq", q: "Which festival marks the beginning of the Sikh New Year?",
+        options: ["Baisakhi", "Onam", "Bihu", "Pongal"],
+        answer: "Baisakhi",
+        explain: "Baisakhi celebrates the beginning of the Sikh New Year." },
+      { type: "mcq", q: "Which national festival celebrates India's freedom from British rule?",
+        options: ["Independence Day", "Republic Day", "Gandhi Jayanti", "Diwali"],
+        answer: "Independence Day",
+        explain: "India became free from British rule on 15 August 1947." },
+
+      { type: "mcq", q: "Guru Nanak Gurpurab is also known as ___.",
+        options: ["Guru Nanak Jayanti", "Baisakhi", "Lohri", "Onam"],
+        answer: "Guru Nanak Jayanti",
+        explain: "Guru Nanak Gurpurab is also known as Guru Nanak Jayanti." },
+      { type: "mcq", q: "Which festival celebrates the birth of Lord Mahavira?",
+        options: ["Mahavir Jayanti", "Buddha Purnima", "Ganesh Chaturthi", "Rakhsha Bandhan"],
+        answer: "Mahavir Jayanti",
+        explain: "Mahavir Jayanti celebrates the birth of Lord Mahavira." },
+      /* ---- Part B: spelling, relationships, matching, choose-all, short and long answers, pictures, passages ---- */
+      { type: "fill", q: "Spell the name of the sweet dish made from vermicelli on Eid.",
+        accept: ["sewain", "sewaiyan"],
+        explain: "Sewain is a sweet dish made from vermicelli on Eid." },
+      { type: "fill", q: "Spell the word for the models or statues of Ravan that are burnt on Dussehra.",
+        accept: ["effigies", "effigy"],
+        explain: "Effigies are models or statues of people or mythological figures." },
+      { type: "fill", q: "Spell the word for the festive songs sung at Christmas.",
+        accept: ["carols", "carol"],
+        explain: "Carols are Christian festive songs sung during Christmas." },
+      { type: "fill", q: "Spell the name of the dance performed with sticks during Navratri.",
+        accept: ["dandiya", "dandiya raas"],
+        explain: "People perform dandiya, a dance with sticks, during Navratri." },
+      { type: "fill", q: "Spell the word for the decorated designs made on the floor at home during festivals.",
+        accept: ["rangoli"],
+        explain: "A rangoli is a colourful design made on the floor during festivals." },
+      { type: "fill", q: "Spell the word for the small oil lamps lit during Diwali.",
+        accept: ["diya", "diyas"],
+        explain: "Diyas are small oil lamps that light up homes during Diwali." },
+      { type: "match", q: "Match each festival with what it celebrates.",
+        pairs: [["Guru Nanak Gurpurab", "Birth of Guru Nanak"], ["Dussehra", "Lord Ram's victory over Ravan"], ["Diwali", "Return of Lord Ram to Ayodhya"], ["Christmas", "Birth of Jesus Christ"]],
+        rights: ["Birth of Jesus Christ", "Return of Lord Ram to Ayodhya", "Birth of Guru Nanak", "Lord Ram's victory over Ravan"],
+        explain: "Guru Nanak Gurpurab celebrates the birth of Guru Nanak. Dussehra celebrates Ram's victory over Ravan. Diwali celebrates Ram's return to Ayodhya. Christmas celebrates the birth of Jesus Christ." },
+      { type: "match", q: "Match each dance form with its state.",
+        pairs: [["Bharatanatyam", "Tamil Nadu"], ["Kathak", "Uttar Pradesh"], ["Odissi", "Odisha"], ["Bihu", "Assam"]],
+        rights: ["Uttar Pradesh", "Assam", "Tamil Nadu", "Odisha"],
+        explain: "Bharatanatyam is from Tamil Nadu, Kathak from Uttar Pradesh, Odissi from Odisha and Bihu from Assam." },
+      { type: "multi", q: "Which of these are classical dance forms of India? Tick all the correct answers.",
+        options: ["Bharatanatyam", "Bhangra", "Kathak", "Garba", "Odissi"],
+        answers: ["Bharatanatyam", "Kathak", "Odissi"],
+        explain: "Bharatanatyam, Kathak and Odissi are classical dances. Bhangra and Garba are folk dances." },
+      { type: "multi", q: "Which of these are folk dances of India? Tick all the correct answers.",
+        options: ["Bhangra", "Kuchipudi", "Lavani", "Kathakali", "Garba"],
+        answers: ["Bhangra", "Lavani", "Garba"],
+        explain: "Bhangra, Lavani and Garba are folk dances. Kuchipudi and Kathakali are classical dances." },
+      { type: "multi", q: "Which of these are harvest festivals? Tick all the correct answers.",
+        options: ["Pongal", "Christmas", "Lohri", "Eid-ul-Fitr", "Onam"],
+        answers: ["Pongal", "Lohri", "Onam"],
+        explain: "Pongal, Lohri and Onam are harvest festivals. Christmas and Eid-ul-Fitr are not." },
+      { type: "mcq", q: "Look at the picture. Which festival is shown?",
+        pic: '<div class="emoji">🎄</div>',
+        options: ["Christmas", "Eid", "Lohri", "Onam"],
+        answer: "Christmas",
+        explain: "The picture shows a Christmas tree, decorated with stars, tinsel and gifts." },
+      { type: "mcq", q: "On which date is Gandhi Jayanti celebrated?",
+        options: ["2 October", "15 August", "26 January", "25 December"],
+        answer: "2 October",
+        explain: "Gandhi Jayanti is celebrated on 2 October every year." },
+      { type: "fill", q: "Name the memorial in Delhi where people pay homage to Mahatma Gandhi on Gandhi Jayanti.",
+        accept: ["raj ghat", "rajghat"],
+        explain: "People offer flowers at Mahatma Gandhi's samadhi at Raj Ghat." },
+      { type: "short", q: "Name any two festivals celebrated in India.",
+        keywords: ["diwali", "eid", "christmas", "dussehra", "navratri", "guru nanak", "onam", "pongal", "lohri", "baisakhi", "bihu", "rakhsha", "buddha purnima", "mahavir", "ganesh", "republic", "independence"],
+        explain: "Diwali, Eid, Christmas, Pongal and Onam are some festivals celebrated in India." },
+      { type: "short", q: "How is Republic Day celebrated?",
+        keywords: ["parade", "flag", "unfurl", "president", "kartavya", "tableau"],
+        explain: "On Republic Day, the President unfurls the flag at Kartavya Path and parades are held." },
+      { type: "short", q: "How is Eid-ul-Fitr celebrated?",
+        keywords: ["new clothes", "prayer", "mosque", "eidi", "sewain", "gift"],
+        explain: "People wear new clothes, offer prayers at mosques and give Eidi to children." },
+      { type: "short", q: "Name two classical dance forms of India.",
+        keywords: ["bharatanatyam", "kathak", "odissi", "kathakali", "mohiniattam", "kuchipudi", "manipuri", "sattriya"],
+        explain: "Bharatanatyam, Kathak, Odissi, Kathakali, Mohiniattam, Kuchipudi, Manipuri and Sattriya are classical dances." },
+      { type: "long", q: "Describe how Diwali is celebrated.",
+        model: "People decorate their houses with diyas and lights, and wear new clothes. They also exchange gifts and sweets with friends and family.",
+        explain: "Mention the diyas and lights, the new clothes, and the sharing of gifts and sweets." },
+      { type: "long", q: "How are Navratri and Dussehra connected? Name one dance performed during Navratri.",
+        model: "Navratri is the nine days before Dussehra. Dussehra is celebrated on the tenth day, to mark Lord Ram's victory over Ravan. During Navratri, people perform garba or dandiya.",
+        explain: "Say that Navratri comes before Dussehra, and name garba or dandiya." },
+      { type: "mcq", q: "Read the passage. What does Ravi's family cook for Pongal?",
+        passage: "Ravi's family celebrates Pongal in Tamil Nadu. They cook rice with jaggery and milk to thank the sun, rain and farm animals.",
+        options: ["Rice with jaggery and milk", "Sewain", "Carols", "Langar"],
+        answer: "Rice with jaggery and milk",
+        explain: "The passage says they cook rice with jaggery and milk." },
+      { type: "short", q: "Read the passage. Why does Ravi's family cook rice for Pongal?",
+        passage: "Ravi's family celebrates Pongal in Tamil Nadu. They cook rice with jaggery and milk to thank the sun, rain and farm animals.",
+        keywords: ["thank", "sun", "rain", "farm"],
+        explain: "They cook rice to thank the sun, the rain and the farm animals." },
+      { type: "fill", q: "Ganesh Chaturthi celebrates the birthday of Lord ___.",
+        accept: ["ganesha", "ganesh"],
+        explain: "Ganesh Chaturthi celebrates the birthday of Lord Ganesha." },
+      { type: "fill", q: "Buddha Purnima celebrates the birth of Gautam ___.",
+        accept: ["buddha"],
+        explain: "Buddha Purnima celebrates the birth of Gautam Buddha." },
+      { type: "mcq", q: "Which festival is celebrated especially in Maharashtra?",
+        options: ["Ganesh Chaturthi", "Onam", "Bihu", "Pongal"],
+        answer: "Ganesh Chaturthi",
+        explain: "Ganesh Chaturthi is celebrated in many places, especially in Maharashtra." },
+      { type: "multi", q: "Which of these are national festivals of India? Tick all the correct answers.",
+        options: ["Independence Day", "Republic Day", "Diwali", "Gandhi Jayanti", "Christmas"],
+        answers: ["Independence Day", "Republic Day", "Gandhi Jayanti"],
+        explain: "Independence Day, Republic Day and Gandhi Jayanti are national festivals. Diwali and Christmas are not." },
+      { type: "match", q: "Match each harvest festival with its state.",
+        pairs: [["Pongal", "Tamil Nadu"], ["Onam", "Kerala"], ["Bihu", "Assam"], ["Lohri", "Punjab"]],
+        rights: ["Assam", "Kerala", "Punjab", "Tamil Nadu"],
+        explain: "Pongal is from Tamil Nadu, Onam from Kerala, Bihu from Assam and Lohri from Punjab." },
+      { type: "short", q: "Name two folk dances of India.",
+        keywords: ["bhangra", "lavani", "garba", "kalbelia", "bihu", "dhunuchi", "chhau"],
+        explain: "Bhangra, Lavani, Garba, Kalbelia, Bihu, Dhunuchi and Chhau are folk dances." },
+      { type: "long", q: "Name one classical dance and one folk dance. Say which state each comes from.",
+        model: "Bharatanatyam is a classical dance from Tamil Nadu. Bhangra is a folk dance from Punjab.",
+        explain: "Name one classical dance with its state, and one folk dance with its state." },
+      { type: "mcq", q: "Read the passage. What do people do in church on Christmas Eve?",
+        passage: "On Christmas Eve, people light candles and sing carols in the church. Gifts, cards and cakes are shared with friends and family.",
+        options: ["Light candles and sing carols", "Burn effigies", "Fly kites", "Eat vermicelli"],
+        answer: "Light candles and sing carols",
+        explain: "The passage says people light candles and sing carols in the church on Christmas Eve." },
+      { type: "match", q: "Write whether each dance is a classical or a folk dance. Match each dance with its type.",
+        pairs: [["Kathakali", "Classical dance"], ["Bhangra", "Folk dance"], ["Mohiniattam", "Classical dance"], ["Lavani", "Folk dance"]],
+        rights: ["Folk dance", "Classical dance"],
+        explain: "Kathakali and Mohiniattam are classical dances. Bhangra and Lavani are folk dances." },
+      { type: "match", q: "Match each national festival with the date on which it is celebrated.",
+        pairs: [["Republic Day", "26 January"], ["Independence Day", "15 August"], ["Gandhi Jayanti", "2 October"]],
+        rights: ["2 October", "26 January", "15 August"],
+        explain: "Republic Day is on 26 January, Independence Day on 15 August and Gandhi Jayanti on 2 October." }
+    ]
+  },
+  ch11: {
+    title: "Chapter 11: Introducing the Past",
+    questions: [
+      { type: "mcq", q: "What is history?",
+        options: ["The study of past events", "The study of stars", "The study of plants", "The study of weather"],
+        answer: "The study of past events",
+        explain: "History is the study of events that happened in the past." },
+      { type: "fill", q: "The word 'history' comes from the Latin word '___'.",
+        accept: ["historia"],
+        explain: "The word history comes from the Latin word historia, which means accounts or details." },
+      { type: "mcq", q: "What is a person who studies or writes about history called?",
+        options: ["Historian", "Scientist", "Doctor", "Farmer"],
+        answer: "Historian",
+        explain: "A historian studies or writes about the past." },
+      { type: "fill", q: "Old coins, tools and jewellery are examples of ___ of history.",
+        accept: ["sources", "source"],
+        explain: "Objects used by people in the past are sources of history." },
+      { type: "mcq", q: "Which of these is a written source of history?",
+        options: ["Manuscript", "Coin", "Utensil", "Monument"],
+        answer: "Manuscript",
+        explain: "A manuscript is an old book or paper written by hand in an earlier period." },
+      { type: "mcq", q: "What is a timeline?",
+        options: ["A line that shows events in order of time", "A map of India", "A list of festivals", "A kind of dance"],
+        answer: "A line that shows events in order of time",
+        explain: "A timeline shows important events in chronological (time) order." },
+      { type: "fill", q: "The calendar we use today is called the ___ Calendar.",
+        accept: ["gregorian"],
+        explain: "The Gregorian Calendar was developed in Europe in 1582 CE." },
+      { type: "mcq", q: "What is the name of the Indian national calendar?",
+        options: ["Saka", "Gregorian", "Mughal", "Roman"],
+        answer: "Saka",
+        explain: "The Saka calendar is the Indian national calendar." },
+      { type: "mcq", q: "Which term is used for years after the birth of Jesus Christ?",
+        options: ["BCE", "CE", "Gregorian", "Saka"],
+        answer: "CE",
+        explain: "CE stands for Common Era, the years after the birth of Jesus Christ." },
+      { type: "fill", q: "Years before the birth of Jesus Christ are written as ___.",
+        accept: ["bce", "before common era"],
+        explain: "BCE stands for Before Common Era." },
+      { type: "mcq", q: "In a horizontal timeline, where are the earlier dates written?",
+        options: ["On the left", "On the right", "At the top", "At the bottom"],
+        answer: "On the left",
+        explain: "Earlier dates are on the left, and recent dates are on the right." },
+      { type: "mcq", q: "Which period of Indian history began around 1750 CE?",
+        options: ["Ancient Period", "Medieval Period", "Modern Period", "Prehistoric Period"],
+        answer: "Modern Period",
+        explain: "The Modern Period in India is generally believed to have begun around 1750 CE." },
+      { type: "fill", q: "The Ancient Period of India began with the ___ civilization.",
+        accept: ["harappan", "harappa", "indus valley", "indus valley civilization", "indus"],
+        explain: "The Harappan civilization, also called the Indus Valley Civilization, began around 2600 BCE." },
+      { type: "mcq", q: "Which dynasty was founded by Chandragupta Maurya?",
+        options: ["Mauryan dynasty", "Mughal dynasty", "Slave dynasty", "Chola dynasty"],
+        answer: "Mauryan dynasty",
+        explain: "Chandragupta Maurya founded the Mauryan dynasty in 321 BCE." },
+      { type: "mcq", q: "Who founded the Mughal empire?",
+        options: ["Babur", "Akbar", "Ashoka", "Qutbuddin Aibak"],
+        answer: "Babur",
+        explain: "Babur founded the Mughal empire in 1526 CE." },
+      { type: "fill", q: "The tribes who came from Central Asia to India around 1500 BCE are called ___.",
+        accept: ["indo-aryans", "indo aryans", "indo-aryan", "indo aryan"],
+        explain: "The Indo-Aryans came from Central Asia and settled in north India." },
+      { type: "mcq", q: "Which rulers governed the southern part of India during the Sangam Period?",
+        options: ["Chera, Chola and Pandya kings", "Mughal emperors", "Gupta kings", "Mauryan kings"],
+        answer: "Chera, Chola and Pandya kings",
+        explain: "The Chera, Chola and Pandya kings ruled the south during the Sangam Period." },
+      { type: "mcq", q: "Which period is called the Golden Age of ancient India?",
+        options: ["Gupta period", "Mughal period", "Modern period", "Sangam period"],
+        answer: "Gupta period",
+        explain: "Historians call the Gupta period, from about 320 CE to 550 CE, the Golden Age." },
+
+      { type: "mcq", q: "What does the Latin word 'modo', which gave us 'modern', mean?",
+        options: ["Now", "Past", "Ancient", "Dynasty"],
+        answer: "Now",
+        explain: "The word modern comes from the Latin word modo, which means now." },
+      { type: "mcq", q: "Which kingdom was the most powerful kingdom of north India in the Ancient Period?",
+        options: ["Magadha", "Mughal", "Chola", "Pandya"],
+        answer: "Magadha",
+        explain: "Magadha was the most powerful kingdom of north India in the Ancient Period." },
+      /* ---- Part B: spelling, relationships, matching, choose-all, short and long answers, pictures, passages ---- */
+      { type: "fill", q: "Spell the word for old books and papers written by hand in the past.",
+        accept: ["manuscript", "manuscripts"],
+        explain: "Manuscripts were written by hand before printing was invented." },
+      { type: "fill", q: "Spell the word for writings cut in stone or metal.",
+        accept: ["inscription", "inscriptions"],
+        explain: "Inscriptions are words cut in stone or metal, such as Ashoka's pillars." },
+      { type: "fill", q: "Spell the word for a group of countries or states controlled by one ruler.",
+        accept: ["empire"],
+        explain: "The Mughal empire was a large empire ruled by Mughal emperors." },
+      { type: "fill", q: "Spell the word for a series of rulers from the same family.",
+        accept: ["dynasty"],
+        explain: "The Mauryan dynasty was a series of rulers from the same family." },
+      { type: "fill", q: "Spell the word for a group of people with the same customs, language and religion.",
+        accept: ["tribe"],
+        explain: "A tribe is a group of people who share the same customs, language and religion." },
+      { type: "fill", q: "Spell the word for a horizontal line that shows events in order of time.",
+        accept: ["timeline"],
+        explain: "A timeline shows events in order, with earlier events on the left." },
+      { type: "match", q: "Match each ruler with the dynasty or empire they founded.",
+        pairs: [["Chandragupta Maurya", "Mauryan dynasty"], ["Qutbuddin Aibak", "Slave dynasty"], ["Babur", "Mughal empire"]],
+        rights: ["Slave dynasty", "Mughal empire", "Mauryan dynasty"],
+        explain: "Chandragupta Maurya founded the Mauryan dynasty, Qutbuddin Aibak the Slave dynasty and Babur the Mughal empire." },
+      { type: "match", q: "Match each period of Indian history with its time.",
+        pairs: [["Ancient Period", "Ended around 700 CE"], ["Medieval Period", "700 CE to 1750 CE"], ["Modern Period", "1750 CE onwards"]],
+        rights: ["700 CE to 1750 CE", "1750 CE onwards", "Ended around 700 CE"],
+        explain: "The Ancient Period ended around 700 CE, the Medieval Period ran from 700 CE to 1750 CE, and the Modern Period began in 1750 CE." },
+      { type: "multi", q: "Which of these are sources of history? Tick all the correct answers.",
+        options: ["Coins", "Manuscripts", "Paintings", "Rain clouds"],
+        answers: ["Coins", "Manuscripts", "Paintings"],
+        explain: "Coins, manuscripts and paintings tell us about the past. Rain clouds do not." },
+      { type: "multi", q: "Which of these were rulers in the Medieval Period? Tick all the correct answers.",
+        options: ["Razia Sultan", "Akbar", "Iltutmish", "Ashoka", "Rajaraja I"],
+        answers: ["Razia Sultan", "Iltutmish", "Akbar"],
+        explain: "Razia Sultan, Iltutmish and Akbar ruled in the Medieval Period. Ashoka ruled in the Ancient Period." },
+      { type: "multi", q: "Which of these were rulers of the Mughal dynasty? Tick all the correct answers.",
+        options: ["Akbar", "Jahangir", "Shah Jahan", "Ashoka", "Rajaraja I"],
+        answers: ["Akbar", "Jahangir", "Shah Jahan"],
+        explain: "Akbar, Jahangir and Shah Jahan were Mughal rulers. Ashoka and Rajaraja I were not." },
+      { type: "mcq", q: "Which ruler put up rock and pillar inscriptions so that people could read his messages?",
+        options: ["Ashoka", "Akbar", "Ravan", "Qutbuddin Aibak"],
+        answer: "Ashoka",
+        explain: "Ashoka put up inscriptions in different parts of his empire." },
+      { type: "mcq", q: "Which ruler was the son of Rajaraja I?",
+        options: ["Rajendra Chola I", "Akbar", "Ashoka", "Babur"],
+        answer: "Rajendra Chola I",
+        explain: "Rajendra Chola I was the son of Rajaraja I. Both were powerful Chola kings." },
+      { type: "fill", q: "Mahmud of Ghazni and Muhammad Ghori came from ___ to attack Indian kingdoms.",
+        accept: ["central asia", "central asian"],
+        explain: "They were rulers of Central Asia who attacked Indian kingdoms to loot their wealth." },
+      { type: "fill", q: "The English East India Company came to India from ___.",
+        accept: ["great britain", "britain", "england", "uk", "united kingdom"],
+        explain: "The English East India Company came from Great Britain." },
+      { type: "fill", q: "On which date did India win its independence from British rule?",
+        accept: ["15 august 1947", "15 august", "15th august 1947", "15th august", "15 aug 1947"],
+        explain: "India won independence on 15 August 1947." },
+      { type: "short", q: "Name two sources of history.",
+        keywords: ["coin", "manuscript", "painting", "tool", "monument", "utensil", "jewellery", "inscription", "furniture"],
+        explain: "Coins, manuscripts, paintings, tools and monuments are sources of history." },
+      { type: "short", q: "Name two periods of Indian history.",
+        keywords: ["ancient", "medieval", "modern"],
+        explain: "Indian history is divided into the Ancient, Medieval and Modern Periods." },
+      { type: "long", q: "Why do we use BCE and CE on a timeline? Explain in your own words.",
+        model: "BCE means Before Common Era, for years before the birth of Jesus Christ. CE means Common Era, for years after his birth. The calendar starts counting from year 1, the year Jesus Christ was born.",
+        explain: "Explain what BCE and CE mean, and that the years are counted from the birth of Jesus Christ." },
+      { type: "long", q: "Describe the Modern Period of Indian history.",
+        model: "The Modern Period began around 1750 CE. European trading companies, such as the English East India Company, became powerful and ruled many parts of India. Indians then fought for freedom, and India became independent on 15 August 1947.",
+        explain: "Mention the trading companies, the fight for freedom and the date of independence." },
+      { type: "mcq", q: "Read the passage. What kind of source of history is the coin?",
+        passage: "Asha's teacher showed a very old coin in class. The coin was made many years ago and shows a king's face. Asha said the coin helps us learn about the past.",
+        options: ["A source of history", "A festival", "A dance form", "A timeline"],
+        answer: "A source of history",
+        explain: "An old coin is an object used in the past, so it is a source of history." },
+      { type: "short", q: "Read the passage. How can the coin help us learn about the past?",
+        passage: "Asha's teacher showed a very old coin in class. The coin was made many years ago and shows a king's face. Asha said the coin helps us learn about the past.",
+        keywords: ["past", "history", "made by people", "used by people"],
+        explain: "The coin was made and used by people long ago, so it tells us about the past." },
+      { type: "fill", q: "Spell the word for a country or group of people ruled by a king or a queen.",
+        accept: ["kingdom"],
+        explain: "A kingdom is a country ruled by a king or a queen." },
+      { type: "fill", q: "The Sangam Period flourished in the ___ part of India.",
+        accept: ["southern", "south"],
+        explain: "Most of the southern parts of India flourished during the Sangam Period." },
+      { type: "mcq", q: "Which of these is an event of the Modern Period?",
+        options: ["India's independence in 1947", "Harappan civilization", "Mauryan dynasty", "Sangam Period"],
+        answer: "India's independence in 1947",
+        explain: "India became independent on 15 August 1947, in the Modern Period." },
+      { type: "multi", q: "Which of these European trading companies came to India? Tick all the correct answers.",
+        options: ["Dutch", "Portuguese", "French", "Chola"],
+        answers: ["Dutch", "Portuguese", "French"],
+        explain: "The Dutch, Portuguese and French trading companies came to India. Chola was an Indian dynasty." },
+      { type: "match", q: "Match each ruler with what he is known for.",
+        pairs: [["Ashoka", "Rock and pillar inscriptions"], ["Chandragupta Maurya", "Founded the Mauryan dynasty"], ["Rajaraja I", "Contribution to art and architecture"]],
+        rights: ["Founded the Mauryan dynasty", "Contribution to art and architecture", "Rock and pillar inscriptions"],
+        explain: "Ashoka put up inscriptions, Chandragupta Maurya founded the Mauryan dynasty, and Rajaraja I contributed to art and architecture." },
+      { type: "short", q: "Name two powerful kingdoms of the Medieval Period in the south.",
+        keywords: ["chola", "vijayanagar", "bahmani"],
+        explain: "The Chola, Vijayanagar and Bahmani kingdoms were powerful in the south in the Medieval Period." },
+      { type: "short", q: "What was the main motive of Mahmud of Ghazni and Muhammad Ghori?",
+        keywords: ["loot", "wealth", "attack"],
+        explain: "Their main motive was to loot the wealth of Indian kingdoms." },
+      { type: "long", q: "Why is the Gupta period called the Golden Age of ancient India?",
+        model: "The Gupta period, from about 320 CE to 550 CE, is called the Golden Age. Art, culture, science, mathematics, astronomy and grammar became very popular during this time.",
+        explain: "Say that art, culture, science and other subjects became popular in this period." },
+      { type: "match", q: "Match each event with the year in which it happened. Then think about which came first.",
+        pairs: [["Indo-Aryans settle in India", "1500 BCE"], ["Mauryan dynasty founded", "321 BCE"], ["Slave dynasty founded", "1206 CE"], ["India becomes independent", "1947"]],
+        rights: ["1206 CE", "1947", "321 BCE", "1500 BCE"],
+        explain: "In order: 1500 BCE, then 321 BCE, then 1206 CE, then 1947." },
+      { type: "match", q: "Classify each person under the period of Indian history they belong to.",
+        pairs: [["Chandragupta Maurya", "Ancient Period"], ["Mahmud of Ghazni", "Medieval Period"], ["Mahatma Gandhi", "Modern Period"]],
+        rights: ["Modern Period", "Ancient Period", "Medieval Period"],
+        explain: "Chandragupta Maurya is Ancient, Mahmud of Ghazni is Medieval and Mahatma Gandhi is Modern." },
+      { type: "fill", q: "Complete the concept map: The Gupta period, the Golden Age, ruled from about 320 CE to ___ CE.",
+        accept: ["550", "550 ce"],
+        explain: "The Gupta period, the Golden Age, was from about 320 CE to 550 CE." }
+    ]
+  }
+};
+
+/* ---------- Storage (localStorage, with safe fallback) ---------- */
+const STORE_KEY = "saanvi-social-results-v1";
+const ASSESSMENT_ID = "2026-dec-05---social--chp09-chp11--rev1";   // must match the file name (without .html)
+function loadResults() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+  catch (e) { return []; }
+}
+function saveResults(list) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); return true; }
+  catch (e) { return false; }
+}
+
+/* ---------- Helpers ---------- */
+/* Draws a ruler (0-10 cm) with a yellow pencil of the given length in cm. */
+function rulerSvg(cm) {
+  let ticks = "";
+  for (let i = 0; i <= 10; i++) {
+    const x = 10 + i * 28;
+    ticks += `<line x1="${x}" y1="40" x2="${x}" y2="58" stroke="#8a6d3b"/>` +
+             `<text x="${x}" y="72" font-size="11" text-anchor="middle" fill="currentColor">${i}</text>`;
+  }
+  return `<svg viewBox="0 0 320 84" style="max-width:340px;width:100%">
+    <rect x="10" y="8" width="${cm * 28}" height="16" rx="3" fill="#ffd54f" stroke="#8a6d3b"/>
+    <rect x="10" y="40" width="280" height="18" fill="#f7e7b5" stroke="#8a6d3b"/>${ticks}</svg>`;
+}
+/* Simple picture: light source, opaque box, and the shadow it makes. */
+function shadowSvg() { return `<svg viewBox="0 0 320 120" style="max-width:340px;width:100%">
+  <circle cx="30" cy="60" r="20" fill="#ffd54f"/>
+  <line x1="55" y1="60" x2="110" y2="60" stroke="#ffb300" stroke-dasharray="4 3"/>
+  <rect x="120" y="35" width="40" height="50" fill="#8d6e63"/>
+  <line x1="165" y1="60" x2="230" y2="60" stroke="#ffb300" stroke-dasharray="4 3"/>
+  <rect x="230" y="35" width="50" height="50" fill="#424242" opacity="0.8"/>
+  <text x="30" y="108" font-size="11" text-anchor="middle" fill="currentColor">Light</text>
+  <text x="140" y="108" font-size="11" text-anchor="middle" fill="currentColor">Box</text>
+  <text x="255" y="108" font-size="11" text-anchor="middle" fill="currentColor">Shadow</text>
+</svg>`; }
+/* Returns the current local date and time in the format a datetime-local input uses. */
+function localNowValue() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+const $ = (id) => document.getElementById(id);
+const norm = (s) => String(s).toLowerCase().trim().replace(/\.$/, "").replace(/\s+/g, " ");
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- Build quiz views ---------- */
+function buildChapter(key) {
+  const ch = CHAPTERS[key];
+  const box = $("view-" + key);
+  let html = `<div class="card"><h2>${ch.title}</h2>
+    <p class="muted">Answer every question, then press <b>Submit answers</b>.</p>`;
+  let prevPassage = null;
+  ch.questions.forEach((q, i) => {
+    const name = `${key}-q${i}`;
+    if (q.passage && q.passage !== prevPassage) {
+      html += `<div class="passage"><b>Read this:</b><p>${escapeHtml(q.passage)}</p></div>`;
+    }
+    prevPassage = q.passage || null;
+    if (q.pic) html += `<div class="pic">${q.pic}</div>`;   // pic is written by us, not by the user
+    html += `<div class="q"><div class="q-title">Q${i + 1}. ${escapeHtml(q.q)}</div>`;
+    switch (q.type) {
+      case "mcq":
+        q.options.forEach((opt) => {
+          html += `<label class="opt"><input type="radio" name="${name}" value="${escapeHtml(opt)}">${escapeHtml(opt)}</label>`;
+        });
+        break;
+      case "multi":
+        q.options.forEach((opt) => {
+          html += `<label class="opt"><input type="checkbox" name="${name}" value="${escapeHtml(opt)}">${escapeHtml(opt)}</label>`;
+        });
+        html += `<p class="muted">Tick all the correct answers.</p>`;
+        break;
+      case "match":
+        html += `<div class="match">`;
+        q.pairs.forEach((p, j) => {
+          const opts = q.rights.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+          html += `<div class="mrow"><span>${escapeHtml(p[0])}</span>
+                   <select id="${name}-m${j}"><option value="">-- choose --</option>${opts}</select></div>`;
+        });
+        html += `</div>`;
+        break;
+      case "short":
+        html += `<textarea id="${name}" rows="2" placeholder="Write your answer here" aria-label="Answer ${i + 1}"></textarea>`;
+        break;
+      case "long":
+        html += `<textarea id="${name}" rows="5" placeholder="Write your answer here" aria-label="Answer ${i + 1}"></textarea>
+                 <p class="muted">This answer is not marked automatically. The model answer will be shown after you submit.</p>`;
+        break;
+      default: // fill-in and spelling
+        html += `<input type="text" id="${name}" placeholder="Type your answer" aria-label="Answer ${i + 1}">`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="row" style="margin-top:12px">
+      <label for="${key}-when"><b>Date and time of this attempt:</b></label>
+      <input type="datetime-local" id="${key}-when" required aria-required="true">
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button data-submit="${key}">Submit answers</button>
+      <button class="secondary" data-reset="${key}">Clear answers</button>
+      <span class="muted" id="${key}-draft-status" aria-live="polite"></span>
+    </div></div>
+    <div id="${key}-result"></div>`;
+  box.innerHTML = html;
+  $(key + "-when").value = localNowValue();
+  restoreDraft(key);
+}
+
+function getAnswer(key, i, q) {
+  const name = `${key}-q${i}`;
+  switch (q.type) {
+    case "mcq": {
+      const sel = document.querySelector(`input[name="${name}"]:checked`);
+      return sel ? sel.value : "";
+    }
+    case "multi":
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((c) => c.value);
+    case "match":
+      return q.pairs.map((p, j) => $(`${name}-m${j}`).value);
+    case "short":
+    case "long":
+      return $(name).value.trim();
+    default:
+      return $(name).value.trim();
+  }
+}
+
+/* Returns true/false, or null when the question is not marked automatically. */
+function isCorrect(q, given) {
+  switch (q.type) {
+    case "mcq":
+      return !!given && given === q.answer;
+    case "multi":
+      return given.length === q.answers.length && q.answers.every((a) => given.includes(a));
+    case "match":
+      return q.pairs.every((p, j) => given[j] === p[1]);
+    case "short":
+      return !!given && q.keywords.some((k) => norm(given).includes(norm(k)));
+    case "long":
+      return null;
+    default:
+      return !!given && q.accept.map(norm).includes(norm(given));
+  }
+}
+
+function shownAnswer(q, given) {
+  if (q.type === "multi") return given.length ? given.join(", ") : "(not answered)";
+  if (q.type === "match") {
+    return q.pairs.map((p, j) => `${p[0]} → ${given[j] || "(not answered)"}`).join("; ");
+  }
+  return given || "(not answered)";
+}
+
+function correctAnswerText(q) {
+  switch (q.type) {
+    case "mcq": return q.answer;
+    case "multi": return q.answers.join(", ");
+    case "match": return q.pairs.map((p) => `${p[0]} → ${p[1]}`).join("; ");
+    case "short": return "Any answer that includes: " + q.keywords.join(", ");
+    case "long": return q.model;
+    default: return q.accept[0];
+  }
+}
+
+function resultItemHtml(it) {
+  const cls = it.ungraded ? "neutral" : (it.correct ? "right" : "wrong");
+  const mark = it.ungraded ? "✎" : (it.correct ? "✔" : "✘");
+  let extra = "";
+  if (it.ungraded) extra = `<div>Model answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`;
+  else if (!it.correct) extra = `<div>Correct answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`;
+  return `<div class="result-item ${cls}">
+    <div><b>${mark} Q${it.no}.</b> ${escapeHtml(it.question)}</div>
+    <div>Your answer: <b>${escapeHtml(it.given)}</b></div>
+    ${extra}
+    ${it.explain ? `<div class="muted">${escapeHtml(it.explain)}</div>` : ""}
+  </div>`;
+}
+
+/* ---------- Submit ---------- */
+function submitChapter(key) {
+  const ch = CHAPTERS[key];
+  const studentName = $("name").value.trim() || "Student";
+  const enteredAt = $(key + "-when").value;
+  if (!enteredAt) {
+    alert("Please enter the date and time before submitting.");
+    $(key + "-when").focus();
+    return;
+  }
+  const whenText = enteredAt.replace("T", " ");
+  const items = [];
+  let score = 0;
+  let graded = 0;
+
+  ch.questions.forEach((q, i) => {
+    const given = getAnswer(key, i, q);
+    const ok = isCorrect(q, given);
+    if (ok !== null) { graded++; if (ok) score++; }
+    items.push({
+      no: i + 1, question: q.q, given: shownAnswer(q, given), correct: ok === true,
+      ungraded: ok === null, correctAnswer: correctAnswerText(q), explain: q.explain || ""
+    });
+  });
+
+  const total = graded;
+  const pct = total ? Math.round((score / total) * 100) : 0;
+  const attempt = {
+    id: Date.now(), assessmentId: ASSESSMENT_ID, student: studentName, chapter: key, chapterTitle: ch.title,
+    enteredAt, submittedAt: new Date().toISOString(), score, total, pct, items
+  };
+  const all = loadResults();
+  all.push(attempt);
+  const saved = saveResults(all);
+  if (saved) {
+    try { localStorage.removeItem(draftKey(key)); } catch (e) {}
+    // Save the result as a file for git (called directly from the click, so the browser allows the save dialog)
+    saveAttemptFile(attempt).then((how) => {
+      $("topbar-status").textContent = how === "saved" ? "Result file saved. Commit it to git."
+        : how === "downloaded" ? "Result file downloaded. Move it into the results folder and commit it to git."
+        : how === "cancelled" ? "Result file not saved. Use Download results in My Results."
+        : "";
+    });
+  }
+
+  const cheer = pct >= 80 ? "Excellent work! 🌟"
+    : pct >= 50 ? "Good effort! Look at the red answers and try again."
+    : "Keep going! Re-read the chapter with Mom or Dad and try again.";
+
+  const rows = items.map(resultItemHtml).join("");
+  const ungradedNote = items.some((it) => it.ungraded)
+    ? `<p class="muted">Long-answer questions (marked ✎) are not scored. Compare them with the model answer.</p>` : "";
+
+  $(key + "-result").innerHTML = `
+    <div class="card">
+      <h2>Result – ${escapeHtml(studentName)}</h2>
+      <p class="muted">Date and time: <b>${escapeHtml(whenText)}</b></p>
+      <div class="score-big">${score} / ${total} (${pct}%)</div>
+      <p>${cheer}</p>
+      ${ungradedNote}
+      ${saved ? "" : `<p class="bad">Could not save this result in the browser. Use "Download results" before closing.</p>`}
+      <p class="muted">Saved to <b>My Results</b>.</p>
+      ${rows}
+    </div>`;
+  $(key + "-result").scrollIntoView({ behavior: "smooth" });
+  renderHistory();
+}
+
+/* ---------- Result files (for git, and for viewing on another computer) ---------- */
+function resultFileName(a) {
+  const safeName = String(a.student).replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "student";
+  const stamp = String(a.enteredAt || a.submittedAt).replace(/[:T]/g, "-");
+  return `${ASSESSMENT_ID}--${safeName}--${a.chapter}--${stamp}.json`;
+}
+
+/* Saves one attempt as a .json file. Returns "saved", "downloaded" or "cancelled". */
+async function saveAttemptFile(a) {
+  const name = resultFileName(a);
+  const text = JSON.stringify({ format: "assessment-result", version: 1, assessmentId: ASSESSMENT_ID, attempts: [a] }, null, 2);
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: name,
+        types: [{ description: "Assessment result", accept: { "application/json": [".json"] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(text);
+      await writable.close();
+      return "saved";
+    } catch (e) {
+      if (e && e.name === "AbortError") return "cancelled";
+      // any other problem: fall back to a normal download below
+    }
+  }
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return "downloaded";
+}
+
+/* Reads results from a file (one attempt, a list, or a file saved by this page) and merges new ones. */
+function importResultsText(text) {
+  let data;
+  try { data = JSON.parse(text); } catch (e) { return "That file is not valid JSON."; }
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.attempts) ? data.attempts : null);
+  if (!list) return "This file does not contain assessment results.";
+  const valid = list.filter((a) => a && a.id && CHAPTERS[a.chapter] && Array.isArray(a.items) && typeof a.score === "number");
+  const mine = valid.filter((a) => !a.assessmentId || a.assessmentId === ASSESSMENT_ID);
+  if (!mine.length) return "No results for this assessment were found in that file.";
+  const all = loadResults();
+  const ids = new Set(all.map((a) => String(a.id)));
+  let added = 0;
+  mine.forEach((a) => {
+    if (!ids.has(String(a.id))) { all.push(a); ids.add(String(a.id)); added++; }
+  });
+  if (!saveResults(all)) return "Could not save the imported results in this browser.";
+  renderHistory();
+  return `Imported ${added} new result(s). ${mine.length - added} were already here.`;
+}
+
+/* ---------- History view ---------- */
+function renderHistory() {
+  const all = loadResults();
+  const byChapter = { ch9: [], ch11: [] };
+  all.forEach((a) => byChapter[a.chapter] && byChapter[a.chapter].push(a));
+
+  const summaryRow = (key) => {
+    const list = byChapter[key];
+    if (!list.length) return `<tr><td>${CHAPTERS[key].title}</td><td colspan="3" class="muted">Not attempted yet</td></tr>`;
+    const best = Math.max(...list.map((a) => a.pct));
+    const last = list[list.length - 1];
+    return `<tr><td>${CHAPTERS[key].title}</td><td>${list.length}</td>
+      <td>${best}%</td><td>${last.score}/${last.total} (${last.pct}%)</td></tr>`;
+  };
+
+  $("summary").innerHTML = `
+    <table>
+      <thead><tr><th>Chapter</th><th>Attempts</th><th>Best</th><th>Latest</th></tr></thead>
+      <tbody>${summaryRow("ch9")}${summaryRow("ch11")}</tbody>
+    </table>`;
+
+  if (!all.length) {
+    $("history-table").innerHTML = `<p class="muted">No attempts yet. Complete a chapter to see results here.</p>`;
+    return;
+  }
+  const rows = [...all].reverse().map((a) => {
+    const when = a.enteredAt ? a.enteredAt.replace("T", " ") : new Date(a.date).toLocaleString();
+    return `<tr>
+      <td>${escapeHtml(when)}</td>
+      <td>${escapeHtml(a.student)}</td>
+      <td>${escapeHtml(a.chapterTitle)}</td>
+      <td><span class="pill">${a.score}/${a.total} (${a.pct}%)</span></td>
+      <td><button class="secondary" data-view-attempt="${a.id}">View</button></td>
+    </tr>`;
+  }).join("");
+  $("history-table").innerHTML = `<div style="overflow-x:auto"><table>
+    <thead><tr><th>Date &amp; time entered</th><th>Student</th><th>Chapter</th><th>Score</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+function showAttempt(id) {
+  const a = loadResults().find((x) => String(x.id) === String(id));
+  if (!a) return;
+  $("detail-title").textContent = `${a.chapterTitle} – ${a.score}/${a.total} (${a.pct}%)`;
+  $("detail-body").innerHTML = a.items.map(resultItemHtml).join("");
+  $("detail-card").hidden = false;
+  $("detail-card").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ---------- Download / clear ---------- */
+function downloadResults() {
+  const blob = new Blob([JSON.stringify(loadResults(), null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `saanvi-social-results-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function clearResults() {
+  if (!confirm("Delete ALL saved results on this device? This cannot be undone.")) return;
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  $("detail-card").hidden = true;
+  renderHistory();
+}
+
+/* ---------- Draft (progress) save: lets Saanvi leave and come back later ---------- */
+const DRAFT_PREFIX = "saanvi-social-draft-v1-2026-dec-05---social--chp09-chp11--rev1-";
+function draftKey(key) { return DRAFT_PREFIX + key; }
+
+function saveDraft(key, announce) {
+  const payload = { savedAt: new Date().toISOString(), answers: CHAPTERS[key].questions.map((q, i) => getAnswer(key, i, q)) };
+  let ok = true;
+  try { localStorage.setItem(draftKey(key), JSON.stringify(payload)); } catch (e) { ok = false; }
+  const status = $(key + "-draft-status");
+  if (status) {
+    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    status.textContent = !ok ? "Could not save progress in this browser."
+      : announce ? `Progress saved at ${time}. You can leave and come back later.`
+      : `Auto-saved at ${time}`;
+  }
+}
+
+/* Saves both chapters at once; used by the Save progress button in the top bar. */
+function saveAllProgress() {
+  Object.keys(CHAPTERS).forEach((key) => saveDraft(key, false));
+  const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  $("topbar-status").textContent = `All progress saved at ${time}. You can leave and come back later.`;
+}
+
+function restoreDraft(key) {
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(draftKey(key)) || "null"); } catch (e) { draft = null; }
+  if (!draft || !Array.isArray(draft.answers)) return;
+  CHAPTERS[key].questions.forEach((q, i) => {
+    const v = draft.answers[i];
+    const name = `${key}-q${i}`;
+    if (v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length)) return;
+    switch (q.type) {
+      case "mcq":
+        document.querySelectorAll(`input[name="${name}"]`).forEach((r) => { r.checked = r.value === v; });
+        break;
+      case "multi":
+        document.querySelectorAll(`input[name="${name}"]`).forEach((c) => { c.checked = v.includes(c.value); });
+        break;
+      case "match":
+        v.forEach((val, j) => { const s = $(`${name}-m${j}`); if (s) s.value = val; });
+        break;
+      default:
+        $(name).value = v;
+    }
+  });
+  const status = $(key + "-draft-status");
+  if (status) status.textContent = `Your saved progress from ${new Date(draft.savedAt).toLocaleString()} has been restored.`;
+}
+
+/* Keep the header and browser tab title in step with the student name box. */
+function updateNameDisplay() {
+  const name = $("name").value.trim() || "Student";
+  $("header-name").textContent = name;
+  document.title = `${name} – Grade 3 Social Studies Assessment`;
+}
+$("name").addEventListener("input", updateNameDisplay);
+updateNameDisplay();
+
+/* Auto-save whenever an answer changes inside a chapter (not the date/time field). */
+function autoSave(e) {
+  const view = e.target.closest && e.target.closest(".view");
+  if (!view) return;
+  const key = view.id.replace("view-", "");
+  if (CHAPTERS[key] && e.target.id !== key + "-when") saveDraft(key, false);
+}
+document.addEventListener("input", autoSave);
+document.addEventListener("change", autoSave);
+
+/* ---------- Navigation & events ---------- */
+function showView(name) {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("hidden", v.id !== "view-" + name));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+  if (name === "history") renderHistory();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.view) showView(t.dataset.view);
+  else if (t.dataset.submit) submitChapter(t.dataset.submit);
+  else if (t.id === "save-all") saveAllProgress();
+  else if (t.dataset.reset) {
+    const key = t.dataset.reset;
+    document.querySelectorAll(`#view-${key} input, #view-${key} textarea, #view-${key} select`).forEach((el) => {
+      if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+      else el.value = "";
+    });
+    $(key + "-result").innerHTML = "";
+    try { localStorage.removeItem(draftKey(key)); } catch (e) {}
+    $(key + "-draft-status").textContent = "Answers cleared.";
+  }
+  else if (t.dataset.viewAttempt) showAttempt(t.dataset.viewAttempt);
+});
+
+$("download").addEventListener("click", downloadResults);
+$("clear").addEventListener("click", clearResults);
+$("import-file").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  let message;
+  try { message = importResultsText(await file.text()); }
+  catch (err) { message = "Could not read that file."; }
+  $("import-status").textContent = message;
+  e.target.value = "";
+});
+
+buildChapter("ch9");
+buildChapter("ch11");
+renderHistory();
+</script>
+</body>
+</html>

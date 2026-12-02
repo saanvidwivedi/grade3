@@ -15,15 +15,35 @@ Use this guide when generating a new assessment file for Saanvi (grade 3). Follo
 
 ## 2. File naming and location
 
+Use the **chapter pattern** when the assessment covers chapters. Otherwise use the **weekly pattern**.
+
+### 2.0 Patterns
+
+**Chapter pattern:**
+
+```
+<yyyy>-<mon>-<dd>---<subject>--chp<xx>-chp<yy>--rev1.html
+```
+
+- `<yyyy>-<mon>-<dd>`: date the assessment is generated, lower-case three-letter month, e.g. `2026-dec-05`.
+- `<subject>`: lower-case subject, e.g. `social`.
+- `<xx>` and `<yy>`: first and last chapter numbers, two digits, e.g. `09` and `11`.
+- `--rev1`: the first revision. Use `--rev2`, `--rev3` and so on for later revisions.
+- Example: `2026-dec-05---social--chp09-chp11--rev1.html`
+
+**Weekly pattern:**
+
 ```
 <yyyy>-<mon>-<dd>---<subject>--weekly-<n>.html
 ```
 
-- `<yyyy>-<mon>-<dd>`: date the assessment is generated, lower-case three-letter month, e.g. `2026-dec-02`.
-- `<subject>`: lower-case subject, e.g. `science`.
 - `<n>`: week number within the term.
 - Example: `2026-dec-02---science--weekly-3.html`
-- Save to `<grade>/<subject>/`, e.g. `grade3/science/`.
+- **Revisions** of the same date and week: add `-rev2` to the base name, e.g. `2026-dec-02---science--weekly-4-rev2.html`. Use `-rev3` and so on for later revisions.
+- **Open point:** for weekly files the first revision is `-rev2`, but section 4 sets the first-revision count at 50 questions. Confirm which count applies to weekly files before the next weekly revision.
+
+**Both patterns:**
+- Save to `<grade>/<subject>/`, e.g. `grade3/social/`.
 - Do **not** use descriptive names such as `Saanvi_Grade3_Science_Assessment.html`. The user renames files to this pattern and expects it to be followed.
 - Never rename or delete a file the user has already renamed or edited. If a new file is needed, create a new one.
 
@@ -35,10 +55,11 @@ When copying the reference file for a new subject or week, change these and noth
 | `<title>` and `<h1>` | Subject and assessment name (the student name part is handled by 3.3) |
 | `ASSESSMENT_ID` | The new file name without `.html`, e.g. `2026-dec-09---maths--weekly-4` |
 | `STORE_KEY` | `<student>-<subject>-results-v1`, e.g. `saanvi-maths-results-v1` |
-| `DRAFT_PREFIX` | `<student>-<subject>-draft-v1-`, e.g. `saanvi-maths-draft-v1-` |
+| `DRAFT_PREFIX` | `<student>-<subject>-draft-v1-<ASSESSMENT_ID>-`, e.g. `saanvi-maths-draft-v1-2026-dec-09---maths--weekly-4-`. Including the assessment id stops a draft saved for one file from being restored into another file (files opened from the same folder share browser storage). |
 | `CHAPTERS` | Chapter keys (`ch7`, `ch8`, …), titles and questions. Chapter keys must match the tab `data-view` values and the `<section id="view-…">` ids |
 | Download file name | `<student>-<subject>-results-<yyyy-mm-dd>.json` |
 | Header / tab title | Use the subject name |
+| Header subtitle (`<p>` under the `<h1>`) | Chapter titles, e.g. `Chapter 9: … • Chapter 11: …` |
 
 - Keys must include the subject. The science file uses `saanvi-science-…`; reusing those keys in another subject would mix their results and drafts.
 - Do not change the logic sections (3.3, 6, 8.1, 9) when adapting the file. If a bug is fixed in one file, fix the spec and the reference file too.
@@ -46,7 +67,7 @@ When copying the reference file for a new subject or week, change these and noth
 ## 3. Page structure
 
 ### 3.1 Header
-- `<h1>Grade 3 Science Assessment – <span id="header-name">Saanvi</span></h1>`.
+- `<h1>Grade 3 <Subject> Assessment – <span id="header-name">Saanvi</span></h1>`, using the subject name (e.g. Social Studies).
 - The `<span id="header-name">` must update when the student name changes (see 3.3). The `<title>` must also update.
 
 ### 3.2 Student name
@@ -58,7 +79,7 @@ When copying the reference file for a new subject or week, change these and noth
 function updateNameDisplay() {
   const name = $("name").value.trim() || "Student";
   $("header-name").textContent = name;
-  document.title = `${name} – Grade 3 Science Assessment`;
+  document.title = `${name} – Grade 3 <Subject> Assessment`;   // subject name, as in the h1
 }
 $("name").addEventListener("input", updateNameDisplay);
 updateNameDisplay();
@@ -90,11 +111,15 @@ Do not hard-code the name anywhere except the default value of the input and the
 
 ## 4. Question counts and parts
 
-- Minimum **35 questions per chapter**, arranged as:
+- **Question count depends on the revision:**
+  - **First revision** (`--rev1` in chapter files): at least **50 questions per chapter**.
+  - **Later revisions** (`--rev2`, `--rev3`, …): **15 questions per chapter**.
+  - Any other new assessment (no revision suffix): at least **35 questions per chapter**.
+- Arrange questions as:
   - **Part A (core, ~15–20 questions):** fill-in, single choice (MCQ), and concept questions on the chapter's main ideas.
-  - **Part B (~20 questions):** spelling, relationships between units and facts, matching, choose-all-that-apply, short and long answers, pictures, and paragraph reading.
+  - **Part B (the rest):** spelling, relationships between units and facts, matching, choose-all-that-apply, short and long answers, pictures, and paragraph reading. A first revision with 50 questions has about 20 in Part A and 30 in Part B.
 - Mark the start of Part B with a comment in the data: `/* ---- Part B: ... ---- */`.
-- The reference file currently has 55 questions per chapter (35 Part A and 20 Part B).
+- The reference file (`weekly-3`) has 55 questions per chapter.
 
 ## 5. Question types
 
@@ -116,6 +141,12 @@ Each question is an object in the chapter's `questions` array:
 | `match` | `pairs` (`[left, right]` list), `rights` (right-hand values in a different order) | one select per left item | Auto. Every pair must be correct. |
 | `short` | `keywords` | text area (2 rows) | Auto. Correct if the answer contains any keyword (case-insensitive). |
 | `long` | `model` (model answer text) | text area (5 rows) | **Not scored.** Marked ✎. Model answer shown after submit. |
+
+### 5.0 Format follows the shared textbook or workbook (required)
+- **When the user shares textbook (tb) or workbook (wb) PDFs** as reference, the **first revision** (`--rev1`) uses question formats similar to those in the PDFs: the same styles of question and the same kinds of facts. Examples from the workbook: fill in the blanks, match the columns, classify items (e.g. classical or folk), arrange events on a timeline, complete a concept map, pick the correct answer, choose a date, and short and long answers.
+- Map each PDF style to the six question types in section 5. For example, classify and timeline-ordering tasks use `match`. Concept maps use `fill`.
+- **Later revisions** (`--rev2`, `--rev3`, …) ask the same facts in **tricky and innovative ways**: scenarios, short passages, "which is NOT", reversed questions, reasoning ("why"), multi-step questions, and tricky distractors. Do not copy PDF questions word for word.
+- The PDFs are the source of facts only. Do not use the handwritten answers on the scans as answer keys.
 
 ### 5.1 Writing rules by type
 - **Spelling** (`fill`): ask with a clear definition, e.g. "Spell the word for the amount a container can hold." Accept only the correct spelling, plus accepted variants (`litre`/`liter`).
@@ -146,7 +177,7 @@ Each question is an object in the chapter's `questions` array:
 - **Save progress** button (top bar, `id="save-all"`): saves **both** chapters immediately (`saveAllProgress()`) and shows "All progress saved at HH:MM. You can leave and come back later." in `#topbar-status`.
 - Status text after auto-save: "Auto-saved at HH:MM".
 - **Restore:** on page load, each chapter's draft is restored if present. The status text shows "Your saved progress from <date time> has been restored."
-- Draft storage key: `saanvi-science-draft-v1-<chapterKey>`. Stored value: `{ "savedAt": ISO string, "answers": [ ...one entry per question... ] }`. Each entry is a string (mcq, fill, short, long), an array of strings (multi), or an array of strings in pair order (match).
+- Draft storage key: `DRAFT_PREFIX` + `<chapterKey>`, where `DRAFT_PREFIX` follows section 2.1 (e.g. `saanvi-social-draft-v1-2026-dec-05---social--chp09-chp11--rev1-ch9`). Stored value: `{ "savedAt": ISO string, "answers": [ ...one entry per question... ] }`. Each entry is a string (mcq, fill, short, long), an array of strings (multi), or an array of strings in pair order (match).
 - **Removal:** the draft is removed after a successful submit and when **Clear answers** is pressed.
 - Wrap every `localStorage` read and write in `try/catch`. If saving fails, show "Could not save progress in this browser."
 
@@ -164,19 +195,19 @@ Each question is an object in the chapter's `questions` array:
 
 ## 8. Storage and history
 
-- Results key: `saanvi-science-results-v1` (a versioned array in `localStorage`). Bump the version only if the stored structure changes, and then add a migration.
+- Results key: `STORE_KEY` from section 2.1, e.g. `saanvi-social-results-v1` (a versioned array in `localStorage`). Bump the version only if the stored structure changes, and then add a migration.
 - Each attempt also stores `assessmentId` (the file name without `.html`, held in the constant `ASSESSMENT_ID`).
 - Each attempt stores: `id` (Date.now), `student`, `chapter`, `chapterTitle`, `enteredAt`, `submittedAt` (ISO), `score`, `total`, `pct`, and `items`. Each item stores: `no`, `question`, `given`, `correct` (true/false), `ungraded` (true/false), `correctAnswer`, `explain`.
 - Show a warning if saving the result fails: "Could not save this result in the browser. Use 'Download results' before closing."
 - Old attempts without `enteredAt` must still display (fall back to `submittedAt`/`date`).
-- **Download results (.json)** saves the full array as `saanvi-science-results-<yyyy-mm-dd>.json`.
+- **Download results (.json)** saves the full array as `<student>-<subject>-results-<yyyy-mm-dd>.json`.
 
 ### 8.1 Result files (required: results must leave the browser)
 The browser's `localStorage` lives on one computer only, so each submit also creates a **result file** that can be committed to git and imported elsewhere.
 - **On submit:** `saveAttemptFile(attempt)` runs directly inside the submit click. If `window.showSaveFilePicker` exists (Chromium-based browsers), it opens a save dialog so the file can go straight into the project's `results/` folder. Otherwise it downloads the file. If the save dialog is cancelled, the status line says so.
 - **File name:** `<ASSESSMENT_ID>--<student>--<chapter>--<enteredAt with : and T replaced by ->.json`, e.g. `2026-dec-02---science--weekly-3--Saanvi--ch7--2026-12-02-09-30.json`.
 - **File content:** `{ "format": "assessment-result", "version": 1, "assessmentId": "...", "attempts": [ attempt ] }`.
-- **Suggested repo location:** `grade3/science/results/`. Commit and push these files with git; the assessment HTML file is not changed by results.
+- **Suggested repo location:** `grade3/<subject>/results/`. Commit and push these files with git; the assessment HTML file is not changed by results.
 - **Import:** `importResultsText(text)` accepts a result file, a list of attempts, or the Download results file. It skips invalid JSON, skips attempts whose `assessmentId` is different, and skips attempts whose `id` is already stored (no duplicates). It then re-renders My Results and reports how many were added.
 - **Viewing on the parent's computer:** open the same HTML file, go to My Results, and import the result file(s). Each child's attempt then appears in the table, with the same View detail card.
 - **Clear all results** asks for confirmation before removing the results key.
@@ -215,7 +246,9 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
    - every `match` right-hand value in `pairs` is in `rights`
    - every `fill` has `accept`, every `short` has `keywords`, every `long` has `model`
    - every question has `explain` (or is `long` with `model`)
-   - each chapter has at least 35 questions, and Part B exists
+   - the question count matches section 4 for the file's revision: at least 35 for a new file, at least 50 for `--rev1`, exactly 15 for later revisions
+   - Part B exists and its `/* ---- Part B ... ---- */` marker is present
+   - for a `--rev1` made from shared PDFs, the question styles match section 5.0 (classify, ordering and concept-map styles where the PDFs use them)
 3. **Browser simulation:** run the page in jsdom (`npm i jsdom`) with `url: "http://localhost/"` (localStorage needs a URL). Test at least:
    - questions render for each chapter (count `.q`), and each chapter has a datetime input with a value
    - tab buttons switch views
@@ -238,13 +271,18 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
 - Follow the chapter's curriculum topics only. Keep language simple for a grade 3 child.
 - Use only facts that are correct for the grade 3 syllabus and the chapter. Do not add content beyond the chapter.
 - Keep explanations to one or two short sentences.
-- Keep the question tone friendly and encouraging. Avoid trick questions.
+- Keep the question tone friendly and encouraging. Avoid trick questions in `--rev1`. Later revisions may be tricky (section 5.0), but must stay fair for a grade 3 child.
 - Results, drafts and dates stay in the browser until a result file is saved (section 8.1). Nothing is sent to any server. Result files are saved to the project's `results/` folder and committed to git by the user.
 - Personal details (name, school, etc.) appear only where needed for the assessment (the name field and the header).
 - Result files hold personal data. Follow section 8.2 before committing them.
 
 ## 12. Change log
 
+- **Spec update 7 (2026-12-05):** tidied the spec: removed a stray line; split section 2 into the chapter and weekly patterns and flagged the weekly first-revision count as an open point; made the header, title, storage keys, download name and repo location subject-neutral; corrected the reference count; made the build checklist follow the revision counts; reconciled the trick-question rule with section 5.0.
+- **Spec update 6 (2026-12-05):** added section 5.0: first revisions follow the question styles of shared textbook and workbook PDFs; later revisions ask the same facts in tricky, innovative ways.
+- **Spec update 5 (2026-12-05):** question counts by revision (section 4): first revision at least 50 per chapter, later revisions 15 per chapter.
+- **Spec update 4 (2026-12-05):** added the chapter-based file name pattern `<yyyy>-<mon>-<dd>---<subject>--chp<xx>-chp<yy>--rev1.html` (section 2).
+- **Spec update 3 (2026-12-02):** added the `-rev2` / `-rev3` suffix rule for revised or retest files (section 2), and made `DRAFT_PREFIX` include the assessment id (section 2.1).
 - **Spec update 2 (2026-dec-02):** added the new-file checklist (2.1), subject-specific storage keys, and the privacy rules for committed results (8.2).
 - **Result files (2026-dec-02):** each submit saves a result file for git; My Results can import result files from another computer (section 8.1).
 - **Spec update (2026-dec-02):** synced the spec with the file: removed per-chapter Save progress from the event rules, made `explain` required for all types, added the top bar id rules and jsdom stubs to the test checklist.

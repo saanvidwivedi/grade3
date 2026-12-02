@@ -11,6 +11,7 @@
 /Volatile/*
 /Private/*
 /volatile/*
+volatile
 /private/*
 /Private/Private.ssmssqlproj
 /Sensitive/Sensitive.ssmssqlproj
