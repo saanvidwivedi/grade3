@@ -132,6 +132,8 @@ Each question is an object in the chapter's `questions` array:
 | `explain` | yes, for every type including `long` | Shown after submit for every question |
 | `passage` | optional | Passage text; shown once above the first question that has it |
 | `pic` | optional | HTML for a picture shown above the question (inline SVG or emoji `<div>`) |
+| `section` | optional (first-revision files should use it) | Heading shown above the first question of a PDF section, e.g. `"2. Choose the correct answer."`. Shown once, like `passage`. |
+| `label` | optional | Question label as printed in the PDF, e.g. `"a."`, `"b."`, `"1."`. Shown before the question text. Case-study sub-questions always use letters (`a.`, `b.` …). |
 
 | `type` | Required fields | Input control | Scoring |
 |---|---|---|---|
@@ -142,16 +144,25 @@ Each question is an object in the chapter's `questions` array:
 | `short` | `keywords` | text area (2 rows) | Auto. Correct if the answer contains any keyword (case-insensitive). |
 | `long` | `model` (model answer text) | text area (5 rows) | **Not scored.** Marked ✎. Model answer shown after submit. |
 
-### 5.0 Format follows the shared textbook or workbook (required)
-- **When the user shares textbook (tb) or workbook (wb) PDFs** as reference, the **first revision** (`--rev1`) uses question formats similar to those in the PDFs: the same styles of question and the same kinds of facts. Examples from the workbook: fill in the blanks, match the columns, classify items (e.g. classical or folk), arrange events on a timeline, complete a concept map, pick the correct answer, choose a date, and short and long answers.
-- Map each PDF style to the six question types in section 5. For example, classify and timeline-ordering tasks use `match`. Concept maps use `fill`.
+### 5.0 Mimic the shared textbook or workbook (required for `--rev1`)
+- **When the user shares textbook (tb) or workbook (wb) PDFs** as reference, the **first revision** (`--rev1`) copies the PDF's layout as closely as the six question types allow. Use the PDF's own section headings, numbering, question wording patterns, answer formats and contexts (names, places, everyday objects). Numbers may change so that answers are not copied.
+- **Sections, in the PDF's order and with its headings.** Each PDF exercise or worksheet becomes a `section` (e.g. `"Exercise 7.1"`, `"Choose the correct answer."`, `"Fill in the blanks."`, `"Match the columns."`, `"Classify."`, `"Story sums."`, `"Case-study based questions."`, `"HOTS"`, `"Challenge"`, `"Mental Maths"`, `"Spot the error"`, `"Wonder Wander"`, `"Let's Practise"`, `"Do It Now"`). Keep the PDF's own heading words. Put the `section` on the first question of each section.
+- **Numbering as printed.** Numbered items use `label` (`"1."`, `"2."`). Sub-items use letters (`"a."`, `"b."`, `"c."`), as the PDF does, and the letter stays in the label, not in `q`.
+- **Multiple-choice options as printed.** When the PDF gives options as `i. ii. iii. iv.`, the page shows the same labels (`i.`, `ii.`, `iii.`, `iv.`) in front of each option (the options are stored in order; the labels are added by the page). When the PDF uses `a. b. c. d.`, use those labels instead. Keep the PDF's option count (usually 4).
+- **Long text, as in the PDF.** Use the PDF's longer item types, not only one-line prompts:
+  - **Story sums:** 2 to 4 sentences of context, then the question. Multi-step sums (e.g. find the age first, then the other age) are typical.
+  - **HOTS and challenge items:** a short scenario (2 to 4 sentences) that needs reasoning before the answer. Use `fill` or `mcq`.
+  - **Case-study groups:** one `passage` of 3 to 6 sentences (or a table as text), shared by 3 to 4 sub-questions labelled `a.`–`d.`. The PDF's "Read the paragraph and answer" groups follow this pattern.
+  - **Calendars and timetables:** give the dates or times as text in the passage (e.g. "Saturday 3rd October"), then ask about them.
+- **Match the PDF's task types.** Map each PDF style to the six question types in section 5. For example, classify and timeline-ordering tasks use `match`. Concept maps use `fill`. Spot-the-error tasks use `fill` (the corrected value) or `short`. "Fill the boxes" with a worked table use `fill`.
+- **Minimum content of each first revision (50 questions per chapter):** at least one story-sum scenario of 3 or more sentences, at least one case-study group (3 or more sub-questions sharing one passage), at least one HOTS or challenge item, at least one spot-the-error item, and at least one long answer. The rest follow the PDF's section mix.
 - **Later revisions** (`--rev2`, `--rev3`, …) ask the same facts in **tricky and innovative ways**: scenarios, short passages, "which is NOT", reversed questions, reasoning ("why"), multi-step questions, and tricky distractors. Do not copy PDF questions word for word.
 - The PDFs are the source of facts only. Do not use the handwritten answers on the scans as answer keys.
 
 ### 5.1 Writing rules by type
 - **Spelling** (`fill`): ask with a clear definition, e.g. "Spell the word for the amount a container can hold." Accept only the correct spelling, plus accepted variants (`litre`/`liter`).
 - **Units and relationships** (`fill`): e.g. `1 hour = ___ minutes`. Accept numeral and word (`60`, `sixty`).
-- **Single choice** (`mcq`): exactly one correct option; distractors must be clearly wrong for a grade 3 child.
+- **Single choice** (`mcq`): exactly one correct option; distractors must be clearly wrong for a grade 3 child. Show the PDF's option labels (`i.`–`iv.` or `a.`–`d.`, see 5.0).
 - **Choose all** (`multi`): at least 3 options and 2 or more correct answers. Say "Choose all that apply" or "Tick all the correct answers" in the question text.
 - **Matching** (`match`): 3 to 4 pairs. `rights` must contain every right-hand value, shuffled so it is not in pair order.
 - **Short answer** (`short`): list 4 or more keywords that cover reasonable answers, e.g. `["everyone", "same", "fixed", "anywhere"]`. Make sure a keyword cannot be matched by accident in a wrong answer (avoid very short keywords such as `a` or `is`).
@@ -278,6 +289,7 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
 
 ## 12. Change log
 
+- **Spec update 8 (2026-12-05):** section 5.0 now asks first revisions to mimic the shared PDFs as closely as possible: the PDF's section headings and numbering, `i.`–`iv.` option labels, longer story-sum, HOTS and case-study items, and a minimum content mix per chapter. Added the optional `section` and `label` fields to section 5 (display only). Implementation note: the page code needs a small change in `buildChapter` to show `section`, `label` and option labels; the reference file and existing first-revision files do not yet have these, so they must be updated before they follow this spec.
 - **Spec update 7 (2026-12-05):** tidied the spec: removed a stray line; split section 2 into the chapter and weekly patterns and flagged the weekly first-revision count as an open point; made the header, title, storage keys, download name and repo location subject-neutral; corrected the reference count; made the build checklist follow the revision counts; reconciled the trick-question rule with section 5.0.
 - **Spec update 6 (2026-12-05):** added section 5.0: first revisions follow the question styles of shared textbook and workbook PDFs; later revisions ask the same facts in tricky, innovative ways.
 - **Spec update 5 (2026-12-05):** question counts by revision (section 4): first revision at least 50 per chapter, later revisions 15 per chapter.
