@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saanvi – Grade 3 Maths Assessment (Rev 2)</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --card: #ffffff; --ink: #1d2733; --muted: #5b6878;
+    --brand: #1f4e79; --ok: #2e7d32; --bad: #c62828; --line: #dde4ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101820; --card: #1a2531; --ink: #e8eef5; --muted: #9fb0c3;
+      --brand: #7fb3e6; --ok: #6fcf7a; --bad: #ff8a80; --line: #2c3a4a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101820; --card: #1a2531; --ink: #e8eef5; --muted: #9fb0c3;
+    --brand: #7fb3e6; --ok: #6fcf7a; --bad: #ff8a80; --line: #2c3a4a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: var(--brand); color: #fff; padding: 18px 16px; }
+  header h1 { margin: 0; font-size: 1.3rem; }
+  header p { margin: 4px 0 0; opacity: .9; font-size: .95rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          padding: 16px; margin-bottom: 16px; }
+  h2 { color: var(--brand); margin: 0 0 8px; font-size: 1.2rem; }
+  h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 10px 0 12px;
+            margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .topbar #topbar-status { display: block; margin-top: 6px; font-size: .9rem; }
+  button, .btn { font: inherit; border: 0; border-radius: 8px; padding: 10px 14px;
+                 background: var(--brand); color: #fff; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+  button.danger { background: var(--bad); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.tab.active { background: var(--ink); color: var(--bg); }
+  input[type="text"], input[type="search"] {
+    font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--card); color: var(--ink); width: 100%; max-width: 360px; }
+  .q { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .q:last-of-type { border-bottom: 0; }
+  .q-title { font-weight: 600; margin-bottom: 8px; }
+  .opt { display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+         margin: 6px 0; cursor: pointer; }
+  .opt input { margin-right: 8px; }
+  .opt.selected { border-color: var(--brand); background: rgba(31,78,121,.08); }
+  .result-item { padding: 10px; border-radius: 8px; margin: 8px 0; border: 1px solid var(--line); }
+  .result-item.right { border-left: 5px solid var(--ok); }
+  .result-item.wrong { border-left: 5px solid var(--bad); }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .score-big { font-size: 2rem; font-weight: 700; color: var(--brand); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hidden { display: none !important; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .85rem;
+          background: var(--line); }
+  .good { color: var(--ok); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  textarea { font: inherit; width: 100%; max-width: 560px; padding: 10px; border: 1px solid var(--line);
+             border-radius: 8px; background: var(--card); color: var(--ink); }
+  select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); max-width: 100%; }
+  .mrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .mrow > span { min-width: 150px; font-weight: 600; }
+  .passage { background: var(--bg); border-left: 4px solid var(--brand); padding: 10px 12px;
+             border-radius: 8px; margin: 10px 0; }
+  .passage p { margin: 4px 0 0; }
+  .pic { margin: 8px 0; padding: 8px; background: var(--bg); border-radius: 8px; text-align: center; }
+  .emoji { font-size: 72px; line-height: 1.1; }
+  .result-item.neutral { border-left: 5px solid var(--brand); }
+  @media (max-width: 480px) { main { padding: 12px; } .card { padding: 12px; } .mrow > span { min-width: 100%; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Grade 3 Maths Assessment (Rev 2) – <span id="header-name">Saanvi</span></h1>
+  <p>Practice on the questions you got wrong &nbsp;•&nbsp; Chapter 7: Division &nbsp;•&nbsp; Chapter 11: Time</p>
+</header>
+
+<main>
+
+  <!-- Name + navigation -->
+  <div class="card">
+    <div class="row">
+      <label for="name"><b>Student name:</b></label>
+      <input type="text" id="name" value="Saanvi" aria-label="Student name">
+    </div>
+  </div>
+
+  <nav class="topbar" aria-label="Assessment navigation">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-view="ch7">Chapter 7: Division</button>
+      <button class="tab" data-view="ch11">Chapter 11: Time</button>
+      <button class="tab" data-view="history">My Results</button>
+      <button class="secondary" id="save-all">Save progress</button>
+    </div>
+    <span class="muted" id="topbar-status" aria-live="polite"></span>
+  </nav>
+
+  <!-- Quiz views are generated by JavaScript -->
+  <section id="view-ch7" class="view"></section>
+  <section id="view-ch11" class="view hidden"></section>
+
+  <!-- Results / history view -->
+  <section id="view-history" class="view hidden">
+    <div class="card">
+      <h2>My Results</h2>
+      <p class="muted">After each submit, a result file is saved (choose the <b>results</b> folder in the project if asked, or check your Downloads folder). Commit that file to git. To view results on another computer, open this page there and use <b>Import results file</b>.</p>
+      <div id="summary"></div>
+    </div>
+    <div class="card">
+      <h3>All attempts</h3>
+      <div id="history-table"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="download" class="secondary">Download results (.json)</button>
+        <button id="clear" class="danger">Clear all results</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label for="import-file"><b>Import results file (.json):</b></label>
+        <input type="file" id="import-file" accept=".json,application/json">
+      </div>
+      <p class="muted" id="import-status" aria-live="polite"></p>
+    </div>
+    <div class="card" id="detail-card" hidden>
+      <h3 id="detail-title"></h3>
+      <div id="detail-body"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------- Questions (revision 2: practice on the areas where Saanvi made mistakes) ---------- */
+const CHAPTERS = {
+  ch7: {
+    title: "Chapter 7: Division",
+    questions: [
+      /* ---- Part A: dividing by 1 and by itself ---- */
+      { type: "mcq", q: "What is 9 ÷ 1?",
+        options: ["0", "1", "9", "10"],
+        answer: "9",
+        explain: "Dividing by 1 leaves the number unchanged, so 9 ÷ 1 = 9." },
+      { type: "fill", q: "A number divided by 1 gives the quotient ___.",
+        accept: ["the number itself", "the same number", "itself", "same number", "the number"],
+        explain: "Any number divided by 1 gives the same number back, for example 7 ÷ 1 = 7." },
+      { type: "mcq", q: "What is 25 ÷ 25?",
+        options: ["0", "1", "25", "50"],
+        answer: "1",
+        explain: "A number divided by itself gives 1, so 25 ÷ 25 = 1." },
+      { type: "mcq", q: "Which statement is always true?",
+        options: ["a ÷ 1 = 1", "a ÷ 1 = a", "1 ÷ a = a", "a ÷ a = a"],
+        answer: "a ÷ 1 = a",
+        explain: "A number divided by 1 stays the same, so a ÷ 1 = a. For example, 6 ÷ 1 = 6." },
+
+      /* ---- Part B: checking a division ---- */
+      { type: "mcq", q: "To check 17 ÷ 5 = 3 remainder 2, we multiply 5 × 3 = 15. What do we do next to get 17?",
+        options: ["subtract the remainder", "add the remainder", "multiply by the remainder", "divide by the remainder"],
+        answer: "add the remainder",
+        explain: "Divisor × quotient + remainder = dividend, so 15 + 2 = 17." },
+      { type: "fill", q: "Divisor × quotient + ___ = dividend.",
+        accept: ["remainder", "the remainder"],
+        explain: "To check a division, multiply the divisor by the quotient, then add the remainder." },
+      { type: "mcq", q: "Check 46 ÷ 6 = 7 remainder 4. What is 6 × 7 + 4?",
+        options: ["42", "46", "38", "50"],
+        answer: "46",
+        explain: "6 × 7 = 42 and 42 + 4 = 46, which is the dividend. So the division is correct." },
+
+      /* ---- Part C: quotient and remainder ---- */
+      { type: "fill", q: "Divide 53 by 6. The quotient is ___.",
+        accept: ["8", "eight"],
+        explain: "6 × 8 = 48 and 53 − 48 = 5, so the quotient is 8 and the remainder is 5." },
+      { type: "fill", q: "Divide 53 by 6. The remainder is ___.",
+        accept: ["5", "five"],
+        explain: "The quotient is 8 and 53 − 48 = 5, so the remainder is 5. The remainder is what is left over." },
+      { type: "mcq", q: "In 74 ÷ 9, what are the quotient and the remainder?",
+        options: ["Quotient 8, remainder 2", "Quotient 9, remainder 2", "Quotient 7, remainder 11", "Quotient 8, remainder 10"],
+        answer: "Quotient 8, remainder 2",
+        explain: "9 × 8 = 72 and 74 − 72 = 2, so the quotient is 8 and the remainder is 2." },
+
+      /* ---- Part D: spot the error ---- */
+      { type: "fill", q: "Spot the error: Meera wrote 45 ÷ 5 = 8. Check it: 8 × 5 = 40, which is not 45. What is the correct quotient?",
+        accept: ["9", "nine"],
+        explain: "5 × 9 = 45, so the correct quotient is 9." },
+      { type: "mcq", q: "Imran wrote 56 ÷ 8 = 6. Which is the correct quotient?",
+        options: ["6", "7", "8", "9"],
+        answer: "7",
+        explain: "8 × 7 = 56, so 56 ÷ 8 = 7. Imran's answer of 6 is wrong because 8 × 6 = 48." },
+
+      /* ---- Part E: zero and division by zero ---- */
+      { type: "mcq", q: "What is 0 ÷ 3?",
+        options: ["0", "3", "1", "Not defined"],
+        answer: "0",
+        explain: "Zero shared into any number of groups gives 0 in each group, so 0 ÷ 3 = 0." },
+      { type: "mcq", q: "What is 5 ÷ 0?",
+        options: ["0", "5", "1", "Not defined"],
+        answer: "Not defined",
+        explain: "We cannot share 5 into 0 groups, so division by zero is not defined." },
+      { type: "fill", q: "Can we divide a number by 0? Write yes or no.",
+        accept: ["no"],
+        explain: "Division by 0 is not defined, so the answer is no." },
+
+      /* ---- Part F: rounds and sharing in a circle ---- */
+      { type: "mcq", q: "Asha has 100 marbles. She gives out one marble at a time to 6 friends sitting in a circle, going round until she has none left. How many friends get more than 16 marbles?",
+        options: ["2", "4", "6", "16"],
+        answer: "4",
+        explain: "16 full rounds use 6 × 16 = 96 marbles, leaving 4. Those 4 friends get a 17th marble, so 4 friends get more than 16." },
+      { type: "mcq", q: "Rita has 30 chocolates. She gives out one chocolate at a time to 4 children sitting in a circle, going round until none are left. How many children get more than 7 chocolates?",
+        options: ["2", "4", "7", "8"],
+        answer: "2",
+        explain: "7 full rounds use 4 × 7 = 28 chocolates, leaving 2. Those 2 children get an 8th chocolate, so 2 children get more than 7." },
+
+      /* ---- Part G: repeated subtraction ---- */
+      { type: "mcq", q: "Using repeated subtraction, how many times do we take away 4 from 20 to reach 0?",
+        options: ["4", "5", "6", "16"],
+        answer: "5",
+        explain: "20 − 4 = 16, 16 − 4 = 12, 12 − 4 = 8, 8 − 4 = 4, 4 − 4 = 0. We took away 4 five times, so 20 ÷ 4 = 5." },
+      { type: "long", q: "Explain how you can use repeated subtraction to find 15 ÷ 5.",
+        model: "Take 5 away from 15 again and again: 15 − 5 = 10, 10 − 5 = 5, 5 − 5 = 0. We took away 5 three times, so 15 ÷ 5 = 3.",
+        explain: "Take away the divisor (5) again and again, and count how many times until you reach 0." },
+
+      /* ---- Part H: word problem with equal parts ---- */
+      { type: "fill", q: "Ria is 24 years younger than her mother. Her mother is four times as old as she is. How old is Ria?",
+        accept: ["8", "eight"],
+        explain: "Mother = 4 × Ria, and Mother − Ria = 24. So 3 × Ria = 24, and Ria = 8." },
+      { type: "fill", q: "Using the same story: how old is Ria's mother?",
+        accept: ["32", "thirty two", "thirty-two"],
+        explain: "Mother = 4 × 8 = 32. Check: 32 − 8 = 24, which matches." },
+
+      /* ---- Part I: bus word problems (uses the passage) ---- */
+      { type: "fill", q: "600 passengers want to travel by standard bus. Each standard bus carries 8 passengers and every bus is full. How many standard buses are needed?",
+        passage: "A transport office runs three kinds of buses. A mini bus carries 6 passengers, a standard bus carries 8 passengers and a double-decker carries 10 passengers.",
+        accept: ["75", "seventy five", "seventy-five"],
+        explain: "600 ÷ 8 = 75, because 8 × 75 = 600. So 75 full standard buses are needed." },
+      { type: "fill", q: "A group of 200 passengers travels by mini bus. Only 30 mini buses are used and every bus is full. How many passengers will not get a seat?",
+        passage: "A transport office runs three kinds of buses. A mini bus carries 6 passengers, a standard bus carries 8 passengers and a double-decker carries 10 passengers.",
+        accept: ["20", "twenty"],
+        explain: "30 mini buses × 6 = 180 seats. 200 − 180 = 20 passengers without a seat." },
+      { type: "fill", q: "A school has 450 students. Each double-decker bus carries 10 students. How many double-decker buses are needed to carry all 450 students?",
+        passage: "A transport office runs three kinds of buses. A mini bus carries 6 passengers, a standard bus carries 8 passengers and a double-decker carries 10 passengers.",
+        accept: ["45", "forty five", "forty-five"],
+        explain: "450 ÷ 10 = 45, so 45 double-decker buses are needed." },
+
+      /* ---- Part J: explain your working with a remainder ---- */
+      { type: "long", q: "Ravi has 29 mangoes and puts them equally into 4 baskets. How many mangoes are in each basket, and how many are left over? Explain how you found the answer.",
+        model: "There are 7 mangoes in each basket, because 4 × 7 = 28. There is 1 mango left over, because 29 − 28 = 1.",
+        explain: "Divide 29 by 4 to get the quotient 7 and the remainder 1. Write the multiplication and the subtraction that show it." }
+    ]
+  },
+  ch11: {
+    title: "Chapter 11: Time",
+    questions: [
+      /* ---- Part A: reading the minute hand ---- */
+      { type: "mcq", q: "When the minute hand points to 4, how many minutes past the hour is it?",
+        options: ["4", "20", "40", "5"],
+        answer: "20",
+        explain: "Each number on the clock stands for 5 minutes, so 4 × 5 = 20 minutes past the hour." },
+      { type: "fill", q: "When the minute hand points to 8, the time is ___ minutes past the hour.",
+        accept: ["40", "forty"],
+        explain: "8 × 5 = 40 minutes past the hour." },
+      { type: "mcq", q: "The minute hand points to 11. How many minutes past the hour is it?",
+        options: ["11", "55", "5", "60"],
+        answer: "55",
+        explain: "11 × 5 = 55 minutes past the hour. Count in 5s: 5, 10, 15 ... 55." },
+
+      /* ---- Part B: past and to ---- */
+      { type: "mcq", q: "The clock shows 4:45. How do we say this time?",
+        options: ["15 minutes past 4", "15 minutes to 4", "15 minutes to 5", "45 minutes past 5"],
+        answer: "15 minutes to 5",
+        explain: "45 minutes past 4 is 15 minutes before 5 o'clock, so it is 15 minutes to 5." },
+      { type: "mcq", q: "The clock shows 10:15. How do we say this time?",
+        options: ["15 minutes past 10", "15 minutes to 10", "10 minutes past 15", "15 minutes to 11"],
+        answer: "15 minutes past 10",
+        explain: "The minute hand is at 3, which is 15 minutes past the hour. So it is 15 minutes past 10." },
+      { type: "mcq", q: "The clock shows 2:15. Where is the minute hand pointing?",
+        options: ["3", "12", "6", "9"],
+        answer: "3",
+        explain: "15 minutes is a quarter of the way round the clock, so the minute hand points to 3." },
+      { type: "fill", q: "The clock shows 6:50. It is ___ minutes to 7.",
+        accept: ["10", "ten"],
+        explain: "At 6:50 the minute hand is 10 minutes away from 7, so it is 10 minutes to 7." },
+
+      /* ---- Part C: a.m. and p.m. ---- */
+      { type: "mcq", q: "p.m. is used for the time between ___.",
+        options: ["noon and midnight", "midnight and noon", "6 a.m. and 9 a.m.", "midnight and 3 a.m."],
+        answer: "noon and midnight",
+        explain: "p.m. is used from noon to midnight. a.m. is used from midnight to noon." },
+      { type: "mcq", q: "Which time is in the a.m. part of the day?",
+        options: ["9:00 p.m.", "1:00 p.m.", "11:30 a.m.", "12:30 p.m."],
+        answer: "11:30 a.m.",
+        explain: "11:30 a.m. is before noon, so it is in the a.m. part of the day." },
+      { type: "fill", q: "The school bell rings at 9 in the morning. Write this time with a.m. or p.m.",
+        accept: ["9:00 a.m.", "9:00 am", "9:00am", "9 a.m.", "9 am", "9.00 a.m."],
+        explain: "Times in the morning, before noon, are written with a.m. So the bell rings at 9:00 a.m." },
+      { type: "short", q: "In your own words, when do we use a.m.?",
+        keywords: ["before noon", "midnight", "morning", "until noon", "to noon"],
+        explain: "a.m. is used for times from midnight to noon, which is before noon." },
+
+      /* ---- Part D: converting hours and minutes ---- */
+      { type: "fill", q: "Read the passage. How late was the bus? Write it in hours and minutes.",
+        passage: "A bus was supposed to reach at 4:00 p.m. but it was late by 75 minutes.",
+        accept: ["1 hour 15 minutes", "1 hour and 15 minutes", "1 hour 15 min", "1 hr 15 min"],
+        explain: "75 minutes = 60 minutes + 15 minutes = 1 hour 15 minutes." },
+      { type: "fill", q: "150 minutes = ___ hours and ___ minutes. Write your answer as hours and minutes.",
+        accept: ["2 hours 30 minutes", "2 hours and 30 minutes", "2 hour 30 minute", "2 hr 30 min"],
+        explain: "150 = 2 × 60 + 30, so 150 minutes = 2 hours 30 minutes." },
+      { type: "match", q: "Match each time in minutes with the same time in hours and minutes.",
+        pairs: [["90 minutes", "1 hour 30 minutes"], ["135 minutes", "2 hours 15 minutes"], ["200 minutes", "3 hours 20 minutes"]],
+        rights: ["3 hours 20 minutes", "1 hour 30 minutes", "2 hours 15 minutes"],
+        explain: "90 = 60 + 30, 135 = 120 + 15 and 200 = 180 + 20." },
+      { type: "fill", q: "1 hour 30 minutes = ___ minutes.",
+        accept: ["90", "ninety"],
+        explain: "1 hour = 60 minutes, and 60 + 30 = 90 minutes." },
+
+      /* ---- Part E: months ---- */
+      { type: "multi", q: "Which of these months have 31 days? Tick all the correct answers.",
+        options: ["March", "February", "August", "June", "December"],
+        answers: ["March", "August", "December"],
+        explain: "March, August and December have 31 days. February has 28 or 29 days, and June has 30 days." },
+      { type: "multi", q: "Which of these months have 30 days? Tick all the correct answers.",
+        options: ["April", "July", "September", "November", "December"],
+        answers: ["April", "September", "November"],
+        explain: "April, September and November have 30 days. July and December have 31 days." },
+      { type: "fill", q: "How many days are there in July?",
+        accept: ["31", "thirty one", "thirty-one"],
+        explain: "July has 31 days, like January, March, May, August, October and December." },
+
+      /* ---- Part F: events and time order ---- */
+      { type: "match", q: "Match each event with the time it happens.",
+        pairs: [["Morning assembly", "8:30 a.m."], ["Lunch", "1:00 p.m."], ["Evening play", "5:30 p.m."], ["Sleep", "9:30 p.m."]],
+        rights: ["9:30 p.m.", "5:30 p.m.", "8:30 a.m.", "1:00 p.m."],
+        explain: "In time order: 8:30 a.m. (morning), 1:00 p.m. (afternoon), 5:30 p.m. (evening), then 9:30 p.m. (night)." },
+      { type: "mcq", q: "Which time comes first in the day?",
+        options: ["12:30 p.m.", "11:45 a.m.", "9:00 p.m.", "12:05 p.m."],
+        answer: "11:45 a.m.",
+        explain: "11:45 a.m. is before noon. All the other times are after noon." },
+
+      /* ---- Part G: time reasoning and explaining ---- */
+      { type: "mcq", q: "A film starts at 2:00 p.m. and ends at 4:30 p.m. How long is the film?",
+        options: ["2 hours 30 minutes", "2 hours", "4 hours 30 minutes", "30 minutes"],
+        answer: "2 hours 30 minutes",
+        explain: "From 2:00 p.m. to 4:00 p.m. is 2 hours. From 4:00 p.m. to 4:30 p.m. is 30 minutes. Total: 2 hours 30 minutes." },
+      { type: "long", q: "Read the passage. What time did Meena reach school today? Explain how you found the answer.",
+        passage: "Meena usually reaches school at 8:00 a.m. Today she reached 15 minutes earlier.",
+        model: "Meena reached school at 7:45 a.m. Fifteen minutes earlier than 8:00 a.m. is 7:45 a.m., because 8:00 − 15 minutes = 7:45.",
+        explain: "Subtract 15 minutes from 8:00 a.m. to get 7:45 a.m. Write the subtraction you did to show how you found it." }
+    ]
+  }
+};
+
+
+/* ---------- Storage (localStorage, with safe fallback) ---------- */
+const STORE_KEY = "saanvi-maths-results-v1";
+const ASSESSMENT_ID = "2026-dec-09---maths--chp07-chp11--rev2";   // must match the file name (without .html)
+function loadResults() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+  catch (e) { return []; }
+}
+function saveResults(list) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); return true; }
+  catch (e) { return false; }
+}
+
+/* ---------- Helpers ---------- */
+/* Returns the current local date and time in the format a datetime-local input uses. */
+function localNowValue() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+const $ = (id) => document.getElementById(id);
+const norm = (s) => String(s).toLowerCase().trim().replace(/\.$/, "").replace(/\s+/g, " ");
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- Build quiz views ---------- */
+function buildChapter(key) {
+  const ch = CHAPTERS[key];
+  const box = $("view-" + key);
+  let html = `<div class="card"><h2>${ch.title}</h2>
+    <p class="muted">Answer every question, then press <b>Submit answers</b>.</p>`;
+  let prevPassage = null;
+  ch.questions.forEach((q, i) => {
+    const name = `${key}-q${i}`;
+    if (q.passage && q.passage !== prevPassage) {
+      html += `<div class="passage"><b>Read this:</b><p>${escapeHtml(q.passage)}</p></div>`;
+    }
+    prevPassage = q.passage || null;
+    if (q.pic) html += `<div class="pic">${q.pic}</div>`;   // pic is written by us, not by the user
+    html += `<div class="q"><div class="q-title">Q${i + 1}. ${escapeHtml(q.q)}</div>`;
+    switch (q.type) {
+      case "mcq":
+        q.options.forEach((opt) => {
+          html += `<label class="opt"><input type="radio" name="${name}" value="${escapeHtml(opt)}">${escapeHtml(opt)}</label>`;
+        });
+        break;
+      case "multi":
+        q.options.forEach((opt) => {
+          html += `<label class="opt"><input type="checkbox" name="${name}" value="${escapeHtml(opt)}">${escapeHtml(opt)}</label>`;
+        });
+        html += `<p class="muted">Tick all the correct answers.</p>`;
+        break;
+      case "match":
+        html += `<div class="match">`;
+        q.pairs.forEach((p, j) => {
+          const opts = q.rights.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+          html += `<div class="mrow"><span>${escapeHtml(p[0])}</span>
+                   <select id="${name}-m${j}"><option value="">-- choose --</option>${opts}</select></div>`;
+        });
+        html += `</div>`;
+        break;
+      case "short":
+        html += `<textarea id="${name}" rows="2" placeholder="Write your answer here" aria-label="Answer ${i + 1}"></textarea>`;
+        break;
+      case "long":
+        html += `<textarea id="${name}" rows="5" placeholder="Write your answer here" aria-label="Answer ${i + 1}"></textarea>
+                 <p class="muted">This answer is not marked automatically. The model answer will be shown after you submit.</p>`;
+        break;
+      default: // fill-in, spelling and units
+        html += `<input type="text" id="${name}" placeholder="Type your answer" aria-label="Answer ${i + 1}">`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="row" style="margin-top:12px">
+      <label for="${key}-when"><b>Date and time of this attempt:</b></label>
+      <input type="datetime-local" id="${key}-when" required aria-required="true">
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button data-submit="${key}">Submit answers</button>
+      <button class="secondary" data-reset="${key}">Clear answers</button>
+      <span class="muted" id="${key}-draft-status" aria-live="polite"></span>
+    </div></div>
+    <div id="${key}-result"></div>`;
+  box.innerHTML = html;
+  $(key + "-when").value = localNowValue();
+  restoreDraft(key);
+}
+
+function getAnswer(key, i, q) {
+  const name = `${key}-q${i}`;
+  switch (q.type) {
+    case "mcq": {
+      const sel = document.querySelector(`input[name="${name}"]:checked`);
+      return sel ? sel.value : "";
+    }
+    case "multi":
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((c) => c.value);
+    case "match":
+      return q.pairs.map((p, j) => $(`${name}-m${j}`).value);
+    case "short":
+    case "long":
+      return $(name).value.trim();
+    default:
+      return $(name).value.trim();
+  }
+}
+
+/* Returns true/false, or null when the question is not marked automatically. */
+function isCorrect(q, given) {
+  switch (q.type) {
+    case "mcq":
+      return !!given && given === q.answer;
+    case "multi":
+      return given.length === q.answers.length && q.answers.every((a) => given.includes(a));
+    case "match":
+      return q.pairs.every((p, j) => given[j] === p[1]);
+    case "short":
+      return !!given && q.keywords.some((k) => norm(given).includes(norm(k)));
+    case "long":
+      return null;
+    default:
+      return !!given && q.accept.map(norm).includes(norm(given));
+  }
+}
+
+function shownAnswer(q, given) {
+  if (q.type === "multi") return given.length ? given.join(", ") : "(not answered)";
+  if (q.type === "match") {
+    return q.pairs.map((p, j) => `${p[0]} → ${given[j] || "(not answered)"}`).join("; ");
+  }
+  return given || "(not answered)";
+}
+
+function correctAnswerText(q) {
+  switch (q.type) {
+    case "mcq": return q.answer;
+    case "multi": return q.answers.join(", ");
+    case "match": return q.pairs.map((p) => `${p[0]} → ${p[1]}`).join("; ");
+    case "short": return "Any answer that includes: " + q.keywords.join(", ");
+    case "long": return q.model;
+    default: return q.accept[0];
+  }
+}
+
+function resultItemHtml(it) {
+  const cls = it.ungraded ? "neutral" : (it.correct ? "right" : "wrong");
+  const mark = it.ungraded ? "✎" : (it.correct ? "✔" : "✘");
+  let extra = "";
+  if (it.ungraded) extra = `<div>Model answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`;
+  else if (!it.correct) extra = `<div>Correct answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`;
+  return `<div class="result-item ${cls}">
+    <div><b>${mark} Q${it.no}.</b> ${escapeHtml(it.question)}</div>
+    <div>Your answer: <b>${escapeHtml(it.given)}</b></div>
+    ${extra}
+    ${it.explain ? `<div class="muted">${escapeHtml(it.explain)}</div>` : ""}
+  </div>`;
+}
+
+/* ---------- Submit ---------- */
+function submitChapter(key) {
+  const ch = CHAPTERS[key];
+  const studentName = $("name").value.trim() || "Student";
+  const enteredAt = $(key + "-when").value;
+  if (!enteredAt) {
+    alert("Please enter the date and time before submitting.");
+    $(key + "-when").focus();
+    return;
+  }
+  const whenText = enteredAt.replace("T", " ");
+  const items = [];
+  let score = 0;
+  let graded = 0;
+
+  ch.questions.forEach((q, i) => {
+    const given = getAnswer(key, i, q);
+    const ok = isCorrect(q, given);
+    if (ok !== null) { graded++; if (ok) score++; }
+    items.push({
+      no: i + 1, question: q.q, given: shownAnswer(q, given), correct: ok === true,
+      ungraded: ok === null, correctAnswer: correctAnswerText(q), explain: q.explain || ""
+    });
+  });
+
+  const total = graded;
+  const pct = total ? Math.round((score / total) * 100) : 0;
+  const attempt = {
+    id: Date.now(), assessmentId: ASSESSMENT_ID, student: studentName, chapter: key, chapterTitle: ch.title,
+    enteredAt, submittedAt: new Date().toISOString(), score, total, pct, items
+  };
+  const all = loadResults();
+  all.push(attempt);
+  const saved = saveResults(all);
+  if (saved) {
+    try { localStorage.removeItem(draftKey(key)); } catch (e) {}
+    // Save the result as a file for git (called directly from the click, so the browser allows the save dialog)
+    saveAttemptFile(attempt).then((how) => {
+      $("topbar-status").textContent = how === "saved" ? "Result file saved. Commit it to git."
+        : how === "downloaded" ? "Result file downloaded. Move it into the results folder and commit it to git."
+        : how === "cancelled" ? "Result file not saved. Use Download results in My Results."
+        : "";
+    });
+  }
+
+  const cheer = pct >= 80 ? "Excellent work! 🌟"
+    : pct >= 50 ? "Good effort! Look at the red answers and try again."
+    : "Keep going! Re-read the chapter with Mom or Dad and try again.";
+
+  const rows = items.map(resultItemHtml).join("");
+  const ungradedNote = items.some((it) => it.ungraded)
+    ? `<p class="muted">Long-answer questions (marked ✎) are not scored. Compare them with the model answer.</p>` : "";
+
+  $(key + "-result").innerHTML = `
+    <div class="card">
+      <h2>Result – ${escapeHtml(studentName)}</h2>
+      <p class="muted">Date and time: <b>${escapeHtml(whenText)}</b></p>
+      <div class="score-big">${score} / ${total} (${pct}%)</div>
+      <p>${cheer}</p>
+      ${ungradedNote}
+      ${saved ? "" : `<p class="bad">Could not save this result in the browser. Use "Download results" before closing.</p>`}
+      <p class="muted">Saved to <b>My Results</b>.</p>
+      ${rows}
+    </div>`;
+  $(key + "-result").scrollIntoView({ behavior: "smooth" });
+  renderHistory();
+}
+
+/* ---------- Result files (for git, and for viewing on another computer) ---------- */
+function resultFileName(a) {
+  const safeName = String(a.student).replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "student";
+  const stamp = String(a.enteredAt || a.submittedAt).replace(/[:T]/g, "-");
+  return `${ASSESSMENT_ID}--${safeName}--${a.chapter}--${stamp}.json`;
+}
+
+/* Saves one attempt as a .json file. Returns "saved", "downloaded" or "cancelled". */
+async function saveAttemptFile(a) {
+  const name = resultFileName(a);
+  const text = JSON.stringify({ format: "assessment-result", version: 1, assessmentId: ASSESSMENT_ID, attempts: [a] }, null, 2);
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: name,
+        types: [{ description: "Assessment result", accept: { "application/json": [".json"] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(text);
+      await writable.close();
+      return "saved";
+    } catch (e) {
+      if (e && e.name === "AbortError") return "cancelled";
+      // any other problem: fall back to a normal download below
+    }
+  }
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return "downloaded";
+}
+
+/* Reads results from a file (one attempt, a list, or a file saved by this page) and merges new ones. */
+function importResultsText(text) {
+  let data;
+  try { data = JSON.parse(text); } catch (e) { return "That file is not valid JSON."; }
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.attempts) ? data.attempts : null);
+  if (!list) return "This file does not contain assessment results.";
+  const valid = list.filter((a) => a && a.id && CHAPTERS[a.chapter] && Array.isArray(a.items) && typeof a.score === "number");
+  const mine = valid.filter((a) => !a.assessmentId || a.assessmentId === ASSESSMENT_ID);
+  if (!mine.length) return "No results for this assessment were found in that file.";
+  const all = loadResults();
+  const ids = new Set(all.map((a) => String(a.id)));
+  let added = 0;
+  mine.forEach((a) => {
+    if (!ids.has(String(a.id))) { all.push(a); ids.add(String(a.id)); added++; }
+  });
+  if (!saveResults(all)) return "Could not save the imported results in this browser.";
+  renderHistory();
+  return `Imported ${added} new result(s). ${mine.length - added} were already here.`;
+}
+
+/* ---------- History view ---------- */
+function renderHistory() {
+  const all = loadResults();
+  const byChapter = { ch7: [], ch11: [] };
+  all.forEach((a) => byChapter[a.chapter] && byChapter[a.chapter].push(a));
+
+  const summaryRow = (key) => {
+    const list = byChapter[key];
+    if (!list.length) return `<tr><td>${CHAPTERS[key].title}</td><td colspan="3" class="muted">Not attempted yet</td></tr>`;
+    const best = Math.max(...list.map((a) => a.pct));
+    const last = list[list.length - 1];
+    return `<tr><td>${CHAPTERS[key].title}</td><td>${list.length}</td>
+      <td>${best}%</td><td>${last.score}/${last.total} (${last.pct}%)</td></tr>`;
+  };
+
+  $("summary").innerHTML = `
+    <table>
+      <thead><tr><th>Chapter</th><th>Attempts</th><th>Best</th><th>Latest</th></tr></thead>
+      <tbody>${summaryRow("ch7")}${summaryRow("ch11")}</tbody>
+    </table>`;
+
+  if (!all.length) {
+    $("history-table").innerHTML = `<p class="muted">No attempts yet. Complete a chapter to see results here.</p>`;
+    return;
+  }
+  const rows = [...all].reverse().map((a) => {
+    const when = a.enteredAt ? a.enteredAt.replace("T", " ") : new Date(a.date).toLocaleString();
+    return `<tr>
+      <td>${escapeHtml(when)}</td>
+      <td>${escapeHtml(a.student)}</td>
+      <td>${escapeHtml(a.chapterTitle)}</td>
+      <td><span class="pill">${a.score}/${a.total} (${a.pct}%)</span></td>
+      <td><button class="secondary" data-view-attempt="${a.id}">View</button></td>
+    </tr>`;
+  }).join("");
+  $("history-table").innerHTML = `<div style="overflow-x:auto"><table>
+    <thead><tr><th>Date &amp; time entered</th><th>Student</th><th>Chapter</th><th>Score</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+function showAttempt(id) {
+  const a = loadResults().find((x) => String(x.id) === String(id));
+  if (!a) return;
+  $("detail-title").textContent = `${a.chapterTitle} – ${a.score}/${a.total} (${a.pct}%)`;
+  $("detail-body").innerHTML = a.items.map(resultItemHtml).join("");
+  $("detail-card").hidden = false;
+  $("detail-card").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ---------- Download / clear ---------- */
+function downloadResults() {
+  const blob = new Blob([JSON.stringify(loadResults(), null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `saanvi-maths-results-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function clearResults() {
+  if (!confirm("Delete ALL saved results on this device? This cannot be undone.")) return;
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  $("detail-card").hidden = true;
+  renderHistory();
+}
+
+/* ---------- Draft (progress) save: lets Saanvi leave and come back later ---------- */
+const DRAFT_PREFIX = "saanvi-maths-draft-v1-2026-dec-09---maths--chp07-chp11--rev2-";
+function draftKey(key) { return DRAFT_PREFIX + key; }
+
+function saveDraft(key, announce) {
+  const payload = { savedAt: new Date().toISOString(), answers: CHAPTERS[key].questions.map((q, i) => getAnswer(key, i, q)) };
+  let ok = true;
+  try { localStorage.setItem(draftKey(key), JSON.stringify(payload)); } catch (e) { ok = false; }
+  const status = $(key + "-draft-status");
+  if (status) {
+    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    status.textContent = !ok ? "Could not save progress in this browser."
+      : announce ? `Progress saved at ${time}. You can leave and come back later.`
+      : `Auto-saved at ${time}`;
+  }
+}
+
+/* Saves both chapters at once; used by the Save progress button in the top bar. */
+function saveAllProgress() {
+  Object.keys(CHAPTERS).forEach((key) => saveDraft(key, false));
+  const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  $("topbar-status").textContent = `All progress saved at ${time}. You can leave and come back later.`;
+}
+
+function restoreDraft(key) {
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(draftKey(key)) || "null"); } catch (e) { draft = null; }
+  if (!draft || !Array.isArray(draft.answers)) return;
+  CHAPTERS[key].questions.forEach((q, i) => {
+    const v = draft.answers[i];
+    const name = `${key}-q${i}`;
+    if (v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length)) return;
+    switch (q.type) {
+      case "mcq":
+        document.querySelectorAll(`input[name="${name}"]`).forEach((r) => { r.checked = r.value === v; });
+        break;
+      case "multi":
+        document.querySelectorAll(`input[name="${name}"]`).forEach((c) => { c.checked = v.includes(c.value); });
+        break;
+      case "match":
+        v.forEach((val, j) => { const s = $(`${name}-m${j}`); if (s) s.value = val; });
+        break;
+      default:
+        $(name).value = v;
+    }
+  });
+  const status = $(key + "-draft-status");
+  if (status) status.textContent = `Your saved progress from ${new Date(draft.savedAt).toLocaleString()} has been restored.`;
+}
+
+/* Keep the header and browser tab title in step with the student name box. */
+function updateNameDisplay() {
+  const name = $("name").value.trim() || "Student";
+  $("header-name").textContent = name;
+  document.title = `${name} – Grade 3 Maths Assessment`;
+}
+$("name").addEventListener("input", updateNameDisplay);
+updateNameDisplay();
+
+/* Auto-save whenever an answer changes inside a chapter (not the date/time field). */
+function autoSave(e) {
+  const view = e.target.closest && e.target.closest(".view");
+  if (!view) return;
+  const key = view.id.replace("view-", "");
+  if (CHAPTERS[key] && e.target.id !== key + "-when") saveDraft(key, false);
+}
+document.addEventListener("input", autoSave);
+document.addEventListener("change", autoSave);
+
+/* ---------- Navigation & events ---------- */
+function showView(name) {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("hidden", v.id !== "view-" + name));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+  if (name === "history") renderHistory();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.view) showView(t.dataset.view);
+  else if (t.dataset.submit) submitChapter(t.dataset.submit);
+  else if (t.id === "save-all") saveAllProgress();
+  else if (t.dataset.reset) {
+    const key = t.dataset.reset;
+    document.querySelectorAll(`#view-${key} input, #view-${key} textarea, #view-${key} select`).forEach((el) => {
+      if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+      else el.value = "";
+    });
+    $(key + "-result").innerHTML = "";
+    try { localStorage.removeItem(draftKey(key)); } catch (e) {}
+    $(key + "-draft-status").textContent = "Answers cleared.";
+  }
+  else if (t.dataset.viewAttempt) showAttempt(t.dataset.viewAttempt);
+});
+
+$("download").addEventListener("click", downloadResults);
+$("clear").addEventListener("click", clearResults);
+$("import-file").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  let message;
+  try { message = importResultsText(await file.text()); }
+  catch (err) { message = "Could not read that file."; }
+  $("import-status").textContent = message;
+  e.target.value = "";
+});
+
+buildChapter("ch7");
+buildChapter("ch11");
+renderHistory();
+</script>
+</body>
+</html>
