@@ -63,6 +63,7 @@ When copying the reference file for a new subject or week, change these and noth
 | `STORE_KEY` | `<student>-<subject>-results-v1`, e.g. `saanvi-maths-results-v1` |
 | `DRAFT_PREFIX` | `<student>-<subject>-draft-v1-<ASSESSMENT_ID>-`, e.g. `saanvi-maths-draft-v1-2026-dec-09---maths--weekly-4-`. Including the assessment id stops a draft saved for one file from being restored into another file (files opened from the same folder share browser storage). |
 | `CHAPTERS` | Chapter keys (`ch7`, `ch8`, …), titles and questions. Chapter keys must match the tab `data-view` values and the `<section id="view-…">` ids |
+| `TOPICS` | One list per chapter key, from the workbook's "I can" statements (section 3.5a). Update the `qs` indexes whenever questions change |
 | Download file name | `<student>-<subject>-results-<yyyy-mm-dd>.json` |
 | Header / tab title | Use the subject name |
 | Header subtitle (`<p>` under the `<h1>`) | Chapter titles, e.g. `Chapter 9: … • Chapter 11: …` |
@@ -93,7 +94,7 @@ updateNameDisplay();
 Do not hard-code the name anywhere except the default value of the input and the initial header span.
 
 ### 3.4 Tabs
-- A sticky top bar (`<nav class="topbar">`, `position: sticky; top: 0`) stays visible while scrolling. It contains, in this order: one tab button per chapter (`data-view="ch7"`, `data-view="ch8"`, …), **My Results** (`data-view="history"`), **Save progress** (`id="save-all"`), and a status line (`id="topbar-status"`).
+- A sticky top bar (`<nav class="topbar">`, `position: sticky; top: 0`) stays visible while scrolling. It contains, in this order: one tab button per chapter (`data-view="ch7"`, `data-view="ch8"`, …), **Topics** (`data-view="topics"`), **My Results** (`data-view="history"`), **Save progress** (`id="save-all"`), and a status line (`id="topbar-status"`).
 - The top bar must not be inside any element with `overflow: hidden`, otherwise sticky positioning breaks.
 - Each chapter is a `<section id="view-<key>">`. Only one view is visible at a time (`hidden` class).
 
@@ -107,6 +108,14 @@ Do not hard-code the name anywhere except the default value of the input and the
    - status text `<span id="<key>-draft-status" aria-live="polite">`
    - Save progress is **not** here; it is in the top bar (3.4).
 5. Result panel `<div id="<key>-result">` (empty until submit).
+
+### 3.5a Topics view (required)
+- A **Topics** tab (`data-view="topics"`, `<section id="view-topics">`) sits between the chapter tabs and My Results. It is generated from a `TOPICS` object with one list per chapter key.
+- **Source of topics:** the topics come from the shared material. Use the workbook's **"I can"** statements (the box at the foot of each worksheet), one topic per statement, in the workbook's order. Where a worksheet has no "I can" box, write a short topic in the same style and say so in the report.
+- **Each topic** is `{ name, qs: [...] }`, where `qs` lists the 0-based indexes of the questions that cover it. A topic can cover several questions, and one question may be listed under more than one topic.
+- **Ticks are computed, not typed:** a topic shows **✔** (class `covered`) when `qs` is not empty and every index exists in that chapter's `questions`. Otherwise it shows **☐** (class `not-covered`). A topic with no questions (for example "Recite the poem by heart") must show ☐. Do not tick a topic by hand.
+- **Each chapter card** shows "N of M topics covered in this assessment", a table with the tick, the topic name, and the question numbers (for example "Q13–Q19, Q25–Q30"; `questionRanges()` groups consecutive numbers).
+- **Build rule:** when questions are added, removed or re-ordered (for example when trimming to the revision count in section 4), update every `qs` list in the same change. Removing questions shifts their numbers, so check the Topics tab again.
 
 ### 3.6 My Results view
 - Summary table per chapter: attempts, best %, latest score.
@@ -179,6 +188,7 @@ Each question is an object in the chapter's `questions` array:
   - Helpers already in the file: `rulerSvg(cm)` (ruler with a pencil of the given length) and `shadowSvg()` (light, box, and shadow).
   - Write new picture helpers as **function declarations** (see 9.1).
 - **Passages** (`passage`): set the same passage string on every question that uses it, and put them next to each other in the array. The page shows the passage once.
+- **Hints** (`hint`, optional, shown with a `💡 Show hint` button): never reveal the answer or show it in the question text. For a synonym question, give an **opposite** of the answer (e.g. "The opposite of 'easy'"). For an antonym question, give a **synonym** of the answer (e.g. "Same meaning as 'sad'"). Otherwise give a short nudge about where to look.
 - Accept answers in every correct form a child could reasonably write.
 
 ## 6. Date, time and progress
@@ -256,6 +266,13 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
 
 ## 10. Build checklist (run before handing over a file)
 
+**Triple check (required):** check the file in three separate passes, and report each pass:
+1. **Structure and data:** items 1 and 2 below (syntax, data, counts, and the rules in sections 4 and 5).
+2. **Content:** for every question, check that the answer key is right according to the story or material in the file, that the question is answerable from the file alone, and that the question text does not reveal the answer (including hints and brackets). Check the topics tab against the questions.
+3. **Browser:** item 3 below (run the page in a simulated browser and check the behaviour).
+
+If a pass finds a problem, fix it and run all three passes again.
+
 1. **Syntax:** extract the `<script>` block and run `node --check` on it.
 2. **Data:** load the `CHAPTERS` object and check:
    - every `mcq` `answer` is in `options`
@@ -281,7 +298,8 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
    - jsdom does not implement `window.scrollTo` or `scrollIntoView`; stub both in the test (`w.scrollTo = () => {}`, `w.HTMLElement.prototype.scrollIntoView = () => {}`). Their absence is a test-harness limit, not a page error.
 4. **File name:** follows section 2.
 5. **External references:** the file may load resources only over `https://` (section 1). Check that there is no `http://` link (plain http is not allowed), no `src`/`href` pointing to a local relative path, and every `https://` URL is in the list of intended resources. Test with the network blocked as well: the questions, scoring, drafts and result files must still work.
-6. **Report:** list which checks were run. Say that the page was **not** tested in a real browser unless it was, and ask the user to click through it once on their device.
+6. **Topics:** every topic's `qs` indexes exist in its chapter; every ✔ topic has questions that really cover it; every ☐ topic is listed as not covered in the report.
+7. **Report:** list which checks were run, and the result of each of the three passes. Say that the page was **not** tested in a real browser unless it was, and ask the user to click through it once on their device.
 
 ## 11. Content rules
 
@@ -295,6 +313,8 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
 
 ## 12. Change log
 
+- **Spec update 14 (2026-12-25):** the Topics tab is now fully specified (section 3.4 tab list, section 3.5a, section 2.1 `TOPICS` row, section 10 topics check). The triple-check rule (section 10) is unchanged; it covers the Topics tab in pass 2 (content).
+- **Spec update 13 (2026-12-25):** added a triple-check rule (section 10). Every assessment has a **Topics** tab. It lists the topics from the shared material (taken from the workbook's "I can" statements), with a tick (✔) for each topic the questions cover and a box (☐) for each topic they do not. The question numbers for each topic are shown.
 - **Spec update 11 (2026-12-25):** revision tags and counts. Every assessment name carries a revision tag (`--rev1`, `--rev2`, ...), and the first file is always `--rev1`. Weekly names now use the same tag (`--rev<r>`), which closes the open point about weekly first revisions. Question counts are now exact: `--rev1` 50, `--rev2` 35, `--rev3` and later 15 per chapter. Existing files are not renamed or changed by this update; files that do not match the new counts (for example the English rev1 file, which has 64 and 59 questions) need to be brought in line.
 - **Spec update 12 (2026-12-25):** section 1 adds the self-contained content rule (stories are in the file, with pictures and read-aloud buttons). Passages that repeat the story are removed in favour of the story shown above the questions.
 - **Spec update 10 (2026-12-25):** the chapter file name pattern in section 2.0 no longer has a date prefix: `<subject>--chp<xx>-chp<yy>--rev1.html`, e.g. `science--chp10-chp12--rev1.html`. Existing files keep their names.
