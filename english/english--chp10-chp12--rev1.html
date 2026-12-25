@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Saanvi – Grade 3 English Assessment</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --card: #ffffff; --ink: #1d2733; --muted: #5b6878;
+    --brand: #1f4e79; --ok: #2e7d32; --bad: #c62828; --line: #dde4ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101820; --card: #1a2531; --ink: #e8eef5; --muted: #9fb0c3;
+      --brand: #7fb3e6; --ok: #6fcf7a; --bad: #ff8a80; --line: #2c3a4a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101820; --card: #1a2531; --ink: #e8eef5; --muted: #9fb0c3;
+    --brand: #7fb3e6; --ok: #6fcf7a; --bad: #ff8a80; --line: #2c3a4a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); line-height: 1.5; }
+  
+  header h1 { margin: 0; font-size: 1.3rem; }
+  header p { margin: 4px 0 0; opacity: .9; font-size: .95rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          padding: 16px; margin-bottom: 16px; }
+  h2 { color: var(--brand); margin: 0 0 8px; font-size: 1.2rem; }
+  h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 10px 0 12px;
+            margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .topbar #topbar-status { display: block; margin-top: 6px; font-size: .9rem; }
+  button, .btn { font: inherit; border: 0; border-radius: 8px; padding: 10px 14px;
+                 background: var(--brand); color: #fff; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+  button.danger { background: var(--bad); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.tab.active { background: var(--ink); color: var(--bg); }
+  input[type="text"], input[type="search"] {
+    font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--card); color: var(--ink); width: 100%; max-width: 360px; }
+  .q { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .q:last-of-type { border-bottom: 0; }
+  .q-title { font-weight: 600; margin-bottom: 8px; }
+  .opt { display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+         margin: 6px 0; cursor: pointer; }
+  .opt input { margin-right: 8px; }
+  .opt.selected { border-color: var(--brand); background: rgba(31,78,121,.08); }
+  .result-item { padding: 10px; border-radius: 8px; margin: 8px 0; border: 1px solid var(--line); }
+  .result-item.right { border-left: 5px solid var(--ok); }
+  .result-item.wrong { border-left: 5px solid var(--bad); }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .score-big { font-size: 2rem; font-weight: 700; color: var(--brand); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hidden { display: none !important; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .85rem;
+          background: var(--line); }
+  .good { color: var(--ok); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  textarea { font: inherit; width: 100%; max-width: 560px; padding: 10px; border: 1px solid var(--line);
+             border-radius: 8px; background: var(--card); color: var(--ink); }
+  select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); max-width: 100%; }
+  .mrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .mrow > span { min-width: 150px; font-weight: 600; }
+  .passage { background: var(--bg); border-left: 4px solid var(--brand); padding: 10px 12px;
+             border-radius: 8px; margin: 10px 0; }
+  .passage p { margin: 4px 0 0; }
+  .pic { margin: 8px 0; padding: 8px; background: var(--bg); border-radius: 8px; text-align: center; }
+  .emoji { font-size: 72px; line-height: 1.1; }
+  .result-item.neutral { border-left: 5px solid var(--brand); }
+  @media (max-width: 480px) { main { padding: 12px; } .card { padding: 12px; } .mrow > span { min-width: 100%; } }
+
+  /* ---- Colour and motion (cosmetic only) ---- */
+  header { background: linear-gradient(120deg, #ff7043 0%, #ab47bc 50%, #29b6f6 100%); color: #fff; padding: 22px 16px; }
+  header h1 { font-size: 1.5rem; text-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  header p { font-size: 1rem; font-weight: 600; }
+  body { background: linear-gradient(180deg, #fff8e1 0%, var(--bg) 260px); }
+  @media (prefers-color-scheme: dark) { body:not([data-theme="light"]) { background: var(--bg); } }
+  .card { box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  button.tab { --tc: #1f4e79; background: var(--tc); opacity: .8; transition: transform .15s, opacity .15s; }
+  button.tab:hover { opacity: 1; transform: translateY(-2px); }
+  button.tab[data-view="ch10"] { --tc: #2e7d32; }
+  button.tab[data-view="ch12"] { --tc: #ef6c00; }
+  button.tab[data-view="history"] { --tc: #6a1b9a; }
+  button.tab.active { background: var(--tc); opacity: 1; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--tc); }
+  #save-all { background: #00838f; color: #fff; border: 0; }
+  #view-ch10 > .card { border-top: 6px solid #2e7d32; }
+  #view-ch12 > .card { border-top: 6px solid #ef6c00; }
+  #view-ch10 { --sec: #2e7d32; }
+  #view-ch12 { --sec: #ef6c00; }
+  .section-head { margin: 24px 0 10px; padding: 8px 12px; border-left: 6px solid var(--sec, var(--brand));
+                  border-radius: 8px; color: var(--ink); font-weight: 800;
+                  background: linear-gradient(90deg, color-mix(in srgb, var(--sec, var(--brand)) 18%, transparent), transparent); }
+  .q { border-radius: 10px; padding: 12px 8px; transition: background .2s; }
+  .q:hover { background: color-mix(in srgb, var(--brand) 6%, transparent); }
+  .q.answered .q-title::after { content: "  \2713"; color: var(--ok); }
+  .opt { transition: transform .15s, border-color .15s, background .15s; }
+  .opt:hover { transform: translateX(4px); border-color: var(--brand); }
+  .opt:has(input:checked) { border-color: var(--brand); font-weight: 600;
+                            background: color-mix(in srgb, var(--brand) 12%, transparent); }
+  .progress { margin: 12px 0 4px; }
+  .bar { height: 14px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; border-radius: 999px;
+              background: linear-gradient(90deg, #43a047, #fdd835, #fb8c00); transition: width .5s ease; }
+  .progress p { margin: 6px 0 0; }
+  .passage { background: color-mix(in srgb, #29b6f6 12%, var(--card)); border-left-color: #29b6f6; }
+  .result-item.right { background: color-mix(in srgb, var(--ok) 8%, var(--card)); }
+  .result-item.wrong { background: color-mix(in srgb, var(--bad) 8%, var(--card)); }
+  button:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  button:focus-visible, input:focus, textarea:focus, select:focus { outline: 3px solid #ffca28; outline-offset: 1px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+  /* ---- Hints and sound controls ---- */
+  .hint-wrap { margin-top: 10px; }
+  .hint-btn { background: #fff8e1; color: #8d6e00; border: 1px solid #ffca28; padding: 6px 12px; font-size: .92rem; }
+  .hint { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: #fff8e1; color: #5d4a00;
+          border-left: 5px solid #ffca28; }
+  @media (prefers-color-scheme: dark) { .hint-btn, .hint { background: #3a3220; color: #ffe082; } }
+  #sound-toggle { background: #546e7a; color: #fff; border: 0; }
+
+  /* ---- Stories, pictures and read-aloud ---- */
+  .story-card { background: linear-gradient(160deg, #e3f2fd 0%, #fce4ec 60%, #fff9c4 100%); color: #1d2733; }
+  .story-card h3 { color: #4a148c; font-size: 1.15rem; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .story-card { background: linear-gradient(160deg, #1e2d3d 0%, #3a2840 60%, #3d3a20 100%); color: #f1f5f9; }
+    :root:not([data-theme="light"]) .story-card h3 { color: #d1c4e9; }
+    :root:not([data-theme="light"]) .scene { background: rgba(0,0,0,.25); }
+  }
+  :root[data-theme="dark"] .story-card { background: linear-gradient(160deg, #1e2d3d 0%, #3a2840 60%, #3d3a20 100%); color: #f1f5f9; }
+  :root[data-theme="dark"] .story-card h3 { color: #d1c4e9; }
+  :root[data-theme="dark"] .scene { background: rgba(0,0,0,.25); }
+  .speech-note { color: #b71c1c; font-size: .9rem; }
+  .story-card p { font-size: 1.05rem; line-height: 1.7; }
+  .scene { font-size: 2.2rem; letter-spacing: .25rem; text-align: center; padding: 10px; margin-bottom: 10px;
+           background: rgba(255,255,255,.7); border-radius: 12px; }
+  .read-btn, [data-speak] { background: #5e35b1; color: #fff; border: 0; }
+  [data-stop-speech] { background: #78909c; color: #fff; border: 0; }
+  .read-btn { font-size: .92rem; padding: 6px 12px; }
+  .speaking { animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { filter: brightness(1.35); } }
+  .no-speech .read-btn, .no-speech [data-speak], .no-speech [data-stop-speech] { display: none !important; }
+  .pic { margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Grade 3 English Assessment – <span id="header-name">Saanvi</span></h1>
+  <p>Chapter 10: The Redbud Tree &nbsp;•&nbsp; Chapter 12: Catch a Falling Star</p>
+</header>
+
+<main>
+
+  <!-- Name + navigation -->
+  <div class="card">
+    <div class="row">
+      <label for="name"><b>Student name:</b></label>
+      <input type="text" id="name" value="Saanvi" aria-label="Student name">
+    </div>
+  </div>
+
+  <nav class="topbar" aria-label="Assessment navigation">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-view="ch10">Chapter 10: The Redbud Tree</button>
+      <button class="tab" data-view="ch12">Chapter 12: Catch a Falling Star</button>
+      <button class="tab" data-view="history">My Results</button>
+      <button class="secondary" id="save-all">Save progress</button>
+      <button class="secondary" id="sound-toggle" aria-pressed="true">🔊 Sounds on</button>
+    </div>
+    <span class="muted" id="topbar-status" aria-live="polite"></span>
+  </nav>
+
+  <!-- Quiz views are generated by JavaScript -->
+  <section id="view-ch10" class="view"></section>
+  <section id="view-ch12" class="view hidden"></section>
+
+  <!-- Results / history view -->
+  <section id="view-history" class="view hidden">
+    <div class="card">
+      <h2>My Results</h2>
+      <p class="muted">After each submit, a result file is saved (choose the <b>results</b> folder in the project if asked, or check your Downloads folder). Commit that file to git. To view results on another computer, open this page there and use <b>Import results file</b>.</p>
+      <div id="summary"></div>
+    </div>
+    <div class="card">
+      <h3>All attempts</h3>
+      <div id="history-table"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="download" class="secondary">Download results (.json)</button>
+        <button id="clear" class="danger">Clear all results</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label for="import-file"><b>Import results file (.json):</b></label>
+        <input type="file" id="import-file" accept=".json,application/json">
+      </div>
+      <p class="muted" id="import-status" aria-live="polite"></p>
+    </div>
+    <div class="card" id="detail-card" hidden>
+      <h3 id="detail-title"></h3>
+      <div id="detail-body"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------- Questions (English, chapters 10 and 12) ---------- */
+const CHAPTERS = {
+  ch10: {
+    title: "Chapter 10: The Redbud Tree",
+    stories: [{"title": "Buzzy and Petal", "scene": "🌸 🐝 🦋 🌼 ☀️", "paragraphs": ["In a bright garden full of flowers, there lived a clumsy bee named Buzzy. He had a habit of bumping into things. Petal was a flower who was very forgetful. She often forgot where she had left her pollen bag.", "One sunny morning, Buzzy zoomed around the garden in search of nectar. He moved so fast that he accidentally crashed into Petal, and her petals flew in all directions.", "'Oops! Sorry, Petal!' said Buzzy, rubbing his little head.", "Petal giggled and gathered her petals. 'No worries, Buzzy! Where can we get some nectar?' she asked. Petal tapped her stem thoughtfully. 'I think there is some nearby, but first let me remember where I left my pollen bag.'", "Together, they had a funny adventure. Buzzy buzzed around in circles, and Petal retraced her steps. Every now and then they stopped to ask butterflies for directions. After a few wrong turns, they spotted a hidden patch of blooming flowers filled with sweet nectar.", "'Hey! We found it!' shouted Petal, doing a little flower dance. Buzzy cheered and dived into the flowers.", "Their bellies were full of nectar and their hearts were light with laughter. They bid farewell to their new friends and wobbled back home, happy and content.", "From that day on, Buzzy and Petal shared a laugh about their nectar-filled adventure. Even the clumsiest bee and the most forgetful flower can make sweet memories together."]}, {"title": "The King and the Garden (listen, then put the events in order)", "scene": "👑 🏰 🌳 ⛲ 🐦 🦋", "paragraphs": ["Once upon a time, there was a proud and powerful king. He had a big palace with a beautiful garden, and a lot of birds and animals lived there.", "A big old tree stood in the middle of the garden, and it always bothered the king. So he had it cut down. In its place, he made a fountain.", "Within a few days, the birds, butterflies and other animals stopped coming to his garden. The king got confused at this.", "His ministers said that the birds and animals did not come because the big tree was cut down.", "The king realized his mistake. With no delay, he ordered his men to plant more trees in the garden."]}],
+    questions: [
+      { type: "fill", section: "Worksheet 1 · A. Complete the following sentences from the story.", label: "1.",
+        q: "A clumsy bee and a ___ flower lived in a garden.",
+        accept: ["forgetful"],
+        explain: "Petal is a forgetful flower who often forgets where she left her things." },
+      { type: "fill", label: "2.",
+        q: "Buzzy asked if Petal knew where he could get ___.",
+        accept: ["nectar"],
+        explain: "Nectar is the sweet liquid found in flowers." },
+      { type: "fill", label: "3.",
+        q: "Petal forgot where she left her ___.",
+        accept: ["pollen", "pollen bag"],
+        explain: "Petal forgot where she had left her pollen bag." },
+      { type: "fill", label: "4.",
+        q: "Petal asked the ___ for directions.",
+        accept: ["butterflies", "butterfly"],
+        explain: "Petal stopped to ask passing butterflies for directions." },
+      { type: "fill", label: "5.",
+        q: "Petal shouted '___' when she sighted the flowers.",
+        accept: ["we found it"],
+        explain: "Petal shouted 'Hey! We found it!' when she saw the hidden flowers." },
+
+      /* ---- Part B: long and short answers, matching, passage reading ---- */
+      { type: "long", section: "Worksheet 1 · B. Imagine Buzzy and Petal cross path again. Write the dialogue.",
+        q: "Imagine Buzzy and Petal meet again in the garden. Write a short dialogue (two or three lines each) about what they would say to each other.",
+        model: "Buzzy: Oh! Hi Petal! Should we find more nectar? Petal: Yes! I am excited. I know the perfect place, the Redbud tree.",
+        explain: "Your dialogue can be different. Use friendly words, like the characters in the story." },
+
+      { type: "short", section: "Worksheet 1 · C. Answer the questions.",
+        q: "Describe Buzzy.",
+        keywords: ["clumsy", "bump", "busy", "friend"],
+        explain: "Buzzy is a clumsy bee who often bumps into things. He is Petal's friend." },
+      { type: "short", label: "2.",
+        q: "Describe how Buzzy and Petal went in search of nectar.",
+        keywords: ["circle", "retrac", "butterfl", "step"],
+        explain: "Buzzy buzzed in circles and Petal retraced her steps. They asked butterflies for directions." },
+      { type: "short", label: "3.",
+        q: "How did Buzzy and Petal come back home?",
+        keywords: ["full", "happy", "content", "farewell", "laugh"],
+        explain: "They went home with full bellies, happy and content, after saying goodbye to their new friends." },
+
+      { type: "match", section: "Worksheet 2 · A. Read the sentences. Find out the meanings of the highlighted words. Draw lines to match.",
+        q: "Match each highlighted word to its meaning.",
+        pairs: [["zoomed", "flew around or moved very fast"], ["spotted", "saw, found"], ["accidentally", "by chance"], ["bid farewell", "said goodbye"]],
+        rights: ["said goodbye", "by chance", "flew around or moved very fast", "saw, found"],
+        explain: "Zoomed means flew around or moved very fast. Spotted means saw. Accidentally means by chance. Bid farewell means said goodbye." },
+      { type: "mcq", label: "5.",
+        q: "Petal tapped her stem thoughtfully. What does 'thoughtfully' mean here?",
+        options: ["seriously", "very quickly", "by chance", "in a loud way"],
+        answer: "seriously",
+        explain: "Thoughtfully means seriously, as if thinking hard about something." },
+      { type: "long", section: "Worksheet 2 · B. Choose any three words and make your own sentences.",
+        q: "Choose any three words from Worksheet 2 A (for example: spotted, bid farewell, accidentally). Write your own sentence for each word.",
+        model: "I spotted an orange with a funny face. I bid farewell to my friends after the picnic. I accidentally tripped on a stone.",
+        explain: "Each sentence should use the word correctly and make sense." },
+
+      { type: "fill", section: "Worksheet 3 · A. Use the simple past tense form of the words given in brackets and complete the sentences.", label: "1.",
+        q: "Shalini ___ (ride) a horse when we went to the beach.",
+        accept: ["rode"],
+        explain: "The past tense of ride is rode." },
+      { type: "fill", label: "2.",
+        q: "I ___ (go) to my aunt's house on Sunday.",
+        accept: ["went"],
+        explain: "The past tense of go is went." },
+      { type: "fill", label: "3.",
+        q: "We ___ (stay) in a hotel when we went to Ooty.",
+        accept: ["stayed"],
+        explain: "For stay, add -ed to make stayed." },
+      { type: "fill", label: "4.",
+        q: "It ___ (rain) here last evening.",
+        accept: ["rained"],
+        explain: "For rain, add -ed to make rained." },
+      { type: "fill", label: "5.",
+        q: "Ants ___ (crawl) up my legs as I stepped on an anthill.",
+        accept: ["crawled"],
+        explain: "For crawl, add -ed to make crawled." },
+      { type: "fill", label: "6.",
+        q: "Our dog ___ (chase) the squirrel.",
+        accept: ["chased"],
+        explain: "For chase, drop the e and add -ed to make chased." },
+      { type: "fill", label: "7.",
+        q: "The squirrel ___ (run) up the tree.",
+        accept: ["ran"],
+        explain: "The past tense of run is ran." },
+
+      { type: "fill", section: "Worksheet 3 · B. Complete the sentences using the simple past or past continuous tense.", label: "1.",
+        q: "Rashmi ___ (ask) me something when I was writing my diary.",
+        accept: ["asked"],
+        explain: "Asked is the simple past. Was writing is the past continuous, for an action that was going on." },
+      { type: "fill", label: "2.",
+        q: "We ___ (travel) last December.",
+        accept: ["travelled", "traveled"],
+        explain: "Travel becomes travelled in the past tense." },
+      { type: "fill", label: "3.",
+        q: "Veena ___ (help) her Mom all day yesterday.",
+        accept: ["helped"],
+        explain: "For help, add -ed to make helped." },
+      { type: "fill", label: "4.",
+        q: "Manoj was reading when the power ___ (fail).",
+        accept: ["failed"],
+        explain: "The power failed is the simple past. Manoj was reading is the past continuous." },
+      { type: "fill", label: "5.",
+        q: "We were making noise as our teacher ___ (enter) the class.",
+        accept: ["entered"],
+        explain: "For enter, add -ed to make entered." },
+
+      { type: "fill", section: "Worksheet 4 · A. Complete the sentences using the simple past tense.", label: "1.",
+        q: "Mother ___ (take) a bus to work.",
+        accept: ["took"],
+        explain: "The past tense of take is took." },
+      { type: "fill", label: "2.",
+        q: "The little girl ___ (cry) as she could not see her parents.",
+        accept: ["cried"],
+        explain: "For cry, change y to i and add -ed to make cried." },
+      { type: "fill", label: "3.",
+        q: "The dogs ___ (growl) at the strangers.",
+        accept: ["growled"],
+        explain: "For growl, add -ed to make growled." },
+      { type: "fill", label: "4.",
+        q: "I ___ (see) a few pups near my school.",
+        accept: ["saw"],
+        explain: "The past tense of see is saw." },
+      { type: "fill", label: "5.",
+        q: "The snail ___ (move) slowly on the tree branch.",
+        accept: ["moved"],
+        explain: "For move, add -d to make moved." },
+      { type: "fill", label: "6.",
+        q: "Our school ___ (reopen) a week ago.",
+        accept: ["reopened"],
+        explain: "For reopen, add -ed to make reopened." },
+
+      { type: "fill", section: "Worksheet 4 · B. Complete the sentences using the past continuous tense or simple past tense.", label: "1.",
+        q: "Our neighbours ___ (play) music all day yesterday.",
+        accept: ["were playing"],
+        explain: "Were playing is the past continuous, for an action that went on for a long time." },
+      { type: "fill", label: "2.",
+        q: "My classmates were singing when we ___ (enter) the hall.",
+        accept: ["entered"],
+        explain: "Entered is the simple past, for the action that happened during the other action." },
+      { type: "fill", label: "3.",
+        q: "Raju ___ (hide) something when we entered the room.",
+        accept: ["was hiding"],
+        explain: "Was hiding is the past continuous." },
+      { type: "fill", label: "4.",
+        q: "My stomach ___ (hurt) the whole day.",
+        accept: ["was hurting"],
+        explain: "Was hurting is the past continuous." },
+      { type: "fill", label: "5.",
+        q: "The child ___ (cry) when her friend came.",
+        accept: ["was crying"],
+        explain: "Was crying is the past continuous." },
+      { type: "fill", label: "6.",
+        q: "We ___ (paint) our house last week.",
+        accept: ["painted"],
+        explain: "For paint, add -ed to make painted." },
+
+      { type: "mcq", section: "Worksheet 5 · A. Say the following words aloud. What sound do the letters '-sion' make? Write them in the correct boxes.", label: "1.",
+        q: "Which sound does '-sion' make in 'expansion'?",
+        options: ["-shun sound", "-zhun sound"], answer: "-shun sound",
+        explain: "Say ex-PAN-shun. The -sion makes the 'shun' sound." },
+      { type: "mcq", label: "2.",
+        q: "Which sound does '-sion' make in 'occasion'?",
+        options: ["-shun sound", "-zhun sound"], answer: "-zhun sound",
+        explain: "Say oc-CA-zhun. The -sion makes the 'zhun' sound." },
+      { type: "mcq", label: "3.",
+        q: "Which sound does '-sion' make in 'comprehension'?",
+        options: ["-shun sound", "-zhun sound"], answer: "-shun sound",
+        explain: "Say com-pre-HEN-shun. The -sion makes the 'shun' sound." },
+      { type: "mcq", label: "4.",
+        q: "Which sound does '-sion' make in 'possession'?",
+        options: ["-shun sound", "-zhun sound"], answer: "-zhun sound",
+        explain: "Say pos-SE-zhun. The -sion makes the 'zhun' sound." },
+      { type: "mcq", label: "5.",
+        q: "Which sound does '-sion' make in 'mansion'?",
+        options: ["-shun sound", "-zhun sound"], answer: "-shun sound",
+        explain: "Say MAN-shun. The -sion makes the 'shun' sound." },
+      { type: "mcq", label: "6.",
+        q: "Which sound does '-sion' make in 'supervision'?",
+        options: ["-shun sound", "-zhun sound"], answer: "-zhun sound",
+        explain: "Say su-per-VI-zhun. The -sion makes the 'zhun' sound." },
+
+      { type: "fill", section: "Worksheet 5 · B. Add un-, mis-, dis- or im- to the words to make new words.", label: "1.",
+        q: "Add a prefix to 'respect' to make the opposite: ___respect.",
+        accept: ["disrespect"],
+        explain: "Dis- means not, so disrespect is the opposite of respect." },
+      { type: "fill", label: "2.",
+        q: "Add a prefix to 'perfect' to make the opposite: ___perfect.",
+        accept: ["imperfect"],
+        explain: "Im- means not, so imperfect is the opposite of perfect." },
+      { type: "fill", label: "3.",
+        q: "Add a prefix to 'afraid' to make the opposite: ___afraid.",
+        accept: ["unafraid"],
+        explain: "Un- means not, so unafraid is the opposite of afraid." },
+      { type: "fill", label: "4.",
+        q: "Add a prefix to 'obey' to make the opposite: ___obey.",
+        accept: ["disobey"],
+        explain: "Dis- means not, so disobey is the opposite of obey." },
+      { type: "fill", label: "5.",
+        q: "Add a prefix to 'happy' to make the opposite: ___happy.",
+        accept: ["unhappy"],
+        explain: "Un- means not, so unhappy is the opposite of happy." },
+      { type: "fill", label: "6.",
+        q: "Add a prefix to 'behave' so that it means to act badly: ___behave.",
+        accept: ["misbehave"],
+        explain: "Mis- means wrongly, so misbehave means to act badly." },
+
+      { type: "fill", section: "Worksheet 5 · C. Use -ful, -less, -like, -ish, -er or -or to make new words.", label: "1.",
+        q: "fear + -ful = ___",
+        accept: ["fearful"],
+        explain: "Fearful means full of fear." },
+      { type: "fill", label: "2.",
+        q: "joy + -ful = ___",
+        accept: ["joyful"],
+        explain: "Joyful means full of joy." },
+      { type: "fill", label: "3.",
+        q: "read + -er = ___ (a person who reads)",
+        accept: ["reader"],
+        explain: "A reader is a person who reads." },
+      { type: "fill", label: "4.",
+        q: "pink + -ish = ___",
+        accept: ["pinkish"],
+        explain: "Pinkish means a little bit pink." },
+      { type: "fill", label: "5.",
+        q: "care + -less = ___",
+        accept: ["careless"],
+        explain: "Careless means without care." },
+      { type: "fill", label: "6.",
+        q: "act + -or = ___ (a person who acts)",
+        accept: ["actor"],
+        explain: "An actor is a person who acts." },
+
+      { type: "fill", section: "Worksheet 6 · A. Listen to a story, then reorder the events in the correct sequence. Write the numbers in the blanks. (Event 8 is done for you.)", label: "1.",
+        q: "The king got confused at this.",
+        accept: ["6"],
+        explain: "Story order: 1 proud king, 2 palace and garden, 3 old tree bothered him, 4 fountain, 5 birds stopped coming, 6 king got confused, 7 ministers spoke, 8 king planted trees." },
+      { type: "fill", label: "2.",
+        q: "His ministers said that the birds and animals did not come because the big tree was cut down.",
+        accept: ["7"],
+        explain: "The ministers spoke after the king got confused (event 7)." },
+      { type: "fill", label: "3.",
+        q: "He had a big palace with a beautiful garden, where many birds and animals lived.",
+        accept: ["2"],
+        explain: "The palace and garden came second in the story." },
+      { type: "fill", label: "4.",
+        q: "Once upon a time, there was a proud and powerful king.",
+        accept: ["1"],
+        explain: "The story began with the proud king (event 1)." },
+      { type: "fill", label: "5.",
+        q: "A big old tree in the middle of the garden always bothered him.",
+        accept: ["3"],
+        explain: "The old tree bothered the king after the palace was described (event 3)." },
+      { type: "fill", label: "6.",
+        q: "He made a fountain in its place.",
+        accept: ["4"],
+        explain: "The fountain was made after the tree bothered him (event 4)." },
+      { type: "fill", label: "7.",
+        q: "Within a few days, the birds, butterflies and other animals stopped coming to his garden.",
+        accept: ["5"],
+        explain: "The birds stopped coming after the fountain was made (event 5)." },
+
+      { type: "long", section: "Worksheet 6 · B. Read the story 'Buzzy and Petal' again. What would have Buzzy and Petal done if they had not found their way back home? Think of a different ending to the story and role-play the characters.",
+        q: "Write a different ending for the story. What would Buzzy and Petal have done if they had not found their way back home?",
+        model: "Buzzy and Petal could have asked more butterflies for help. A kind dragonfly might have shown them the way home before the sun set.",
+        explain: "Any sensible ending is correct, as long as it fits the characters, Buzzy and Petal." },
+
+      { type: "long", section: "Worksheet 7 · Imagine that you recently watched a film. Draw pictures to show your thoughts. Write about what you liked and what you did not like.",
+        q: "Think of a film you recently watched. Write two or three sentences about what you liked and what you did not like.",
+        model: "I liked the funny animals and the happy ending. I did not like the scary dark forest.",
+        explain: "Your answer can be about any film. Say what you liked and what you did not like." },
+
+      { type: "fill", section: "Spot the error.",
+        q: "'Shalini rided a horse when we went to the beach.' Write the correct word in place of 'rided'.",
+        accept: ["rode"],
+        explain: "Rided is wrong. The past tense of ride is rode." }
+    ]
+  },
+
+  ch12: {
+    title: "Chapter 12: Catch a Falling Star",
+    stories: [{"title": "Catch a Falling Star", "scene": "🌍 ☁️ 🧹 ⭐ 🚀", "paragraphs": ["Long ago, the sky and the earth were married and lived together. The sun and the moon were not there yet. Human beings lived on the earth too, but they were very small in size.", "The people had a strong belief that the sky and the earth were close friends. But the clouds stayed very close to the ground and squeezed the human beings. So they had to bend if they wanted to move around the earth.", "There was very little space between the earth and the clouds, so only small animals could live there. Human beings ploughed their fields with the help of rats. If they wanted to pluck brinjals, they had to stand on tiptoe, just like we pluck mangoes from trees these days.", "Life was very tough. Their heads kept banging against the clouds every time they stood up. The people were sad, unhappy and annoyed because of the shortage of space.", "One day, something fascinating happened. An old woman was sweeping her courtyard. Each time she moved her arm back and forth, her broom hit the sky. The woman lost her temper and gave it a big push. The sky went up like a rocket and reached where it is today.", "Everyone breathed a sigh of relief, for now they could move freely and grow tall."]}],
+    questions: [
+      { type: "mcq", section: "Worksheet 1 · A. Read these statements. Mark them true (T) or false (F).", label: "1.",
+        q: "The earth and the moon were married.",
+        options: ["True", "False"], answer: "False",
+        explain: "In the story, the sky and the earth were married." },
+      { type: "mcq", label: "2.",
+        q: "Human beings did not exist at that time.",
+        options: ["True", "False"], answer: "False",
+        explain: "Human beings existed, but they were very small." },
+      { type: "mcq", label: "3.",
+        q: "There was very little space between the sky and the earth.",
+        options: ["True", "False"], answer: "True",
+        explain: "The clouds stayed very close to the ground, so there was little space." },
+      { type: "mcq", label: "4.",
+        q: "Only small animals existed at that time.",
+        options: ["True", "False"], answer: "True",
+        explain: "Only small animals could live in the little space between the earth and the clouds." },
+      { type: "mcq", label: "5.",
+        q: "Life was very easy and pleasant for human beings.",
+        options: ["True", "False"], answer: "False",
+        explain: "Life was very tough for human beings." },
+
+      /* ---- Part B: short answers, matching, adverbs, passage, poems ---- */
+      { type: "short", section: "Worksheet 1 · B. Answer these questions.", label: "1.",
+        q: "Was it difficult for human beings to move around the earth? Why?",
+        keywords: ["bend", "difficult", "yes", "tiptoe"],
+        explain: "Yes. They had to bend if they wanted to move around the earth, because there was very little space." },
+      { type: "short", label: "2.",
+        q: "Which animal helped human beings to plough their fields?",
+        keywords: ["rat"],
+        explain: "Rats helped human beings to plough their fields." },
+      { type: "short", label: "3.",
+        q: "How did human beings pluck brinjals?",
+        keywords: ["tip", "toe"],
+        explain: "They had to stand on tiptoe to pluck brinjals." },
+      { type: "short", label: "4.",
+        q: "Why were human beings unhappy and annoyed?",
+        keywords: ["shortage", "space", "little"],
+        explain: "They were unhappy and annoyed because of the shortage of space." },
+      { type: "short", label: "5.",
+        q: "What did the old woman do with her broom?",
+        keywords: ["sky", "arm", "hit", "touch"],
+        explain: "She moved her arm back and forth, and her broom hit the sky." },
+
+      { type: "fill", section: "Worksheet 2 · A. Read these word meanings. Find the words from the story in Worksheet 1.", label: "1.",
+        q: "strong feelings or thoughts that people follow",
+        accept: ["belief", "beliefs"],
+        explain: "A belief is a strong feeling or thought that people follow." },
+      { type: "fill", label: "2.",
+        q: "walk or stand with one's heels raised",
+        accept: ["tiptoe", "tip toe", "on tiptoe"],
+        explain: "Walking on tiptoe means standing with your heels raised." },
+      { type: "fill", label: "3.",
+        q: "not feeling happy",
+        accept: ["sad"],
+        explain: "Sad means not feeling happy." },
+      { type: "fill", label: "4.",
+        q: "slightly angry or irritated",
+        accept: ["annoyed"],
+        explain: "Annoyed means slightly angry or irritated." },
+      { type: "fill", label: "5.",
+        q: "a feeling of relaxation",
+        accept: ["relief"],
+        explain: "Relief is the feeling of being calm after worry." },
+
+      { type: "fill", section: "Worksheet 2 · B. Find the synonyms of these words from the story.", label: "6.",
+        q: "pressed (another word for squeezed)",
+        accept: ["squeezed"],
+        explain: "Squeezed means pressed." },
+      { type: "fill", label: "7.",
+        q: "fascinating (another word for interesting)",
+        accept: ["interesting"],
+        explain: "Interesting means the same as fascinating." },
+      { type: "fill", label: "8.",
+        q: "difficult (another word for tough)",
+        accept: ["tough", "hard"],
+        explain: "Tough and hard both mean difficult." },
+      { type: "fill", label: "9.",
+        q: "hitting (another word for banging)",
+        accept: ["banging", "bumping"],
+        explain: "Banging means hitting with force." },
+      { type: "fill", label: "10.",
+        q: "lack (another word for shortage)",
+        accept: ["shortage"],
+        explain: "Shortage means a lack of something." },
+
+      { type: "fill", section: "Worksheet 3 · Fill in the blanks with the adverbs from the box. You can use the adverbs more than once. (Box: peacefully, dimly, slowly, beautifully, bravely, fiercely, politely, up, never, next week)", label: "1.",
+        q: "The boy ran ___ to catch the ball.",
+        accept: ["slowly"],
+        explain: "Slowly is an adverb of manner: it tells how the boy ran." },
+      { type: "fill", label: "2.",
+        q: "The stars shine ___ on rainy nights.",
+        accept: ["dimly"],
+        explain: "Dimly means not very brightly." },
+      { type: "fill", label: "3.",
+        q: "The old man walked ___ down the road with his stick.",
+        accept: ["slowly"],
+        explain: "Slowly tells how the old man walked." },
+      { type: "fill", label: "4.",
+        q: "The girl saved the dog from the flood ___.",
+        accept: ["bravely"],
+        explain: "Bravely means with courage." },
+      { type: "fill", label: "5.",
+        q: "The baby slept ___ in her cradle.",
+        accept: ["peacefully"],
+        explain: "Peacefully means in a calm and quiet way." },
+      { type: "fill", label: "6.",
+        q: "Hold the glass jar ___.",
+        accept: ["up"],
+        explain: "Up tells the direction of holding the jar." },
+      { type: "fill", label: "7.",
+        q: "Talk ___ on the phone.",
+        accept: ["politely"],
+        explain: "Politely means with good manners." },
+      { type: "fill", label: "8.",
+        q: "Rinni sang ___ on Teacher's Day.",
+        accept: ["beautifully"],
+        explain: "Beautifully describes how Rinni sang." },
+      { type: "fill", label: "9.",
+        q: "Bharati is ___ on time for dinner.",
+        accept: ["never"],
+        explain: "Never means at no time. It fits 'is never on time'." },
+      { type: "fill", label: "10.",
+        q: "Rizwan looked ___ and saw the monkey.",
+        accept: ["up"],
+        explain: "Up tells the direction in which Rizwan looked." },
+      { type: "fill", label: "11.",
+        q: "The dog barked ___ at the stranger.",
+        accept: ["fiercely"],
+        explain: "Fiercely means in a strong, angry way." },
+      { type: "fill", label: "12.",
+        q: "Grandma promised to take me for a film ___.",
+        accept: ["next week"],
+        explain: "Next week is an adverb of time." },
+
+      { type: "fill", section: "Worksheet 4 · Fill in the blanks with suitable adverbs of time, place or manner from the box (suddenly, loudly, in the evening, inside, noisily, happily, night, all over) to complete the passage.", label: "1.",
+        q: "We were sitting in the front and enjoying our morning tea. ___ a strong wind blew.",
+        accept: ["suddenly"],
+        explain: "Suddenly tells when the wind blew." },
+      { type: "fill", label: "2.",
+        q: "Frightened birds flew around ___.",
+        accept: ["noisily"],
+        explain: "Noisily tells how the birds flew." },
+      { type: "fill", label: "3.",
+        q: "Somewhere a few doors rattled ___.",
+        accept: ["loudly"],
+        explain: "Loudly tells how the doors rattled." },
+      { type: "fill", label: "4.",
+        q: "Our dog playing in the garden rushed ___.",
+        accept: ["inside"],
+        explain: "Inside tells the place the dog rushed to." },
+      { type: "fill", label: "5.",
+        q: "Light drizzle became a heavy rain and continued till ___.",
+        accept: ["night"],
+        explain: "Night tells the time when the rain stopped." },
+      { type: "fill", label: "6.",
+        q: "When I went to the neighbourhood store ___ there were little puddles all over the place.",
+        accept: ["in the evening", "evening"],
+        explain: "In the evening tells the time of the store visit." },
+      { type: "fill", label: "7.",
+        q: "There were little puddles ___ the place.",
+        accept: ["all over"],
+        explain: "All over tells where the puddles were." },
+      { type: "fill", label: "8.",
+        q: "Many children were floating their boats ___.",
+        accept: ["happily"],
+        explain: "Happily tells how the children floated their boats." },
+
+      { type: "multi", section: "Worksheet 5 · A. Read these words aloud. Notice the sound of 'ow' in these. Colour the words in which 'ow' sounds the same.",
+        q: "Which words have the same 'ow' sound as in 'cow'? Tick all the correct answers.",
+        options: ["crown", "crowd", "blow", "how", "now", "snow"],
+        answers: ["crown", "crowd", "how", "now"],
+        explain: "Crown, crowd, how and now have the 'ow' sound as in cow. Blow and snow have an 'oh' sound." },
+      { type: "multi", section: "Worksheet 5 · B. Listen to your teacher read out the sentences. Circle the words with the same 'ow' sound.", label: "1.",
+        q: "Chow knows how his own brown cow lows loudly but walks slowly. Which words have the 'ow' sound as in cow?",
+        options: ["Chow", "how", "brown", "cow", "lows", "loudly"],
+        answers: ["Chow", "how", "brown", "cow", "loudly"],
+        explain: "Lows has an 'oh' sound, so it is not included." },
+      { type: "multi", label: "2.",
+        q: "The crowd watched the clown rowing his boat wearing a funny crown. Which words have the 'ow' sound as in cow?",
+        options: ["crowd", "clown", "rowing", "funny", "crown"],
+        answers: ["crowd", "clown", "crown"],
+        explain: "Rowing has an 'oh' sound, so it is not included." },
+      { type: "multi", label: "3.",
+        q: "The owl flew low over the tower. Which words have the 'ow' sound as in cow?",
+        options: ["owl", "flew", "low", "tower"],
+        answers: ["owl", "tower"],
+        explain: "Owl and tower have the 'ow' sound as in cow. Low has an 'oh' sound." },
+
+      { type: "mcq", section: "Worksheet 6 · Listen to the poem 'The Sun Has Set' and circle the correct word. Then, learn the poem by heart and recite it.", label: "1.",
+        q: "The sun has set, and the ___ grass now",
+        options: ["long", "song"], answer: "long",
+        explain: "The line reads 'the long grass now'." },
+      { type: "mcq", label: "2.",
+        q: "___ dreamily in the evening wind;",
+        options: ["Waves", "Braves"], answer: "Waves",
+        explain: "The grass waves dreamily in the wind." },
+      { type: "mcq", label: "3.",
+        q: "And the wild bird has ___ from that old gray stone",
+        options: ["flown", "known"], answer: "flown",
+        explain: "The bird has flown away from the stone." },
+      { type: "mcq", label: "4.",
+        q: "In all the ___ landscape round",
+        options: ["lonely", "only"], answer: "lonely",
+        explain: "The landscape is lonely, with no one around." },
+      { type: "mcq", label: "5.",
+        q: "I see no light and ___ no sound,",
+        options: ["hear", "near"], answer: "hear",
+        explain: "The poet does not hear any sound." },
+      { type: "mcq", label: "6.",
+        q: "Except the wind that far ___",
+        options: ["away", "may"], answer: "away",
+        explain: "The line reads 'far away'." },
+
+      { type: "mcq", section: "Worksheet 7 · Here are two acrostic poems. The first words are missing. Choose words from the box to complete Poem 1 (Making, Every, Teaching, Orbiting, Easily, Radiant).", label: "1.",
+        q: "Poem 1, line 1: '___ a wish as it flies by,'",
+        options: ["Making", "Every", "Teaching", "Orbiting", "Easily", "Radiant"], answer: "Making",
+        explain: "The first letters of Poem 1 spell METEOR. Making starts with M." },
+      { type: "mcq", label: "2.",
+        q: "Poem 1, line 2: '___ meteor lights up the sky.'",
+        options: ["Making", "Every", "Teaching", "Orbiting", "Easily", "Radiant"], answer: "Every",
+        explain: "Every starts with E." },
+      { type: "mcq", label: "3.",
+        q: "Poem 1, line 3: '___ us about space and more,'",
+        options: ["Making", "Every", "Teaching", "Orbiting", "Easily", "Radiant"], answer: "Teaching",
+        explain: "Teaching starts with T." },
+      { type: "mcq", label: "4.",
+        q: "Poem 1, line 4: '___ seen, we all adore.'",
+        options: ["Making", "Every", "Teaching", "Orbiting", "Easily", "Radiant"], answer: "Orbiting",
+        explain: "Orbiting starts with O." },
+      { type: "mcq", label: "5.",
+        q: "Poem 1, line 5: '___ rocks, they're quite neat,'",
+        options: ["Making", "Every", "Teaching", "Orbiting", "Easily", "Radiant"], answer: "Easily",
+        explain: "Easily starts with E." },
+      { type: "mcq", label: "6.",
+        q: "Poem 1, line 6: '___ streaks, a celestial treat!'",
+        options: ["Making", "Every", "Teaching", "Orbiting", "Easily", "Radiant"], answer: "Radiant",
+        explain: "Radiant starts with R." },
+      { type: "fill", label: "7.",
+        q: "Hint: in both poems the first letters form the name of an object in space. What object do the first letters of Poem 1 spell?",
+        accept: ["meteor", "meteors"],
+        explain: "M, E, T, E, O, R spell METEOR." },
+
+      { type: "long", section: "Story questions.",
+        q: "Why did human beings need the sky to go up? Explain in two or three sentences.",
+        model: "Human beings were small, and the clouds pressed close to the ground, so they had to bend and stand on tiptoe. When the sky went up, they could move freely and grow tall.",
+        explain: "Any answer that uses the reasons from the story is correct." },
+
+      { type: "fill", section: "Spot the error.",
+        q: "'The sky goed up like a rocket.' Write the correct word in place of 'goed'.",
+        accept: ["went"],
+        explain: "Goed is wrong. The past tense of go is went." }
+    ]
+  }
+};
+
+const STORE_KEY = "saanvi-english-results-v1";
+const ASSESSMENT_ID = "english--chp10-chp12--rev1";   // must match the file name (without .html)
+function loadResults() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+  catch (e) { return []; }
+}
+function saveResults(list) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); return true; }
+  catch (e) { return false; }
+}
+
+/* ---------- Helpers ---------- */
+/* Draws a ruler (0-10 cm) with a yellow pencil of the given length in cm. */
+function rulerSvg(cm) {
+  let ticks = "";
+  for (let i = 0; i <= 10; i++) {
+    const x = 10 + i * 28;
+    ticks += `<line x1="${x}" y1="40" x2="${x}" y2="58" stroke="#8a6d3b"/>` +
+             `<text x="${x}" y="72" font-size="11" text-anchor="middle" fill="currentColor">${i}</text>`;
+  }
+  return `<svg viewBox="0 0 320 84" style="max-width:340px;width:100%">
+    <rect x="10" y="8" width="${cm * 28}" height="16" rx="3" fill="#ffd54f" stroke="#8a6d3b"/>
+    <rect x="10" y="40" width="280" height="18" fill="#f7e7b5" stroke="#8a6d3b"/>${ticks}</svg>`;
+}
+/* Simple picture: light source, opaque box, and the shadow it makes. */
+function shadowSvg() { return `<svg viewBox="0 0 320 120" style="max-width:340px;width:100%">
+  <circle cx="30" cy="60" r="20" fill="#ffd54f"/>
+  <line x1="55" y1="60" x2="110" y2="60" stroke="#ffb300" stroke-dasharray="4 3"/>
+  <rect x="120" y="35" width="40" height="50" fill="#8d6e63"/>
+  <line x1="165" y1="60" x2="230" y2="60" stroke="#ffb300" stroke-dasharray="4 3"/>
+  <rect x="230" y="35" width="50" height="50" fill="#424242" opacity="0.8"/>
+  <text x="30" y="108" font-size="11" text-anchor="middle" fill="currentColor">Light</text>
+  <text x="140" y="108" font-size="11" text-anchor="middle" fill="currentColor">Box</text>
+  <text x="255" y="108" font-size="11" text-anchor="middle" fill="currentColor">Shadow</text>
+</svg>`; }
+/* Returns the current local date and time in the format a datetime-local input uses. */
+function localNowValue() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+const $ = (id) => document.getElementById(id);
+const norm = (s) => String(s).toLowerCase().trim().replace(/\.$/, "").replace(/\s+/g, " ");
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- Build quiz views ---------- */
+function buildChapter(key) {
+  const ch = CHAPTERS[key];
+  const box = $("view-" + key);
+  let html = storiesHtml(key) + `<div class="card"><h2>${ch.title}</h2>
+    <p class="muted">Answer every question, then press <b>Submit answers</b>.</p>
+    <div class="progress"><div class="bar"><span id="${key}-bar"></span></div><p class="muted" id="${key}-progress"></p></div>`;
+  let prevPassage = null;
+  ch.questions.forEach((q, i) => {
+    const name = `${key}-q${i}`;
+    if (q.section) html += `<h3 class="section-head">${escapeHtml(q.section)}</h3>`;
+    if (q.passage && q.passage !== prevPassage) {
+      html += `<div class="passage"><b>Read this:</b><p>${escapeHtml(q.passage)}</p></div>`;
+    }
+    prevPassage = q.passage || null;
+    const pic = q.pic || (PICS[key] || {})[i];
+    if (pic) html += `<div class="pic">${pic}</div>`;   // pic is written by us, not by the user
+    html += `<div class="q"><div class="q-title">Q${i + 1}. ${q.label ? escapeHtml(q.label) + " " : ""}${escapeHtml(q.q)}</div>`;
+    switch (q.type) {
+      case "mcq":
+        q.options.forEach((opt, j) => {
+          html += `<label class="opt"><input type="radio" name="${name}" value="${escapeHtml(opt)}">${q.optLabels ? escapeHtml(q.optLabels[j]) + " " : ""}${escapeHtml(opt)}</label>`;
+        });
+        break;
+      case "multi":
+        q.options.forEach((opt, j) => {
+          html += `<label class="opt"><input type="checkbox" name="${name}" value="${escapeHtml(opt)}">${q.optLabels ? escapeHtml(q.optLabels[j]) + " " : ""}${escapeHtml(opt)}</label>`;
+        });
+        html += `<p class="muted">Tick all the correct answers.</p>`;
+        break;
+      case "match":
+        html += `<div class="match">`;
+        q.pairs.forEach((p, j) => {
+          const opts = q.rights.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+          html += `<div class="mrow"><span>${escapeHtml(p[0])}</span>
+                   <select id="${name}-m${j}"><option value="">-- choose --</option>${opts}</select></div>`;
+        });
+        html += `</div>`;
+        break;
+      case "short":
+        html += `<textarea id="${name}" rows="2" placeholder="Write your answer here" aria-label="Answer ${i + 1}"></textarea>`;
+        break;
+      case "long":
+        html += `<textarea id="${name}" rows="5" placeholder="Write your answer here" aria-label="Answer ${i + 1}"></textarea>
+                 <p class="muted">This answer is not marked automatically. The model answer will be shown after you submit.</p>`;
+        break;
+      default: // fill-in and spelling
+        html += `<input type="text" id="${name}" placeholder="Type your answer" aria-label="Answer ${i + 1}">`;
+    }
+    html += hintHtml(key, i, q);
+    html += `</div>`;
+  });
+  html += `<div class="row" style="margin-top:12px">
+      <label for="${key}-when"><b>Date and time of this attempt:</b></label>
+      <input type="datetime-local" id="${key}-when" required aria-required="true">
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button data-submit="${key}">Submit answers</button>
+      <button class="secondary" data-reset="${key}">Clear answers</button>
+      <span class="muted" id="${key}-draft-status" aria-live="polite"></span>
+    </div></div>
+    <div id="${key}-result"></div>`;
+  box.innerHTML = html;
+  $(key + "-when").value = localNowValue();
+  restoreDraft(key);
+  updateProgress(key);
+}
+
+function getAnswer(key, i, q) {
+  const name = `${key}-q${i}`;
+  switch (q.type) {
+    case "mcq": {
+      const sel = document.querySelector(`input[name="${name}"]:checked`);
+      return sel ? sel.value : "";
+    }
+    case "multi":
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((c) => c.value);
+    case "match":
+      return q.pairs.map((p, j) => $(`${name}-m${j}`).value);
+    case "short":
+    case "long":
+      return $(name).value.trim();
+    default:
+      return $(name).value.trim();
+  }
+}
+
+/* Returns true/false, or null when the question is not marked automatically. */
+function isCorrect(q, given) {
+  switch (q.type) {
+    case "mcq":
+      return !!given && given === q.answer;
+    case "multi":
+      return given.length === q.answers.length && q.answers.every((a) => given.includes(a));
+    case "match":
+      return q.pairs.every((p, j) => given[j] === p[1]);
+    case "short":
+      return !!given && q.keywords.some((k) => norm(given).includes(norm(k)));
+    case "long":
+      return null;
+    default:
+      return !!given && q.accept.map(norm).includes(norm(given));
+  }
+}
+
+function shownAnswer(q, given) {
+  if (q.type === "multi") return given.length ? given.join(", ") : "(not answered)";
+  if (q.type === "match") {
+    return q.pairs.map((p, j) => `${p[0]} → ${given[j] || "(not answered)"}`).join("; ");
+  }
+  return given || "(not answered)";
+}
+
+function correctAnswerText(q) {
+  switch (q.type) {
+    case "mcq": return q.answer;
+    case "multi": return q.answers.join(", ");
+    case "match": return q.pairs.map((p) => `${p[0]} → ${p[1]}`).join("; ");
+    case "short": return "Any answer that includes: " + q.keywords.join(", ");
+    case "long": return q.model;
+    default: return q.accept[0];
+  }
+}
+
+function resultItemHtml(it) {
+  const cls = it.ungraded ? "neutral" : (it.correct ? "right" : "wrong");
+  const mark = it.ungraded ? "✎" : (it.correct ? "✔" : "✘");
+  let extra = "";
+  if (it.ungraded) extra = `<div>Model answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`;
+  else if (!it.correct) extra = `<div>Correct answer: <b>${escapeHtml(it.correctAnswer)}</b></div>`;
+  return `<div class="result-item ${cls}">
+    <div><b>${mark} Q${it.no}.</b> ${escapeHtml(it.question)}</div>
+    <div>Your answer: <b>${escapeHtml(it.given)}</b></div>
+    ${extra}
+    ${it.explain ? `<div class="muted">${escapeHtml(it.explain)}</div>` : ""}
+  </div>`;
+}
+
+/* ---------- Submit ---------- */
+function submitChapter(key) {
+  const ch = CHAPTERS[key];
+  const studentName = $("name").value.trim() || "Student";
+  const enteredAt = $(key + "-when").value;
+  if (!enteredAt) {
+    alert("Please enter the date and time before submitting.");
+    $(key + "-when").focus();
+    return;
+  }
+  const whenText = enteredAt.replace("T", " ");
+  const items = [];
+  let score = 0;
+  let graded = 0;
+
+  ch.questions.forEach((q, i) => {
+    const given = getAnswer(key, i, q);
+    const ok = isCorrect(q, given);
+    if (ok !== null) { graded++; if (ok) score++; }
+    items.push({
+      no: i + 1, question: q.q, given: shownAnswer(q, given), correct: ok === true,
+      ungraded: ok === null, correctAnswer: correctAnswerText(q), explain: q.explain || ""
+    });
+  });
+
+  const total = graded;
+  const pct = total ? Math.round((score / total) * 100) : 0;
+  const attempt = {
+    id: Date.now(), assessmentId: ASSESSMENT_ID, student: studentName, chapter: key, chapterTitle: ch.title,
+    enteredAt, submittedAt: new Date().toISOString(), score, total, pct, items
+  };
+  const all = loadResults();
+  all.push(attempt);
+  const saved = saveResults(all);
+  if (saved) {
+    try { localStorage.removeItem(draftKey(key)); } catch (e) {}
+    // Save the result as a file for git (called directly from the click, so the browser allows the save dialog)
+    saveAttemptFile(attempt).then((how) => {
+      $("topbar-status").textContent = how === "saved" ? "Result file saved. Commit it to git."
+        : how === "downloaded" ? "Result file downloaded. Move it into the results folder and commit it to git."
+        : how === "cancelled" ? "Result file not saved. Use Download results in My Results."
+        : "";
+    });
+  }
+
+  const cheer = pct >= 80 ? "Excellent work! 🌟"
+    : pct >= 50 ? "Good effort! Look at the red answers and try again."
+    : "Keep going! Re-read the chapter with Mom or Dad and try again.";
+
+  const rows = items.map(resultItemHtml).join("");
+  const ungradedNote = items.some((it) => it.ungraded)
+    ? `<p class="muted">Long-answer questions (marked ✎) are not scored. Compare them with the model answer.</p>` : "";
+
+  $(key + "-result").innerHTML = `
+    <div class="card">
+      <h2>Result – ${escapeHtml(studentName)}</h2>
+      <p class="muted">Date and time: <b>${escapeHtml(whenText)}</b></p>
+      <div class="score-big">${score} / ${total} (${pct}%)</div>
+      <p>${cheer}</p>
+      ${ungradedNote}
+      ${saved ? "" : `<p class="bad">Could not save this result in the browser. Use "Download results" before closing.</p>`}
+      <p class="muted">Saved to <b>My Results</b>.</p>
+      ${rows}
+    </div>`;
+  $(key + "-result").scrollIntoView({ behavior: "smooth" });
+  renderHistory();
+}
+
+/* ---------- Result files (for git, and for viewing on another computer) ---------- */
+function resultFileName(a) {
+  const safeName = String(a.student).replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "student";
+  const stamp = String(a.enteredAt || a.submittedAt).replace(/[:T]/g, "-");
+  return `${ASSESSMENT_ID}--${safeName}--${a.chapter}--${stamp}.json`;
+}
+
+/* Saves one attempt as a .json file. Returns "saved", "downloaded" or "cancelled". */
+async function saveAttemptFile(a) {
+  const name = resultFileName(a);
+  const text = JSON.stringify({ format: "assessment-result", version: 1, assessmentId: ASSESSMENT_ID, attempts: [a] }, null, 2);
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: name,
+        types: [{ description: "Assessment result", accept: { "application/json": [".json"] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(text);
+      await writable.close();
+      return "saved";
+    } catch (e) {
+      if (e && e.name === "AbortError") return "cancelled";
+      // any other problem: fall back to a normal download below
+    }
+  }
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return "downloaded";
+}
+
+/* Reads results from a file (one attempt, a list, or a file saved by this page) and merges new ones. */
+function importResultsText(text) {
+  let data;
+  try { data = JSON.parse(text); } catch (e) { return "That file is not valid JSON."; }
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.attempts) ? data.attempts : null);
+  if (!list) return "This file does not contain assessment results.";
+  const valid = list.filter((a) => a && a.id && CHAPTERS[a.chapter] && Array.isArray(a.items) && typeof a.score === "number");
+  const mine = valid.filter((a) => !a.assessmentId || a.assessmentId === ASSESSMENT_ID);
+  if (!mine.length) return "No results for this assessment were found in that file.";
+  const all = loadResults();
+  const ids = new Set(all.map((a) => String(a.id)));
+  let added = 0;
+  mine.forEach((a) => {
+    if (!ids.has(String(a.id))) { all.push(a); ids.add(String(a.id)); added++; }
+  });
+  if (!saveResults(all)) return "Could not save the imported results in this browser.";
+  renderHistory();
+  return `Imported ${added} new result(s). ${mine.length - added} were already here.`;
+}
+
+/* ---------- History view ---------- */
+function renderHistory() {
+  const all = loadResults();
+  const byChapter = { ch10: [], ch12: [] };
+  all.forEach((a) => byChapter[a.chapter] && byChapter[a.chapter].push(a));
+
+  const summaryRow = (key) => {
+    const list = byChapter[key];
+    if (!list.length) return `<tr><td>${CHAPTERS[key].title}</td><td colspan="3" class="muted">Not attempted yet</td></tr>`;
+    const best = Math.max(...list.map((a) => a.pct));
+    const last = list[list.length - 1];
+    return `<tr><td>${CHAPTERS[key].title}</td><td>${list.length}</td>
+      <td>${best}%</td><td>${last.score}/${last.total} (${last.pct}%)</td></tr>`;
+  };
+
+  $("summary").innerHTML = `
+    <table>
+      <thead><tr><th>Chapter</th><th>Attempts</th><th>Best</th><th>Latest</th></tr></thead>
+      <tbody>${summaryRow("ch10")}${summaryRow("ch12")}</tbody>
+    </table>`;
+
+  if (!all.length) {
+    $("history-table").innerHTML = `<p class="muted">No attempts yet. Complete a chapter to see results here.</p>`;
+    return;
+  }
+  const rows = [...all].reverse().map((a) => {
+    const when = a.enteredAt ? a.enteredAt.replace("T", " ") : new Date(a.date).toLocaleString();
+    return `<tr>
+      <td>${escapeHtml(when)}</td>
+      <td>${escapeHtml(a.student)}</td>
+      <td>${escapeHtml(a.chapterTitle)}</td>
+      <td><span class="pill">${a.score}/${a.total} (${a.pct}%)</span></td>
+      <td><button class="secondary" data-view-attempt="${a.id}">View</button></td>
+    </tr>`;
+  }).join("");
+  $("history-table").innerHTML = `<div style="overflow-x:auto"><table>
+    <thead><tr><th>Date &amp; time entered</th><th>Student</th><th>Chapter</th><th>Score</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+function showAttempt(id) {
+  const a = loadResults().find((x) => String(x.id) === String(id));
+  if (!a) return;
+  $("detail-title").textContent = `${a.chapterTitle} – ${a.score}/${a.total} (${a.pct}%)`;
+  $("detail-body").innerHTML = a.items.map(resultItemHtml).join("");
+  $("detail-card").hidden = false;
+  $("detail-card").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ---------- Download / clear ---------- */
+function downloadResults() {
+  const blob = new Blob([JSON.stringify(loadResults(), null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `saanvi-english-results-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function clearResults() {
+  if (!confirm("Delete ALL saved results on this device? This cannot be undone.")) return;
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  $("detail-card").hidden = true;
+  renderHistory();
+}
+
+/* ---------- Draft (progress) save: lets Saanvi leave and come back later ---------- */
+const DRAFT_PREFIX = "saanvi-english-draft-v1-english--chp10-chp12--rev1-";
+function draftKey(key) { return DRAFT_PREFIX + key; }
+
+function saveDraft(key, announce) {
+  const payload = { savedAt: new Date().toISOString(), answers: CHAPTERS[key].questions.map((q, i) => getAnswer(key, i, q)) };
+  let ok = true;
+  try { localStorage.setItem(draftKey(key), JSON.stringify(payload)); } catch (e) { ok = false; }
+  const status = $(key + "-draft-status");
+  if (status) {
+    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    status.textContent = !ok ? "Could not save progress in this browser."
+      : announce ? `Progress saved at ${time}. You can leave and come back later.`
+      : `Auto-saved at ${time}`;
+  }
+}
+
+/* Saves both chapters at once; used by the Save progress button in the top bar. */
+function saveAllProgress() {
+  Object.keys(CHAPTERS).forEach((key) => saveDraft(key, false));
+  const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  $("topbar-status").textContent = `All progress saved at ${time}. You can leave and come back later.`;
+}
+
+function restoreDraft(key) {
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(draftKey(key)) || "null"); } catch (e) { draft = null; }
+  if (!draft || !Array.isArray(draft.answers)) return;
+  CHAPTERS[key].questions.forEach((q, i) => {
+    const v = draft.answers[i];
+    const name = `${key}-q${i}`;
+    if (v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length)) return;
+    switch (q.type) {
+      case "mcq":
+        document.querySelectorAll(`input[name="${name}"]`).forEach((r) => { r.checked = r.value === v; });
+        break;
+      case "multi":
+        document.querySelectorAll(`input[name="${name}"]`).forEach((c) => { c.checked = v.includes(c.value); });
+        break;
+      case "match":
+        v.forEach((val, j) => { const s = $(`${name}-m${j}`); if (s) s.value = val; });
+        break;
+      default:
+        $(name).value = v;
+    }
+  });
+  const status = $(key + "-draft-status");
+  if (status) status.textContent = `Your saved progress from ${new Date(draft.savedAt).toLocaleString()} has been restored.`;
+}
+
+/* Keep the header and browser tab title in step with the student name box. */
+function updateNameDisplay() {
+  const name = $("name").value.trim() || "Student";
+  $("header-name").textContent = name;
+  document.title = `${name} – Grade 3 English Assessment`;
+}
+$("name").addEventListener("input", updateNameDisplay);
+updateNameDisplay();
+
+/* Auto-save whenever an answer changes inside a chapter (not the date/time field). */
+function autoSave(e) {
+  const view = e.target.closest && e.target.closest(".view");
+  if (!view) return;
+  const key = view.id.replace("view-", "");
+  if (CHAPTERS[key] && e.target.id !== key + "-when") saveDraft(key, false);
+}
+document.addEventListener("input", autoSave);
+document.addEventListener("change", autoSave);
+
+/* ---------- Navigation & events ---------- */
+function showView(name) {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("hidden", v.id !== "view-" + name));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+  if (name === "history") renderHistory();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.view) showView(t.dataset.view);
+  else if (t.dataset.submit) submitChapter(t.dataset.submit);
+  else if (t.id === "save-all") saveAllProgress();
+  else if (t.dataset.reset) {
+    const key = t.dataset.reset;
+    document.querySelectorAll(`#view-${key} input, #view-${key} textarea, #view-${key} select`).forEach((el) => {
+      if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+      else el.value = "";
+    });
+    $(key + "-result").innerHTML = "";
+    try { localStorage.removeItem(draftKey(key)); } catch (e) {}
+    $(key + "-draft-status").textContent = "Answers cleared.";
+  }
+  else if (t.dataset.viewAttempt) showAttempt(t.dataset.viewAttempt);
+});
+
+$("download").addEventListener("click", downloadResults);
+$("clear").addEventListener("click", clearResults);
+$("import-file").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  let message;
+  try { message = importResultsText(await file.text()); }
+  catch (err) { message = "Could not read that file."; }
+  $("import-status").textContent = message;
+  e.target.value = "";
+});
+
+/* ---------- Progress, colour and celebration (cosmetic only) ---------- */
+function answeredCount(key) {
+  const ch = CHAPTERS[key];
+  const cards = document.querySelectorAll(`#view-${key} .q`);
+  let n = 0;
+  ch.questions.forEach((q, i) => {
+    const v = getAnswer(key, i, q);
+    const has = Array.isArray(v) ? v.some((x) => String(x).trim() !== "") : String(v || "").trim() !== "";
+    if (cards[i]) cards[i].classList.toggle("answered", has);
+    if (has) n++;
+  });
+  return n;
+}
+function updateProgress(key) {
+  if (!CHAPTERS[key] || !$(key + "-bar")) return;
+  const total = CHAPTERS[key].questions.length;
+  const n = answeredCount(key);
+  $(key + "-bar").style.width = Math.round((n / total) * 100) + "%";
+  $(key + "-progress").textContent = `${n} of ${total} questions answered`;
+}
+function launchConfetti() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99";
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  document.body.appendChild(c);
+  const ctx = c.getContext("2d");
+  const colors = ["#ef5350", "#ffca28", "#66bb6a", "#42a5f5", "#ab47bc", "#ff7043"];
+  const parts = Array.from({ length: 160 }, () => ({
+    x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.3,
+    vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 4, s: 6 + Math.random() * 6,
+    r: Math.random() * 6, color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    parts.forEach((p) => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.r += 0.1;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6); ctx.restore();
+    });
+    if (++frames < 180) requestAnimationFrame(tick); else c.remove();
+  })();
+}
+["input", "change"].forEach((type) => document.addEventListener(type, (e) => {
+  const v = e.target.closest && e.target.closest(".view");
+  if (v && CHAPTERS[v.id.replace("view-", "")]) updateProgress(v.id.replace("view-", ""));
+}));
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest && e.target.closest("[data-submit], [data-reset]");
+  if (!btn) return;
+  const key = btn.dataset.submit || btn.dataset.reset;
+  const isSubmit = !!btn.dataset.submit;
+  setTimeout(() => {
+    updateProgress(key);
+    if (isSubmit) {
+      const m = ($(key + "-result").textContent || "").match(/(\d+)%/);
+      if (m && Number(m[1]) >= 80) launchConfetti();
+    }
+  }, 0);
+});
+
+const PICS = {"ch10": {"0": "🐝 🌸", "9": "🔍 🌸", "54": "👑 🏰"}, "ch12": {"0": "🌍 ☁️", "6": "🐀 🌾", "7": "🍆", "20": "🐌"}};
+/* ---------- Hints and sounds (cosmetic and help only; no effect on scoring) ---------- */
+const HINTS = {"ch10": ["Think about the flower who often forgets where she left her things.", "It is the sweet drink that bees collect from flowers.", "Find the bag that Petal forgot. It holds a yellow powder.", "Who did Petal ask for directions? They have colourful wings.", "Look at the story: what did Petal shout when she found the flowers?", "Start with Buzzy saying hello, then Petal answers, and talk about nectar.", "Look at the first two sentences of the story about Buzzy.", "Think about Buzzy buzzing around and Petal going back over her steps.", "Think about how they felt at the end. Their bellies and hearts were full.", "Read the sentence around each word. Which meaning fits the story?", "Petal was thinking hard before she spoke. Which word means 'with thought'?", "Pick a word from the list, then write about something that happened to you.", "The past tense of ride changes its middle letters. Start with 'r'.", "This verb is irregular. It starts with 'w'.", "Stay is a regular verb. Add the usual past ending.", "Rain is a regular verb. Add the usual past ending.", "Crawl is a regular verb. Add the usual past ending.", "Chase ends in 'e'. Drop the 'e' before you add the past ending.", "Run is irregular. It has three letters and starts with 'r'.", "This is the simple past. It tells us about one finished action.", "Travel ends in 'l'. Watch how the 'l' is written before the past ending.", "Help is a regular verb. Add the usual past ending.", "Think about the power stopping suddenly. Add the past ending.", "Enter is regular. Add the usual past ending.", "Take is irregular. It starts with 't' and rhymes with 'book'.", "Cry ends in 'y'. Change the 'y' to 'i' before the past ending.", "Growl is regular. Add the usual past ending.", "See is irregular. It starts with 's'.", "Move already ends in 'e'. Add only 'd'.", "Reopen is regular. Add the usual past ending.", "Use 'were' with a verb ending in '-ing' for something that went on for a while.", "Enter is regular. Think about the action that happened during the other action.", "Use 'was' with a verb ending in '-ing'.", "Use 'was' with the '-ing' form of hurt.", "Use 'was' with the '-ing' form of cry.", "Paint is regular. Add the usual past ending.", "Say 'ex-PAN-shun' out loud. Does the ending sound like 'shun' or 'zhun'?", "Say 'oc-CA-zhun' out loud. Does the ending sound like 'shun' or 'zhun'?", "Say 'com-pre-HEN-shun' out loud. Is the ending sharp ('shun') or soft ('zhun')?", "Say 'pos-SE-zhun' out loud. Does the ending sound soft?", "Say 'MAN-shun' out loud. Does the ending sound like 'shun'?", "Say 'su-per-VI-zhun' out loud. Does the ending sound soft?", "Dis- means not. Put it in front of 'respect'.", "Im- means not. Put it in front of 'perfect'.", "Un- means not. Put it in front of 'afraid'.", "Dis- means not. Put it in front of 'obey'.", "Un- means not. Put it in front of 'happy'.", "Mis- means wrongly. Think of 'misspell'.", "-ful means full of, like 'hopeful'.", "-ful means full of, like 'thankful'.", "-er means a person who does the action, like 'teacher'.", "-ish means a little bit of something, like 'reddish'.", "-less means without, like 'hopeless'.", "-or means a person who does the action, like 'doctor'.", "Think about what happened after the birds stopped coming to the garden.", "The ministers spoke after the king was confused.", "The palace with the garden came second in the story.", "The story began with a proud king.", "The old tree bothered the king before he made the fountain.", "The fountain came right after the old tree bothered him.", "The birds stopped coming after the fountain was made.", "Think about what Buzzy and Petal would have needed to find their way home.", "Think about the film you liked, and whether you liked the characters or the story.", "Think about the past tense of ride."], "ch12": ["Think about what the story says the sky and earth did together.", "In the story, were human beings big or small?", "Think about how close the clouds were to the ground.", "Only small animals could live in the tiny gap between the clouds and the ground.", "Was life easy or hard for the human beings?", "Look at what the passage says they had to do to move around.", "Which small animal helped them plough? Look in the passage.", "What did they have to stand on to reach the brinjals?", "Look at how they felt because of the space.", "Look at what the old woman's broom did to the sky.", "It is a strong feeling or thought people follow. Starts with 'b'.", "Walking on your toes. Starts with 't'.", "Another word for not feeling happy. Starts with 's'.", "A word for being bothered. Starts with 'a'.", "A word for feeling calm after worry. Starts with 'r'.", "Another word for pressed. Starts with 's'.", "Another word for interesting. Starts with 'i'.", "Another word for hard. Starts with 't'.", "Another word for hitting. Starts with 'b'.", "Another word for lack. Starts with 's'.", "Think of a snail moving on the path.", "Think of a small night light in the dark.", "Think of a snail moving on the path, again.", "Think of a hero saving someone.", "Think of a calm baby in a cradle.", "Which way is the jar held?", "Think of saying please and thank you.", "Think of a lovely song.", "This word means 'at no time'. Think of the opposite of always.", "Think about where Rizwan looked. Was it up to the sky?", "Think of a fierce dog barking at a stranger.", "Think of a time in the future.", "Think of something that happens all at once.", "Think of a loud sound made by many children.", "Think of how the doors rattled.", "Where did the dog run to?", "How long did the rain go on?", "When did the visit to the store happen?", "Where were the puddles?", "How were the children floating their boats?", "Say each word aloud. Does it sound like 'ow' in cow?", "Lows has an 'oh' sound. Which words sound like 'ow' in cow?", "Look for 'ow' in 'crowd', 'clown', 'crown', 'rowing' and 'funny'.", "Owl and tower have the 'ow' sound. Low does not.", "Which word describes the grass in the poem?", "What does the grass do in the wind?", "What did the bird do when it left the stone?", "A landscape with nobody in it is described as...?", "Which word means you can hear it? Think of sound.", "Think of how far the wind has gone.", "Starts with 'M'. Think of making a wish.", "Starts with 'E'. Think of each meteor.", "Starts with 'T'. Think of what meteors do for us.", "Starts with 'O'. Think of things that go around the sun.", "Starts with 'E'. Think of something that is simple.", "Starts with 'R'. Think of light that shines.", "Read the first letters from line 1 to line 6.", "Use the reasons from the story: small people and clouds close to the ground.", "Think about the past tense of go."]};
+function hintHtml(key, i, q) {
+  const text = q.hint || (HINTS[key] || [])[i];
+  const hintBtn = text ? `<button type="button" class="secondary hint-btn" data-hint="${key}-${i}" aria-expanded="false">💡 Show hint</button>` : "";
+  const hintP = text ? `<p class="hint hidden" id="hint-${key}-${i}">${escapeHtml(text)}</p>` : "";
+  return `<div class="hint-wrap"><button type="button" class="read-btn" data-read="1">🔊 Read question</button>${hintBtn}${hintP}</div>`;
+}
+function storiesHtml(key) {
+  const list = CHAPTERS[key].stories || [];
+  return list.map((st, si) => `<div class="card story-card">
+    <h3>📖 ${escapeHtml(st.title)}</h3>
+    <div class="scene" aria-hidden="true">${st.scene}</div>
+    ${st.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}
+    <div class="row"><button type="button" class="read-btn" data-speak="${key}-${si}">🔊 Read story aloud</button>
+    <button type="button" class="secondary" data-stop-speech="1">⏹ Stop</button></div></div>`).join("");
+}
+/* ---------- Read aloud (built into the browser; no files needed) ---------- */
+function speakText(text, btn) {
+  if (!("speechSynthesis" in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  const row = btn && btn.parentElement;
+  if (row) row.querySelectorAll(".speech-note").forEach((n) => n.remove());
+  if (voices.length === 0) {
+    if (row) row.insertAdjacentHTML("beforeend", '<span class="speech-note">Read-aloud does not work in this browser on this device. Please open this page in Google Chrome, Microsoft Edge or Firefox.</span>');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB";
+  u.rate = 0.9;
+  u.volume = 1;
+  const voice = voices.find((v) => /en[-_]GB/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang));
+  if (voice) u.voice = voice;
+  u.onerror = () => {
+    if (row) row.insertAdjacentHTML("beforeend", '<span class="speech-note">The read-aloud voice could not speak. Please try again.</span>');
+  };
+  document.querySelectorAll(".speaking").forEach((b) => b.classList.remove("speaking"));
+  u.onend = () => document.querySelectorAll(".speaking").forEach((b) => b.classList.remove("speaking"));
+  if (btn) btn.classList.add("speaking");
+  window.speechSynthesis.speak(u);
+}
+if (!("speechSynthesis" in window)) document.documentElement.classList.add("no-speech");
+document.addEventListener("click", (e) => {
+  const sp = e.target.closest && e.target.closest("[data-speak]");
+  if (sp) {
+    const [key, si] = sp.dataset.speak.split("-");
+    const st = CHAPTERS[key].stories[Number(si)];
+    speakText(st.title + ". " + st.paragraphs.join(" "), sp);
+    return;
+  }
+  if (e.target.closest && e.target.closest("[data-stop-speech]")) {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    return;
+  }
+  const rd = e.target.closest && e.target.closest("[data-read]");
+  if (rd) {
+    const card = rd.closest(".q");
+    if (!card) return;
+    const title = card.querySelector(".q-title").textContent.replace(/^Q\d+\.\s*/, "");
+    const opts = [...card.querySelectorAll(".opt")].map((o) => o.textContent.trim());
+    speakText([title, ...opts].join(". "), rd);
+  }
+});
+let audioCtx = null;
+let soundOn = (() => { try { return localStorage.getItem("saanvi-english-sound") !== "off"; } catch (e) { return true; } })();
+function audio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, start, dur, type = "sine", vol = 0.15) {
+  const a = audio();
+  if (!a) return;
+  const t0 = a.currentTime + start;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05);
+}
+const SOUNDS = {
+  click: () => tone(880, 0, 0.08, "triangle", 0.12),
+  hint: () => { tone(660, 0, 0.15); tone(990, 0.12, 0.2); },
+  correct: () => [523, 659, 784].forEach((f, k) => tone(f, k * 0.12, 0.25)),
+  gentle: () => { tone(392, 0, 0.25, "triangle", 0.12); tone(330, 0.2, 0.35, "triangle", 0.12); },
+  cheer: () => {
+    [523, 659, 784, 1047].forEach((f, k) => tone(f, k * 0.1, 0.3));
+    [784, 988, 1175].forEach((f, k) => tone(f, 0.5 + k * 0.12, 0.4));
+  },
+};
+function play(name) {
+  if (!soundOn || !SOUNDS[name]) return;
+  try { SOUNDS[name](); } catch (e) { /* sound is optional */ }
+}
+function updateSoundButton() {
+  const b = $("sound-toggle");
+  if (!b) return;
+  b.textContent = soundOn ? "🔊 Sounds on" : "🔇 Sounds off";
+  b.setAttribute("aria-pressed", String(soundOn));
+}
+updateSoundButton();
+$("sound-toggle").addEventListener("click", () => {
+  soundOn = !soundOn;
+  try { localStorage.setItem("saanvi-english-sound", soundOn ? "on" : "off"); } catch (e) { /* ignore */ }
+  updateSoundButton();
+  if (soundOn) play("click");
+});
+document.addEventListener("change", (e) => {
+  if (e.target.matches && e.target.matches("input[type=radio], input[type=checkbox], select")) play("click");
+});
+document.addEventListener("click", (e) => {
+  const hb = e.target.closest && e.target.closest("[data-hint]");
+  if (hb) {
+    const p = $("hint-" + hb.dataset.hint);
+    const show = p.classList.contains("hidden");
+    p.classList.toggle("hidden", !show);
+    hb.textContent = show ? "🙈 Hide hint" : "💡 Show hint";
+    hb.setAttribute("aria-expanded", String(show));
+    if (show) play("hint");
+    return;
+  }
+  const sub = e.target.closest && e.target.closest("[data-submit]");
+  if (sub) {
+    const key = sub.dataset.submit;
+    setTimeout(() => {
+      const m = ($(key + "-result").textContent || "").match(/(\d+)%/);
+      if (!m) return;   // blocked submit (no date) makes no sound
+      const pct = Number(m[1]);
+      play(pct >= 80 ? "cheer" : pct >= 50 ? "correct" : "gentle");
+    }, 0);
+  }
+});
+
+buildChapter("ch10");
+buildChapter("ch12");
+renderHistory();
+</script>
+</body>
+</html>

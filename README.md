@@ -7,10 +7,15 @@ Use this guide when generating a new assessment file for Saanvi (grade 3). Follo
 
 ## 1. Output format
 
-- One **self-contained HTML file**: inline CSS and inline JavaScript, no frameworks, no CDN links, no external fonts or images. It must open by double-clicking.
+- One **single HTML file** and nothing else on disk: no separate `.css`, `.js`, image, font or data files, and no sibling folders needed to open it. The child only double-clicks the file.
+- Inline CSS and inline JavaScript go in the file itself. External resources are allowed **by `https://` link only**: JavaScript libraries (e.g. from a CDN), images, CSS, and web fonts. Load them with `<script src="https://…">`, `<link rel="stylesheet" href="https://…">`, `<link rel="preconnect">` and `<img src="https://…">` or `@font-face { src: url("https://…") }`. Use stable, well-known hosts and pin versions (e.g. `@5.3.3`), so the page keeps working.
+- The page must still work with no internet for the assessment itself: questions, scoring, drafts and result files depend only on inline code. If an external library is used, it must be optional (e.g. for a picture or a font) and the page must fall back cleanly if the link fails. Results are never sent to any external host.
+- Do not use `file://`-relative links (`href="style.css"`, `src="images/a.png"`, `import ... from "./x.js"`). They break when the file is opened alone.
 - No Jupyter notebooks. The user has asked for HTML only.
 - Layout works at phone width: 16px side gutter (12px under 480px), no horizontal page scroll. Wide tables go in a horizontally scrollable wrapper.
 - Light and dark mode: colours are CSS variables on `:root`, redefined under `@media (prefers-color-scheme: dark)` and `:root[data-theme="dark"]`.
+- **Self-contained content:** every question must work from what is in the file. If a question refers to a story, the story is included in the file (a `stories` entry shown above the questions, with a `🔊 Read story aloud` button). Write your own short story when needed; do not refer to a book the child may not have open. Pictures are inline SVG or emoji, and every chapter has at least one scene picture.
+- **Read aloud:** each question has a `🔊 Read question` button, and each story has a `🔊 Read story aloud` button. Both use the browser's built-in speech (`speechSynthesis`, language `en-GB` when a voice is available). Hide these buttons when speech is not supported.
 - Use only plain ASCII-safe text for identifiers. Emoji are allowed in content (e.g. ⚖️, 🔔) but not in code identifiers.
 
 ## 2. File naming and location
@@ -22,27 +27,28 @@ Use the **chapter pattern** when the assessment covers chapters. Otherwise use t
 **Chapter pattern:**
 
 ```
-<yyyy>-<mon>-<dd>---<subject>--chp<xx>-chp<yy>--rev1.html
+<subject>--chp<xx>-chp<yy>--rev1.html
 ```
 
-- `<yyyy>-<mon>-<dd>`: date the assessment is generated, lower-case three-letter month, e.g. `2026-dec-05`.
-- `<subject>`: lower-case subject, e.g. `social`.
-- `<xx>` and `<yy>`: first and last chapter numbers, two digits, e.g. `09` and `11`.
+- No date prefix. (Files made under the older `<yyyy>-<mon>-<dd>---` pattern keep their names; never rename them.)
+- `<subject>`: lower-case subject, e.g. `science`.
+- `<xx>` and `<yy>`: first and last chapter numbers, two digits, e.g. `10` and `12`.
 - `--rev1`: the first revision. Use `--rev2`, `--rev3` and so on for later revisions.
-- Example: `2026-dec-05---social--chp09-chp11--rev1.html`
+- Example: `science--chp10-chp12--rev1.html`
 
 **Weekly pattern:**
 
 ```
-<yyyy>-<mon>-<dd>---<subject>--weekly-<n>.html
+<yyyy>-<mon>-<dd>---<subject>--weekly-<n>--rev<r>.html
 ```
 
 - `<n>`: week number within the term.
-- Example: `2026-dec-02---science--weekly-3.html`
-- **Revisions** of the same date and week: add `-rev2` to the base name, e.g. `2026-dec-02---science--weekly-4-rev2.html`. Use `-rev3` and so on for later revisions.
-- **Open point:** for weekly files the first revision is `-rev2`, but section 4 sets the first-revision count at 50 questions. Confirm which count applies to weekly files before the next weekly revision.
+- `--rev<r>`: the revision tag, required (see below).
+- Example: `2026-dec-02---science--weekly-3--rev1.html`
+- The same rule as the chapter pattern applies: the first file of a week is `--rev1`, then `--rev2`, `--rev3`, and so on, with the same date and week in the name.
 
 **Both patterns:**
+- **Every assessment has a revision tag** (`--rev<r>`). The first file is always `--rev1`; a later version of the same assessment is `--rev2`, `--rev3`, and so on. Do not create a file without a tag.
 - Save to `<grade>/<subject>/`, e.g. `grade3/social/`.
 - Do **not** use descriptive names such as `Saanvi_Grade3_Science_Assessment.html`. The user renames files to this pattern and expects it to be followed.
 - Never rename or delete a file the user has already renamed or edited. If a new file is needed, create a new one.
@@ -111,10 +117,10 @@ Do not hard-code the name anywhere except the default value of the input and the
 
 ## 4. Question counts and parts
 
-- **Question count depends on the revision:**
-  - **First revision** (`--rev1` in chapter files): at least **50 questions per chapter**.
-  - **Later revisions** (`--rev2`, `--rev3`, …): **15 questions per chapter**.
-  - Any other new assessment (no revision suffix): at least **35 questions per chapter**.
+- **Question count depends on the revision tag. Use exactly these numbers per chapter (or per assessment for weekly files):**
+  - **`--rev1`** (first revision): **50 questions**.
+  - **`--rev2`**: **35 questions**.
+  - **`--rev3` and later**: **15 questions**.
 - Arrange questions as:
   - **Part A (core, ~15–20 questions):** fill-in, single choice (MCQ), and concept questions on the chapter's main ideas.
   - **Part B (the rest):** spelling, relationships between units and facts, matching, choose-all-that-apply, short and long answers, pictures, and paragraph reading. A first revision with 50 questions has about 20 in Part A and 30 in Part B.
@@ -169,7 +175,7 @@ Each question is an object in the chapter's `questions` array:
 - **Long answer** (`long`): ask for an explanation or description. Give a `model` answer of 2 to 3 sentences.
 - **Pictures** (`pic`):
   - Use an inline SVG from a helper function, or an emoji: `'<div class="emoji">⚖️</div>'`.
-  - Do not link to external images. Do not use `http` or `https` URLs inside SVG (no `xmlns` attribute is needed in inline SVG).
+  - Prefer inline SVG (no `xmlns` attribute is needed) or emoji. An external image is allowed only by an `https://` link in `<img src>` (section 1), and it must have a text `alt` and must not be needed for the question to make sense.
   - Helpers already in the file: `rulerSvg(cm)` (ruler with a pencil of the given length) and `shadowSvg()` (light, box, and shadow).
   - Write new picture helpers as **function declarations** (see 9.1).
 - **Passages** (`passage`): set the same passage string on every question that uses it, and put them next to each other in the array. The page shows the passage once.
@@ -257,7 +263,7 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
    - every `match` right-hand value in `pairs` is in `rights`
    - every `fill` has `accept`, every `short` has `keywords`, every `long` has `model`
    - every question has `explain` (or is `long` with `model`)
-   - the question count matches section 4 for the file's revision: at least 35 for a new file, at least 50 for `--rev1`, exactly 15 for later revisions
+   - the question count matches section 4 for the file's revision tag: exactly 50 for `--rev1`, 35 for `--rev2`, 15 for `--rev3` and later
    - Part B exists and its `/* ---- Part B ... ---- */` marker is present
    - for a `--rev1` made from shared PDFs, the question styles match section 5.0 (classify, ordering and concept-map styles where the PDFs use them)
 3. **Browser simulation:** run the page in jsdom (`npm i jsdom`) with `url: "http://localhost/"` (localStorage needs a URL). Test at least:
@@ -274,7 +280,7 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
    - no errors are raised (`window` `error` events and `alert` calls other than the expected empty-date alert)
    - jsdom does not implement `window.scrollTo` or `scrollIntoView`; stub both in the test (`w.scrollTo = () => {}`, `w.HTMLElement.prototype.scrollIntoView = () => {}`). Their absence is a test-harness limit, not a page error.
 4. **File name:** follows section 2.
-5. **No external references:** the file must not contain `http://` or `https://` (except the sample URL in the test harness, not the file).
+5. **External references:** the file may load resources only over `https://` (section 1). Check that there is no `http://` link (plain http is not allowed), no `src`/`href` pointing to a local relative path, and every `https://` URL is in the list of intended resources. Test with the network blocked as well: the questions, scoring, drafts and result files must still work.
 6. **Report:** list which checks were run. Say that the page was **not** tested in a real browser unless it was, and ask the user to click through it once on their device.
 
 ## 11. Content rules
@@ -283,12 +289,16 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
 - Use only facts that are correct for the grade 3 syllabus and the chapter. Do not add content beyond the chapter.
 - Keep explanations to one or two short sentences.
 - Keep the question tone friendly and encouraging. Avoid trick questions in `--rev1`. Later revisions may be tricky (section 5.0), but must stay fair for a grade 3 child.
-- Results, drafts and dates stay in the browser until a result file is saved (section 8.1). Nothing is sent to any server. Result files are saved to the project's `results/` folder and committed to git by the user.
+- Results, drafts and dates stay in the browser until a result file is saved (section 8.1). Nothing is sent to any server, even when external libraries or images are loaded. Result files are saved to the project's `results/` folder and committed to git by the user.
 - Personal details (name, school, etc.) appear only where needed for the assessment (the name field and the header).
 - Result files hold personal data. Follow section 8.2 before committing them.
 
 ## 12. Change log
 
+- **Spec update 11 (2026-12-25):** revision tags and counts. Every assessment name carries a revision tag (`--rev1`, `--rev2`, ...), and the first file is always `--rev1`. Weekly names now use the same tag (`--rev<r>`), which closes the open point about weekly first revisions. Question counts are now exact: `--rev1` 50, `--rev2` 35, `--rev3` and later 15 per chapter. Existing files are not renamed or changed by this update; files that do not match the new counts (for example the English rev1 file, which has 64 and 59 questions) need to be brought in line.
+- **Spec update 12 (2026-12-25):** section 1 adds the self-contained content rule (stories are in the file, with pictures and read-aloud buttons). Passages that repeat the story are removed in favour of the story shown above the questions.
+- **Spec update 10 (2026-12-25):** the chapter file name pattern in section 2.0 no longer has a date prefix: `<subject>--chp<xx>-chp<yy>--rev1.html`, e.g. `science--chp10-chp12--rev1.html`. Existing files keep their names.
+- **Spec update 9 (2026-12-25):** section 1 changed. The assessment is still one HTML file with no extra files on disk, but external `https://` resources (JavaScript libraries, images, CSS, fonts) are now allowed, so the page can use them. Sections 5.1 (pictures) and 10 (checklist, item 5) updated to match. The reference file and existing assessment files are not changed by this update.
 - **Spec update 8 (2026-12-05):** section 5.0 now asks first revisions to mimic the shared PDFs as closely as possible: the PDF's section headings and numbering, `i.`–`iv.` option labels, longer story-sum, HOTS and case-study items, and a minimum content mix per chapter. Added the optional `section` and `label` fields to section 5 (display only). Implementation note: the page code needs a small change in `buildChapter` to show `section`, `label` and option labels; the reference file and existing first-revision files do not yet have these, so they must be updated before they follow this spec.
 - **Spec update 7 (2026-12-05):** tidied the spec: removed a stray line; split section 2 into the chapter and weekly patterns and flagged the weekly first-revision count as an open point; made the header, title, storage keys, download name and repo location subject-neutral; corrected the reference count; made the build checklist follow the revision counts; reconciled the trick-question rule with section 5.0.
 - **Spec update 6 (2026-12-05):** added section 5.0: first revisions follow the question styles of shared textbook and workbook PDFs; later revisions ask the same facts in tricky, innovative ways.
