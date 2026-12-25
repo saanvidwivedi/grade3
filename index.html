@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 3 assessments – Saanvi</title>
+<style>
+  :root { --brand:#5e35b1; --bg:#f4f6fb; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e2e6ef; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101820; --card:#1a2531; --ink:#e8eef5; --muted:#9fb0c3; --brand:#9fc5ff; --line:#2c3a4a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink);
+         min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+  header { width: 100%; text-align: center; padding: 22px 16px; color: #fff;
+           background: linear-gradient(120deg, #ff7043 0%, #ab47bc 50%, #29b6f6 100%); }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  header p { margin: 4px 0 0; opacity: .9; }
+  main { width: 100%; max-width: 760px; padding: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .toolbar label { font-weight: 700; }
+
+  /* Subject dropdown with checkboxes (multi-select) */
+  details.dropdown { position: relative; }
+  details.dropdown > summary { list-style: none; cursor: pointer; padding: 9px 16px; border-radius: 999px; background: var(--brand);
+                               color: #fff; font-weight: 700; user-select: none; }
+  details.dropdown > summary::-webkit-details-marker { display: none; }
+  details.dropdown > summary::after { content: " ▾"; }
+  details.dropdown[open] > summary::after { content: " ▴"; }
+  .panel { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; min-width: 240px; background: var(--card);
+           border: 1px solid var(--line); border-radius: 12px; padding: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .panel label { display: flex; align-items: center; gap: 10px; padding: 8px 6px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .panel label:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+  .panel input { width: 18px; height: 18px; accent-color: var(--brand); }
+  .panel .actions { display: flex; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .panel button { flex: 1; padding: 7px; border-radius: 8px; border: 1px solid var(--brand); background: transparent; color: var(--brand); font-weight: 700; cursor: pointer; }
+
+  .hint { color: var(--muted); margin: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-size: .9rem; font-weight: 700; }
+  td a { color: var(--brand); font-weight: 700; text-decoration: none; word-break: break-all; }
+  td a:hover { text-decoration: underline; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .85rem; font-weight: 700;
+           background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand); }
+  .note { font-size: .9rem; color: var(--muted); }
+  section.subject { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  section.subject h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--brand); }
+  section.subject table { margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Grade 3 assessments – Saanvi</h1>
+  <p>Choose one or more subjects. Newest assessments are listed first.</p>
+</header>
+
+<main>
+  <div class="card">
+    <div class="toolbar">
+      <label for="subject-dd">Subjects</label>
+      <details class="dropdown" id="subject-dd">
+        <summary id="subject-summary">Select subjects</summary>
+        <div class="panel" id="subject-panel">
+          <div id="subject-options"></div>
+          <div class="actions">
+            <button type="button" id="select-all">All</button>
+            <button type="button" id="select-none">None</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="hint" id="message">Select one or more subjects to see their assessments.</p>
+  </div>
+  <div id="sections"></div>
+  <p class="note">The assessments open in a new tab. Your answers are saved on the device you use.</p>
+</main>
+
+<script>
+// One entry for each assessment. Add a row here when an assessment is generated or revised (see README.md).
+const ASSESSMENTS = [
+  { subject: "English", chapters: "Ch 10 The Redbud Tree, Ch 12 Catch a Falling Star", file: "english/english--chp10-chp12--rev1.html", date: "" },
+  { subject: "Maths", chapters: "Ch 7 and Ch 11", file: "maths/2026-dec-09---maths--chp07-chp11--rev1.html", date: "2026-12-09" },
+  { subject: "Maths", chapters: "Ch 7 and Ch 11", file: "maths/2026-dec-09---maths--chp07-chp11--rev2.html", date: "2026-12-09" },
+  { subject: "Maths", chapters: "Ch 7 and Ch 11", file: "maths/2026-dec-09---maths--chp07-chp11--rev3.html", date: "2026-12-09" },
+  { subject: "Science", chapters: "Weekly 3", file: "science/2026-dec-02---science--weekly-3.html", date: "2026-12-02" },
+  { subject: "Science", chapters: "Weekly 3", file: "science/2026-dec-02---science--weekly-3-rev2.html", date: "2026-12-02" },
+  { subject: "Social", chapters: "Ch 9 and Ch 11", file: "social/2026-dec-05---social--chp09-chp11--rev1.html", date: "2026-12-05" },
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const revOf = (file) => { const m = file.match(/rev(\d+)/); return m ? Number(m[1]) : 1; };
+const fileName = (file) => file.split("/").pop();
+
+// Newest date first; within a date, the highest revision first. Entries without a date go last.
+function sorted(list) {
+  return [...list].sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? (a.date ? 1 : -1) : (b.date ? -1 : 1);
+    return revOf(b.file) - revOf(a.file);
+  });
+}
+
+const subjects = [...new Set(ASSESSMENTS.map((a) => a.subject))].sort();
+$("subject-options").innerHTML = subjects.map((s) =>
+  `<label><input type="checkbox" value="${esc(s)}"> ${esc(s)}</label>`).join("");
+
+function selected() {
+  return [...document.querySelectorAll("#subject-options input:checked")].map((i) => i.value);
+}
+
+function render() {
+  const chosen = selected();
+  const count = chosen.length;
+  $("subject-summary").textContent = count === 0 ? "Select subjects" : count === subjects.length ? "All subjects" : `${count} selected`;
+  if (count === 0) {
+    $("sections").innerHTML = "";
+    $("message").hidden = false;
+    $("message").textContent = "Select one or more subjects to see their assessments.";
+    return;
+  }
+  $("message").hidden = true;
+  // One section per selected subject, in alphabetical order, each with its own newest-first list
+  $("sections").innerHTML = subjects.filter((sub) => chosen.includes(sub)).map((sub) => {
+    const items = sorted(ASSESSMENTS.filter((a) => a.subject === sub));
+    return `<section class="subject" aria-label="${esc(sub)}">
+      <h2>${esc(sub)} <span class="note">(${items.length})</span></h2>
+      <table>
+        <thead><tr><th>Chapters</th><th>Assessment</th></tr></thead>
+        <tbody>${items.map((a) => `<tr>
+          <td>${esc(a.chapters)}</td>
+          <td><a href="${esc(a.file)}" target="_blank" rel="noopener">${esc(fileName(a.file))}</a></td>
+        </tr>`).join("")}</tbody>
+      </table>
+    </section>`;
+  }).join("");
+}
+
+document.querySelectorAll("#subject-options input").forEach((i) => i.addEventListener("change", render));
+$("select-all").addEventListener("click", () => {
+  document.querySelectorAll("#subject-options input").forEach((i) => (i.checked = true));
+  render();
+});
+$("select-none").addEventListener("click", () => {
+  document.querySelectorAll("#subject-options input").forEach((i) => (i.checked = false));
+  render();
+});
+// Close the dropdown when clicking outside it
+document.addEventListener("click", (e) => {
+  const dd = $("subject-dd");
+  if (dd.open && !dd.contains(e.target)) dd.open = false;
+});
+render();
+</script>
+</body>
+</html>

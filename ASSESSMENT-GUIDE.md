@@ -254,6 +254,17 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
 - **Viewing on the parent's computer:** open the same HTML file, go to My Results, and import the result file(s). Each child's attempt then appears in the table, with the same View detail card.
 - **Clear all results** asks for confirmation before removing the results key.
 
+### 8.4 Subject page (`index.html` at the repository root)
+- `index.html` is the site's home page. It lists the assessments with a multi-select subject dropdown. Each selected subject gets its own section (alphabetical), listing only that subject's assessments.
+- Every assessment is one entry in the `ASSESSMENTS` array: `{ subject, chapters, file, date }`.
+  - `subject`: the subject name exactly as it should appear, for example `Maths`. A new subject appears in the dropdown automatically.
+  - `chapters`: the same text as the README table.
+  - `file`: the path from the repository root, for example `maths/2026-dec-09---maths--chp07-chp11--rev2.html`.
+  - `date`: the `yyyy-mm-dd` from the file name, or `""` if the name has no date (such entries are listed last).
+- Order inside each subject: newest `date` first; for the same date, the highest revision first. The revision is the number after `rev` in the file name, and a file with no `rev` tag counts as revision 1.
+- Links open in a new tab (`target="_blank"`, `rel="noopener"`).
+- Keep the page free of results, private material and anything that is not an assessment.
+
 ### 8.2 Privacy of committed results
 - Result files contain the child's name, answers and times. Committing them to git stores them in the repository history, even if the files are later deleted.
 - Before the first commit of result files, check the repository's visibility on GitHub. If it is public, make it private or use a private repository for results.
@@ -263,7 +274,7 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
 ### 8.3 Publishing (GitHub Pages)
 - The published site is https://saanvidwivedi.github.io/grade3/. It is served from the repository root, so every committed file is public. The repository is public.
 - Only commit assessment files and the guide. Results, private material and tools must stay out of git (the `results` and `private` folders are git-ignored).
-- The list of assessments and their online links is kept in `README.md`. Add a row there for every assessment, and link it once it is pushed.
+- The list of assessments is kept in `README.md` (table) and in the `ASSESSMENTS` list of the root `index.html` (section 8.4). Add an entry to both for every assessment.
 
 ## 9. Code rules (learned from bugs)
 
@@ -286,7 +297,7 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
 
 ## 10. Build checklist (run before handing over a file)
 
-**Before handing over:** add or update the row for this file in `README.md` (2.1).
+**Before handing over:** add or update the row for this file in `README.md` and its entry in the `ASSESSMENTS` list of `index.html` (2.1 and 8.4).
 
 **Triple check (required):** check the file in three separate passes, and report each pass:
 1. **Structure and data:** items 1 and 2 below (syntax, data, counts, and the rules in sections 4 and 5).
@@ -335,6 +346,7 @@ If a pass finds a problem, fix it and run all three passes again.
 
 ## 12. Change log
 
+- **Spec update 25 (2026-12-25):** subject page rules (8.4): one section per subject, sort order, entry fields; README and subject page are both updated for every assessment (2.1 and 10).
 - **Spec update 24 (2026-12-25):** the root `index.html` is the subject page on the site: multi-select subject dropdown, newest first, links open in a new tab. It must be updated with each assessment (2.1).
 - **Spec update 23 (2026-12-25):** story placement and story links (3.5b); `README.md` must be updated for every generated or revised assessment (2.1 and 10); Markdown tables aligned.
 - **Spec update 22 (2026-12-25):** added the centred layout and shared button height (3.1a) and the publishing rules (8.3). The assessment list is in `README.md`.
