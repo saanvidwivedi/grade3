@@ -261,9 +261,9 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
 
 
 ### 8.3 Publishing (GitHub Pages)
-- The published site is https://saanvidwivedi.github.io/grade3/. Only what is in the Pages source folder is published, and the repository is public, so check the Pages source before publishing.
-- Results and private material must not be in the published folder. The `results` and `private` folders are git-ignored.
-- The list of assessments and their links is kept in `README.md`. Add a row there for every published assessment.
+- The published site is https://saanvidwivedi.github.io/grade3/. It is served from the repository root, so every committed file is public. The repository is public.
+- Only commit assessment files and the guide. Results, private material and tools must stay out of git (the `results` and `private` folders are git-ignored).
+- The list of assessments and their online links is kept in `README.md`. Add a row there for every assessment, and link it once it is pushed.
 
 ## 9. Code rules (learned from bugs)
 
