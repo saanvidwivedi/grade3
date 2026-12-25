@@ -18,7 +18,7 @@ Use this guide when generating a new assessment file for Saanvi (grade 3). Follo
 - **Read aloud (only where audio is needed):** audio is needed only for a **listening exercise** or a **long story or poem** that is followed by questions on it. Those get a `🔊 Read story aloud` button on the story card, and the card appears **directly before** the questions it belongs to (story `at` = that question's index; stories without `at` stay at the top of the chapter). Ordinary questions get **no** read button, and their sections must not say 'press Read question'. A passage the child reads aloud themselves does not need audio.
   - The voice is the **browser's built-in voice** (Web Speech API). Nothing is downloaded and no audio files are stored. The Read-aloud card has a **Voice** list (English voices on the device; British voices are listed first), a **Speed** slider (0.7–1.2, saved on that computer) and a **Test voice** button.
   - Text is read one sentence at a time, with a short pause between sentences. Quote marks are removed, and a blank line is read as 'blank'.
-  - Voice quality depends on the device. Chrome and Edge usually have the clearest English voices. If the browser has no English voice, the page says so next to the button.
+  - Voice quality depends on the device. Chrome and Edge usually have the clearest English voices, because Chrome includes Google's voices. Brave uses the voices provided by the operating system, and on Linux that is often none. If the browser has no English voice, the page says so next to the button. To check, run `speechSynthesis.getVoices().map(v => v.name)` in the browser console.
   - Spoken text must match the page text. The poem is read with its complete lines (the blanks are filled with the correct words).
   - **Stop** (`data-stop-speech`) stops any speech at once. Stopping is not an error and must not show a message. While audio is playing, only the Stop button in the same card as the playing audio shows its active red colour (`stop-active` class). The Stop button is a round control with a square icon, and returns to grey when playback ends.
 - Use only plain ASCII-safe text for identifiers. Emoji are allowed in content (e.g. ⚖️, 🔔) but not in code identifiers.
@@ -40,6 +40,7 @@ Use the **chapter pattern** when the assessment covers chapters. Otherwise use t
 - `<xx>` and `<yy>`: first and last chapter numbers, two digits, e.g. `10` and `12`.
 - `--rev1`: the first revision. Use `--rev2`, `--rev3` and so on for later revisions.
 - Example: `science--chp10-chp12--rev1.html`
+- Legacy files may use a single dash, such as `-rev2` (e.g. `2026-dec-02---science--weekly-3-rev2.html`). Do not rename them without asking the user. New files always use `--rev<n>`.
 
 **Weekly pattern:**
 
@@ -275,6 +276,7 @@ The browser's `localStorage` lives on one computer only, so each submit also cre
 - The published site is https://saanvidwivedi.github.io/grade3/. It is served from the repository root, so every committed file is public. The repository is public.
 - Only commit assessment files and the guide. Results, private material and tools must stay out of git (the `results` and `private` folders are git-ignored).
 - The list of assessments is kept in `README.md` (table) and in the `ASSESSMENTS` list of the root `index.html` (section 8.4). Add an entry to both for every assessment.
+- **Custom domain (live):** `https://grade3.ajaydwivedi.com/`, set up with a Cloudflare `CNAME` record to `saanvidwivedi.github.io` and the repo's `CNAME` file. The old `https://saanvidwivedi.github.io/grade3/` address redirects to it. Use the custom domain in new links.
 
 ## 9. Code rules (learned from bugs)
 
@@ -328,6 +330,9 @@ If a pass finds a problem, fix it and run all three passes again.
    - importing that file on an empty browser state shows the attempt; importing it again adds nothing (duplicate); invalid JSON and another `assessmentId` are rejected with a message
    - changing the name updates the header and title; blank name shows "Student"
    - no errors are raised (`window` `error` events and `alert` calls other than the expected empty-date alert)
+   - read aloud (section 1): an ordinary question has no `Read question` button; a listening or poem story has `Read story aloud`; with a fake `speechSynthesis` (a `getVoices` list, a `speak` function and `cancel`), the first sentence is spoken with the chosen voice; only the Stop button in the playing card gets `stop-active`; Stop cancels speech and clears the red colour
+   - story placement (3.5b): a story with `at` appears directly before its question and section heading, and stories without `at` appear at the top; a section heading's quoted story name is a `story-link` whose target `id` exists, and clicking it scrolls to that card
+   - the page has no leftover code for removed features (no clip player, no external voice worker, no `Read question` button on ordinary questions)
    - jsdom does not implement `window.scrollTo` or `scrollIntoView`; stub both in the test (`w.scrollTo = () => {}`, `w.HTMLElement.prototype.scrollIntoView = () => {}`). Their absence is a test-harness limit, not a page error.
 4. **File name:** follows section 2.
 5. **External references:** the file may load resources only over `https://` (section 1). Check that there is no `http://` link (plain http is not allowed), no `src`/`href` pointing to a local relative path, and every `https://` URL is in the list of intended resources. Test with the network blocked as well: the questions, scoring, drafts and result files must still work.
@@ -346,6 +351,7 @@ If a pass finds a problem, fix it and run all three passes again.
 
 ## 12. Change log
 
+- **Spec update 26 (2026-12-25):** the guide now covers the browser-voice troubleshooting (section 1), legacy file names (2.0), the planned custom domain (8.3), and browser checks for read-aloud, Stop, story placement and links (10). The test scripts are not part of the repo; recreate them with jsdom when needed.
 - **Spec update 25 (2026-12-25):** subject page rules (8.4): one section per subject, sort order, entry fields; README and subject page are both updated for every assessment (2.1 and 10).
 - **Spec update 24 (2026-12-25):** the root `index.html` is the subject page on the site: multi-select subject dropdown, newest first, links open in a new tab. It must be updated with each assessment (2.1).
 - **Spec update 23 (2026-12-25):** story placement and story links (3.5b); `README.md` must be updated for every generated or revised assessment (2.1 and 10); Markdown tables aligned.
