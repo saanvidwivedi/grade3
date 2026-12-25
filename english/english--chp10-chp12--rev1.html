@@ -24,11 +24,12 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         background: var(--bg); color: var(--ink); line-height: 1.5; }
+         background: var(--bg); color: var(--ink); line-height: 1.5;
+         display: flex; flex-direction: column; align-items: center; }
   
   header h1 { margin: 0; font-size: 1.3rem; }
   header p { margin: 4px 0 0; opacity: .9; font-size: .95rem; }
-  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  main { width: 100%; max-width: 760px; margin: 0 auto; padding: 16px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
           padding: 16px; margin-bottom: 16px; }
   h2 { color: var(--brand); margin: 0 0 8px; font-size: 1.2rem; }
@@ -81,7 +82,9 @@
   @media (max-width: 480px) { main { padding: 12px; } .card { padding: 12px; } .mrow > span { min-width: 100%; } }
 
   /* ---- Colour and motion (cosmetic only) ---- */
-  header { background: linear-gradient(120deg, #ff7043 0%, #ab47bc 50%, #29b6f6 100%); color: #fff; padding: 22px 16px; }
+  header { background: linear-gradient(120deg, #ff7043 0%, #ab47bc 50%, #29b6f6 100%); color: #fff; padding: 22px 16px; text-align: center; }
+  header { width: 100%; }
+  header > h1, header > p { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; }
   header h1 { font-size: 1.5rem; text-shadow: 0 2px 6px rgba(0,0,0,.25); }
   header p { font-size: 1rem; font-weight: 600; }
   body { background: linear-gradient(180deg, #fff8e1 0%, var(--bg) 260px); }
@@ -122,8 +125,10 @@
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
   /* ---- Hints and sound controls ---- */
-  .hint-wrap { margin-top: 10px; }
-  .hint-btn { background: #fff8e1; color: #8d6e00; border: 1px solid #ffca28; padding: 6px 12px; font-size: .92rem; }
+  .story-link { color: inherit; text-decoration: underline; font-weight: 800; }
+  .hint-wrap { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .hint-wrap .hint { flex-basis: 100%; }
+  .hint-btn { background: #fff8e1; color: #8d6e00; border: 1px solid #ffca28; }
   .hint { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: #fff8e1; color: #5d4a00;
           border-left: 5px solid #ffca28; }
   @media (prefers-color-scheme: dark) { .hint-btn, .hint { background: #3a3220; color: #ffe082; } }
@@ -145,11 +150,15 @@
   .scene { font-size: 2.2rem; letter-spacing: .25rem; text-align: center; padding: 10px; margin-bottom: 10px;
            background: rgba(255,255,255,.7); border-radius: 12px; }
   .read-btn, [data-speak] { background: #5e35b1; color: #fff; border: 0; }
-  [data-stop-speech] { background: #78909c; color: #fff; border: 0; }
-  .read-btn { font-size: .92rem; padding: 6px 12px; }
+  [data-stop-speech] { background: #78909c; color: #fff; border: 0; transition: background .2s; }
+  [data-stop-speech].stop-active { background: #e53935; box-shadow: 0 0 0 3px rgba(229,57,53,.3); animation: pulse 1s ease-in-out infinite; }
+  /* Read, Stop and Hint buttons share one height and text size */
+  .read-btn, [data-speak], [data-stop-speech], .hint-btn { min-height: 42px; box-sizing: border-box; font-size: 1rem; padding: 0 18px; border-radius: 999px; font-weight: 700; }
   .speaking { animation: pulse 1s ease-in-out infinite; }
   @keyframes pulse { 50% { filter: brightness(1.35); } }
-  .no-speech .read-btn, .no-speech [data-speak], .no-speech [data-stop-speech] { display: none !important; }
+  .no-speech .read-btn, .no-speech [data-speak], .no-speech [data-stop-speech], .no-speech .read-settings { display: none !important; }
+  .read-settings { background: color-mix(in srgb, #5e35b1 8%, var(--card)); }
+  .read-settings label { font-size: .95rem; }
   .pic { margin: 10px 0; }
 
   /* ---- Topics tab ---- */
@@ -158,6 +167,16 @@
   #view-topics tr.covered .tick { color: var(--ok); font-weight: 800; }
   #view-topics tr.not-covered td { opacity: .65; }
   #view-topics tr.covered td:nth-child(2) { font-weight: 600; }
+  /* Stop button: round, metal-look control with a square icon; turns red while audio plays */
+  .stop-btn { display: inline-flex; align-items: center; gap: 9px; border: 0; border-radius: 999px; min-height: 42px;
+              padding: 0 18px 0 14px; font-weight: 800; color: #263238; cursor: pointer;
+              background: linear-gradient(#eceff1, #b0bec5); box-shadow: 0 3px 0 #78909c, 0 5px 10px rgba(0,0,0,.25); }
+  .stop-btn .stop-icon { width: 14px; height: 14px; border-radius: 3px; background: #455a64;
+                         box-shadow: inset 0 -2px 0 rgba(0,0,0,.3); }
+  .stop-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #78909c, 0 2px 4px rgba(0,0,0,.25); }
+  .stop-btn.stop-active { color: #fff; background: linear-gradient(#ff6659, #c62828);
+                          box-shadow: 0 3px 0 #8e0000, 0 0 0 4px rgba(229,57,53,.25); animation: pulse 1.2s ease-in-out infinite; }
+  .stop-btn.stop-active .stop-icon { background: #fff; }
 </style>
 </head>
 <body>
@@ -175,6 +194,16 @@
       <label for="name"><b>Student name:</b></label>
       <input type="text" id="name" value="Saanvi" aria-label="Student name">
     </div>
+  </div>
+
+  <!-- Read-aloud settings -->
+  <div class="card read-settings">
+    <div class="row">
+      <b>🔊 Read-aloud:</b>
+      <label>Voice <select id="voice-select" aria-label="Read-aloud voice"></select></label>
+      <button type="button" class="secondary" id="voice-test">Test voice</button>
+    </div>
+    <p class="muted">The voice is made in your browser by the open-source Kokoro project. It needs internet the first time (the voice model is about 300 MB and is then kept by the browser). Brave, Chrome or Edge work best.</p>
   </div>
 
   <nav class="topbar" aria-label="Assessment navigation">
@@ -229,7 +258,7 @@
 const CHAPTERS = {
   ch10: {
     title: "Chapter 10: The Redbud Tree",
-    stories: [{"title": "Buzzy and Petal", "scene": "🌸 🐝 🦋 🌼 ☀️", "paragraphs": ["In a bright garden full of flowers, there lived a clumsy bee named Buzzy. He had a habit of bumping into things. Petal was a flower who was very forgetful. She often forgot where she had left her pollen bag.", "One sunny morning, Buzzy zoomed around the garden in search of nectar. He moved so fast that he accidentally crashed into Petal, and her petals flew in all directions.", "'Oops! Sorry, Petal!' said Buzzy, rubbing his little head.", "Petal giggled and gathered her petals. 'No worries, Buzzy! Where can we get some nectar?' she asked. Petal tapped her stem thoughtfully. 'I think there is some nearby, but first let me remember where I left my pollen bag.'", "Together, they had a funny adventure. Buzzy buzzed around in circles, and Petal retraced her steps. Every now and then they stopped to ask butterflies for directions. After a few wrong turns, they spotted a hidden patch of blooming flowers filled with sweet nectar.", "'Hey! We found it!' shouted Petal, doing a little flower dance. Buzzy cheered and dived into the flowers.", "Their bellies were full of nectar and their hearts were light with laughter. They bid farewell to their new friends and wobbled back home, happy and content.", "From that day on, Buzzy and Petal shared a laugh about their nectar-filled adventure. Even the clumsiest bee and the most forgetful flower can make sweet memories together."]}, {"title": "The King and the Garden (listen, then put the events in order)", "scene": "👑 🏰 🌳 ⛲ 🐦 🦋", "paragraphs": ["Once upon a time, there was a proud and powerful king. He had a big palace with a beautiful garden, and a lot of birds and animals lived there.", "A big old tree stood in the middle of the garden, and it always bothered the king. So he had it cut down. In its place, he made a fountain.", "Within a few days, the birds, butterflies and other animals stopped coming to his garden. The king got confused at this.", "His ministers said that the birds and animals did not come because the big tree was cut down.", "The king realized his mistake. With no delay, he ordered his men to plant more trees in the garden."]}],
+    stories: [{"title": "Buzzy and Petal", "scene": "🌸 🐝 🦋 🌼 ☀️", "paragraphs": ["In a bright garden full of flowers, there lived a clumsy bee named Buzzy. He had a habit of bumping into things. Petal was a flower who was very forgetful. She often forgot where she had left her pollen bag.", "One sunny morning, Buzzy zoomed around the garden in search of nectar. He moved so fast that he accidentally crashed into Petal, and her petals flew in all directions.", "'Oops! Sorry, Petal!' said Buzzy, rubbing his little head.", "Petal giggled and gathered her petals. 'No worries, Buzzy! Where can we get some nectar?' she asked. Petal tapped her stem thoughtfully. 'I think there is some nearby, but first let me remember where I left my pollen bag.'", "Together, they had a funny adventure. Buzzy buzzed around in circles, and Petal retraced her steps. Every now and then they stopped to ask butterflies for directions. After a few wrong turns, they spotted a hidden patch of blooming flowers filled with sweet nectar.", "'Hey! We found it!' shouted Petal, doing a little flower dance. Buzzy cheered and dived into the flowers.", "Their bellies were full of nectar and their hearts were light with laughter. They bid farewell to their new friends and wobbled back home, happy and content.", "From that day on, Buzzy and Petal shared a laugh about their nectar-filled adventure. Even the clumsiest bee and the most forgetful flower can make sweet memories together."]}, {"at": 54, "title": "The King and the Garden (listen, then put the events in order)", "scene": "👑 🏰 🌳 ⛲ 🐦 🦋", "paragraphs": ["Once upon a time, there was a proud and powerful king. He had a big palace with a beautiful garden, and a lot of birds and animals lived there.", "A big old tree stood in the middle of the garden, and it always bothered the king. So he had it cut down. In its place, he made a fountain.", "Within a few days, the birds, butterflies and other animals stopped coming to his garden. The king got confused at this.", "His ministers said that the birds and animals did not come because the big tree was cut down.", "The king realized his mistake. With no delay, he ordered his men to plant more trees in the garden."]}],
     questions: [
       { type: "fill", section: "Worksheet 1 · A. Complete the following sentences from the story.", label: "1.",
         q: "A clumsy bee and a ___ flower lived in a garden.",
@@ -509,7 +538,7 @@ const CHAPTERS = {
 
   ch12: {
     title: "Chapter 12: Catch a Falling Star",
-    stories: [{"title": "Catch a Falling Star", "scene": "🌍 ☁️ 🧹 ⭐ 🚀", "paragraphs": ["Long ago, the sky and the earth were married and lived together. The sun and the moon were not there yet. Human beings lived on the earth too, but they were very small in size.", "The people had a strong belief about how the world began. But the clouds stayed very close to the ground and squeezed the human beings. So they had to bend if they wanted to move around the earth.", "There was very little space between the earth and the clouds, so only small animals could live there. Human beings ploughed their fields with the help of rats. If they wanted to pluck brinjals, they had to stand on tiptoe, just like we pluck mangoes from trees these days.", "Life was very tough. Their heads kept banging against the clouds every time they stood up. The people were sad, unhappy and annoyed because of the shortage of space.", "One day, something fascinating happened, and everyone found it very interesting. An old woman was sweeping her courtyard. Each time she moved her arm back and forth, her broom hit the sky. The woman lost her temper and gave it a big push. The sky went up like a rocket and reached where it is today.", "Everyone breathed a sigh of relief, for now they could move freely and grow tall."]}],
+    stories: [{"title": "Catch a Falling Star", "scene": "🌍 ☁️ 🧹 ⭐ 🚀", "paragraphs": ["Long ago, the sky and the earth were married and lived together. The sun and the moon were not there yet. Human beings lived on the earth too, but they were very small in size.", "The people had a strong belief about how the world began. But the clouds stayed very close to the ground and squeezed the human beings. So they had to bend if they wanted to move around the earth.", "There was very little space between the earth and the clouds, so only small animals could live there. Human beings ploughed their fields with the help of rats. If they wanted to pluck brinjals, they had to stand on tiptoe, just like we pluck mangoes from trees these days.", "Life was very tough. Their heads kept banging against the clouds every time they stood up. The people were sad, unhappy and annoyed because of the shortage of space.", "One day, something fascinating happened, and everyone found it very interesting. An old woman was sweeping her courtyard. Each time she moved her arm back and forth, her broom hit the sky. The woman lost her temper and gave it a big push. The sky went up like a rocket and reached where it is today.", "Everyone breathed a sigh of relief, for now they could move freely and grow tall."]}, {"at": 44, "title": "The Sun Has Set (listen, then choose the missing word)", "scene": "🌅 🦆 🌾 🌊", "paragraphs": ["The sun has set, and the ____ grass now", "____ dreamily in the evening wind;", "And the wild bird has ____ from that old gray stone", "In some warm nook a couch to find.", "In all the ____ landscape round", "I see no light and ____ no sound,", "Except the wind that far ____", "Comes sighing o'er the healthy sea."], "speak": "The sun has set, and the long grass now waves dreamily in the evening wind. And the wild bird has flown from that old gray stone. In some warm nook a couch to find. In all the lonely landscape round, I see no light and hear no sound, except the wind that far away comes sighing o'er the healthy sea."}],
     questions: [
       { type: "mcq", section: "Worksheet 1 · A. Read these statements. Mark them true (T) or false (F).", label: "1.",
         q: "The earth and the moon were married.",
@@ -683,7 +712,7 @@ const CHAPTERS = {
         options: ["crown", "crowd", "blow", "how", "now", "snow"],
         answers: ["crown", "crowd", "how", "now"],
         explain: "Crown, crowd, how and now have the 'ow' sound as in cow. Blow and snow have an 'oh' sound." },
-      { type: "multi", section: "Worksheet 5 · B. Listen to your teacher read out the sentences. Circle the words with the same 'ow' sound.", label: "1.",
+      { type: "multi", section: "Worksheet 5 · B. Read each sentence aloud. Choose the words with the same 'ow' sound.", label: "1.",
         q: "Chow knows how his own brown cow lows loudly but walks slowly. Which words have the 'ow' sound as in cow?",
         options: ["Chow", "how", "brown", "cow", "lows", "loudly"],
         answers: ["Chow", "how", "brown", "cow", "loudly"],
@@ -699,7 +728,7 @@ const CHAPTERS = {
         answers: ["owl", "tower"],
         explain: "Owl and tower have the 'ow' sound as in cow. Low has an 'oh' sound." },
 
-      { type: "mcq", section: "Worksheet 6 · Listen to the poem 'The Sun Has Set' and circle the correct word. Then, learn the poem by heart and recite it.", label: "1.",
+      { type: "mcq", section: "Worksheet 6 · Read the poem 'The Sun Has Set' (press 🔊 Read story aloud to listen), then choose the correct word for each blank.", label: "1.",
         q: "The sun has set, and the ___ grass now",
         options: ["long", "song"], answer: "long",
         explain: "The line reads 'the long grass now'." },
@@ -822,7 +851,8 @@ function buildChapter(key) {
   let prevPassage = null;
   ch.questions.forEach((q, i) => {
     const name = `${key}-q${i}`;
-    if (q.section) html += `<h3 class="section-head">${escapeHtml(q.section)}</h3>`;
+    html += storiesHtml(key, i);   // story cards that belong before this question
+    if (q.section) html += `<h3 class="section-head">${sectionHtml(key, q.section)}</h3>`;
     if (q.passage && q.passage !== prevPassage) {
       html += `<div class="passage"><b>Read this:</b><p>${escapeHtml(q.passage)}</p></div>`;
     }
@@ -1319,53 +1349,320 @@ function hintHtml(key, i, q) {
   const text = q.hint || (HINTS[key] || [])[i];
   const hintBtn = text ? `<button type="button" class="secondary hint-btn" data-hint="${key}-${i}" aria-expanded="false">💡 Show hint</button>` : "";
   const hintP = text ? `<p class="hint hidden" id="hint-${key}-${i}">${escapeHtml(text)}</p>` : "";
-  return `<div class="hint-wrap"><button type="button" class="read-btn" data-read="1">🔊 Read question</button>${hintBtn}${hintP}</div>`;
+  return `<div class="hint-wrap">${hintBtn}${hintP}</div>`;
 }
-function storiesHtml(key) {
+// A section heading that names a story in quotes ('Buzzy and Petal') links to that story card.
+function sectionHtml(key, text) {
+  let out = escapeHtml(text);
+  (CHAPTERS[key].stories || []).forEach((st, si) => {
+    const name = st.title.replace(/\s*\(.*\)/, "");
+    const quoted = escapeHtml("'" + name + "'");
+    if (out.includes(quoted)) out = out.split(quoted).join(`<a class="story-link" href="#story-${key}-${si}">${quoted}</a>`);
+  });
+  return out;
+}
+// at === undefined: cards at the top of the chapter. A number: the card appears before that question.
+function storiesHtml(key, at) {
   const list = CHAPTERS[key].stories || [];
-  return list.map((st, si) => `<div class="card story-card">
+  return list.map((st, si) => [st, si]).filter(([st]) => (at === undefined ? st.at === undefined : st.at === at)).map(([st, si]) => `<div class="card story-card" id="story-${key}-${si}">
     <h3>📖 ${escapeHtml(st.title)}</h3>
     <div class="scene" aria-hidden="true">${st.scene}</div>
     ${st.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}
     <div class="row"><button type="button" class="read-btn" data-speak="${key}-${si}">🔊 Read story aloud</button>
-    <button type="button" class="secondary" data-stop-speech="1">⏹ Stop</button></div></div>`).join("");
+    <button type="button" class="stop-btn" data-stop-speech="1" aria-label="Stop reading"><span class="stop-icon" aria-hidden="true"></span>Stop</button></div></div>`).join("");
 }
 /* ---------- Read aloud (built into the browser; no files needed) ---------- */
+let speechRun = 0;          // bumps on every new read or Stop
+const VOICE_KEY = "saanvi-english-voice";
+// Voices of the Kokoro model (see the StreamingKokoroJS project). The female voices are listed first.
+const KOKORO_BASE = "https://rhulha.github.io/StreamingKokoroJS/";
+const KOKORO_VOICES = [
+  ["bf_emma", "Emma (British, female)"], ["bf_lily", "Lily (British, female)"],
+  ["bf_alice", "Alice (British, female)"], ["bf_isabella", "Isabella (British, female)"],
+  ["af_heart", "Heart (American, female)"], ["af_bella", "Bella (American, female)"],
+  ["af_sarah", "Sarah (American, female)"], ["af_nicole", "Nicole (American, female)"],
+];
+let kokoro = null;               // { worker, ready, ctx, nextTime, sources, btn, pendingText, completed, muted, noteEl }
+function prefGet(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }
+function prefSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+function selectedVoice() {
+  const v = prefGet(VOICE_KEY, "bf_emma");
+  return KOKORO_VOICES.some((x) => x[0] === v) ? v : "bf_emma";
+}
+// Quote marks and stray punctuation are removed so the voice does not read them out.
+function cleanSpeech(t) {
+  return t.replace(/(^|\s)['‘’"“”]/g, "$1").replace(/['‘’"“”](?=\s|$|[.,!?;:])/g, "")
+          .replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+}
+// One short sentence at a time, so the voice pauses between sentences.
+function sentencesOf(text) {
+  const parts = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+  return parts.map(cleanSpeech).filter(Boolean);
+}
+function englishVoices() {
+  return window.speechSynthesis.getVoices().slice().sort((a, b) =>
+    (/^en/i.test(b.lang) ? 1 : 0) - (/^en/i.test(a.lang) ? 1 : 0) || a.name.localeCompare(b.name));
+}
+function pickVoice() {
+  const v = englishVoices();
+  const is = (re, local) => v.find((x) => re.test(x.lang) && (!local || x.localService));
+  return is(/^en[-_]GB/i, true) || is(/^en[-_]GB/i) || is(/^en[-_]US/i, true) || is(/^en/i) || null;
+}
+function speedValue() { return 0.85; }      // browser-voice fallback only
+
+function markPlaying(btn) {
+  if (btn) btn.classList.add("speaking");
+  const card = btn && btn.closest(".card");
+  if (card) card.querySelectorAll("[data-stop-speech]").forEach((b) => b.classList.add("stop-active"));
+}
+function clearSpeaking() {
+  document.querySelectorAll(".speaking").forEach((b) => b.classList.remove("speaking"));
+  document.querySelectorAll("[data-stop-speech]").forEach((b) => b.classList.remove("stop-active"));
+}
+// Shows a short message next to the button that was pressed; returns the message element.
+function noteAt(btn, msg) {
+  const row = btn && btn.parentElement;
+  if (!row) return null;
+  row.querySelectorAll(".speech-note").forEach((n) => n.remove());
+  row.insertAdjacentHTML("beforeend", '<span class="speech-note"></span>');
+  const el = row.lastElementChild;
+  el.textContent = msg;
+  return el;
+}
+function setNote(msg) {
+  if (!kokoro) return;
+  if (kokoro.noteEl && kokoro.noteEl.isConnected) kokoro.noteEl.textContent = msg;
+  else kokoro.noteEl = noteAt(kokoro.btn, msg);
+}
+
+// ---- Kokoro voice: the worker and model are loaded from the StreamingKokoroJS site on first use ----
+function kokoroStart() {
+  if (kokoro) return kokoro;
+  kokoro = { worker: null, ready: false, ctx: null, nextTime: 0, sources: [], btn: null,
+             pendingText: null, completed: false, muted: false, noteEl: null };
+  // Browsers block workers started from a file:// page, so a page opened by double-click
+  // runs the same engine on the main thread instead.
+  let useWorker = location.protocol !== "file:" && typeof Worker === "function";
+  kokoro.worker = useWorker ? kokoroWorker() : kokoroMainThread(kokoroMessage);
+  return kokoro;
+}
+function kokoroWorker() {
+  const src = `import "${KOKORO_BASE}worker.js";`;
+  const worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })), { type: "module" });
+  worker.onmessage = (e) => kokoroMessage(e.data);
+  worker.onerror = () => kokoroFailed();
+  return worker;
+}
+// Same steps as the StreamingKokoroJS worker.js, run on the main thread. Returns an object with postMessage().
+function kokoroMainThread(onMsg) {
+  let run = 0;                 // a new request or a stop cancels the older one
+  let tts = null, loading = null;
+  const engine = {
+    postMessage(m) {
+      if (m.type === "stop") { run++; return; }
+      if (m.text) { const my = ++run; generate(m.text, m.voice, my); }
+    },
+    terminate() { run++; },
+  };
+  function ensureLoaded() { return loading || (loading = loadModel()); }
+  async function loadModel() {
+    try {
+      const [{ KokoroTTS }, { env }, { splitTextSmart }] = await Promise.all([
+        import(KOKORO_BASE + "kokoro.js"), import(KOKORO_BASE + "transformers.min.js"),
+        import(KOKORO_BASE + "semantic-split.js"),
+      ]);
+      let webgpu = false;
+      try { webgpu = !!(await navigator.gpu.requestAdapter()); } catch (e) { webgpu = false; }
+      const device = webgpu ? "webgpu" : "wasm";
+      onMsg({ status: "loading_model_start", device });
+      tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {
+        dtype: device === "wasm" ? "q8" : "fp32", device,
+        progress_callback: (progress) => onMsg({ status: "loading_model_progress", progress }),
+      });
+      onMsg({ status: "loading_model_ready", device });
+      engine.split = splitTextSmart;
+    } catch (e) {
+      onMsg({ status: "error", error: String(e && e.message || e) });
+    }
+  }
+  async function generate(text, voice, my) {
+    await ensureLoaded();
+    if (!tts) return;
+    const chunks = engine.split(text, 300);
+    for (const chunk of chunks) {
+      if (my !== run) return;
+      const audio = await tts.generate(chunk, { voice });
+      if (my !== run) return;
+      onMsg({ status: "stream_audio_data", audio: audio.audio.buffer, text: chunk });
+    }
+    if (my === run) onMsg({ status: "complete" });
+  }
+  ensureLoaded();
+  return engine;
+}
+function kokoroMessage(d) {
+  const k = kokoro;
+  if (!k) return;
+  switch (d.status) {
+    case "loading_model_start":
+      setNote("Loading the voice (first time only; this can take a few minutes)…");
+      break;
+    case "loading_model_progress": {
+      const pct = d.progress && typeof d.progress.progress === "number" ? Math.round(d.progress.progress) : null;
+      setNote(pct === null ? "Loading the voice…" : `Loading the voice: ${pct}%`);
+      break;
+    }
+    case "loading_model_ready":
+      k.ready = true;
+      setNote("");
+      if (k.pendingText) { const t = k.pendingText; k.pendingText = null; kokoroSend(t); }
+      break;
+    case "stream_audio_data":
+      if (!k.muted) kokoroPlayChunk(d.audio);
+      k.worker.postMessage({ type: "buffer_processed" });
+      break;
+    case "complete":
+      k.completed = true;
+      kokoroFinishCheck();
+      break;
+    case "error":
+      kokoroFailed(d.error);
+      break;
+  }
+}
+function kokoroSend(text) {
+  const k = kokoro;
+  k.completed = false;
+  k.muted = false;
+  k.worker.postMessage({ text: cleanSpeech(text), voice: selectedVoice() });
+}
+function kokoroPlayChunk(buf) {
+  const k = kokoro;
+  if (!k.ctx) k.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const pcm = new Float32Array(buf);
+  const ab = k.ctx.createBuffer(1, pcm.length, 24000);
+  ab.copyToChannel(pcm, 0);
+  const src = k.ctx.createBufferSource();
+  src.buffer = ab;
+  src.connect(k.ctx.destination);
+  const startAt = Math.max(k.ctx.currentTime + 0.05, k.nextTime);
+  src.start(startAt);
+  k.nextTime = startAt + ab.duration;
+  k.sources.push(src);
+  src.onended = () => {
+    k.sources = k.sources.filter((x) => x !== src);
+    kokoroFinishCheck();
+  };
+  markPlaying(k.btn);
+}
+function kokoroFinishCheck() {
+  const k = kokoro;
+  if (k && k.completed && k.sources.length === 0) { clearSpeaking(); k.btn = null; }
+}
+function kokoroStop() {
+  if (!kokoro) return;
+  kokoro.worker.postMessage({ type: "stop" });
+  kokoro.muted = true;
+  kokoro.sources.forEach((s) => { s.onended = null; try { s.stop(); } catch (e) { /* already stopped */ } });
+  kokoro.sources = [];
+  kokoro.nextTime = 0;
+  kokoro.pendingText = null;
+  kokoro.completed = false;
+  kokoro.btn = null;
+  kokoro.noteEl = null;
+}
+// If the Kokoro voice cannot load, the browser's own voice is used instead.
+function kokoroFailed(msg) {
+  const k = kokoro;
+  if (!k) return;
+  const btn = k.btn, text = k.pendingText;
+  try { k.worker.terminate(); } catch (e) { /* ignore */ }
+  kokoro = null;
+  clearSpeaking();
+  noteAt(btn, "The Kokoro voice could not load (it needs internet; Brave, Chrome or Edge work best). Using the browser voice instead.");
+  if (text && btn) speakText(text, btn);
+  if (msg) console.warn("Kokoro:", msg);
+}
+
+// Starts reading a text aloud with the Kokoro voice.
+function startRead(text, btn) {
+  stopSpeech();
+  const k = kokoroStart();
+  k.btn = btn;
+  k.muted = false;
+  if (!k.ctx) k.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  k.ctx.resume();
+  if (!k.ready) { k.pendingText = text; setNote("Loading the voice…"); }
+  else kokoroSend(text);
+}
+function stopSpeech() {
+  speechRun++;
+  kokoroStop();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  clearSpeaking();
+}
 function speakText(text, btn) {
   if (!("speechSynthesis" in window)) return;
-  const voices = window.speechSynthesis.getVoices();
+  const synth = window.speechSynthesis;
   const row = btn && btn.parentElement;
   if (row) row.querySelectorAll(".speech-note").forEach((n) => n.remove());
-  if (voices.length === 0) {
-    if (row) row.insertAdjacentHTML("beforeend", '<span class="speech-note">Read-aloud does not work in this browser on this device. Please open this page in Google Chrome, Microsoft Edge or Firefox.</span>');
+  const run = ++speechRun;
+  const note = (msg) => { if (row) row.insertAdjacentHTML("beforeend", `<span class="speech-note">${msg}</span>`); };
+  const speak = () => {
+    if (run !== speechRun) return;
+    if (!synth.getVoices().length) {
+      note("Read-aloud does not work in this browser on this device. Please open this page in Google Chrome, Microsoft Edge or Firefox.");
+      return;
+    }
+    synth.cancel();
+    clearSpeaking();
+    if (btn) btn.classList.add("speaking");
+    const voice = pickVoice();
+    const parts = sentencesOf(text);
+    let i = 0;
+    const next = () => {
+      if (run !== speechRun) return;           // stopped or replaced by another press
+      if (i >= parts.length) { clearSpeaking(); return; }
+      const u = new SpeechSynthesisUtterance(parts[i++]);
+      u.lang = voice ? voice.lang : "en-GB";
+      if (voice) u.voice = voice;
+      u.rate = speedValue();
+      u.pitch = 1;
+      u.volume = 1;
+      u.onend = () => setTimeout(next, 400);
+      u.onerror = (e) => {
+        if (e.error === "interrupted" || e.error === "canceled") return;   // caused by Stop
+        clearSpeaking();
+        note("The read-aloud voice could not speak. Try another voice above, or press the button again.");
+      };
+      synth.speak(u);
+    };
+    next();
+  };
+  if (synth.getVoices().length) speak();
+  else {
+    // Firefox and some browsers load their voices a moment after the page opens
+    synth.addEventListener("voiceschanged", speak, { once: true });
+    setTimeout(speak, 1000);
+  }
+}
+document.addEventListener("click", (e) => {
+  const link = e.target.closest && e.target.closest("a.story-link");
+  if (link) {
+    e.preventDefault();
+    const target = document.getElementById(link.getAttribute("href").slice(1));
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     return;
   }
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-GB";
-  u.rate = 0.9;
-  u.volume = 1;
-  const voice = voices.find((v) => /en[-_]GB/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang));
-  if (voice) u.voice = voice;
-  u.onerror = () => {
-    if (row) row.insertAdjacentHTML("beforeend", '<span class="speech-note">The read-aloud voice could not speak. Please try again.</span>');
-  };
-  document.querySelectorAll(".speaking").forEach((b) => b.classList.remove("speaking"));
-  u.onend = () => document.querySelectorAll(".speaking").forEach((b) => b.classList.remove("speaking"));
-  if (btn) btn.classList.add("speaking");
-  window.speechSynthesis.speak(u);
-}
-if (!("speechSynthesis" in window)) document.documentElement.classList.add("no-speech");
-document.addEventListener("click", (e) => {
   const sp = e.target.closest && e.target.closest("[data-speak]");
   if (sp) {
     const [key, si] = sp.dataset.speak.split("-");
     const st = CHAPTERS[key].stories[Number(si)];
-    speakText(st.title + ". " + st.paragraphs.join(" "), sp);
+    startRead(st.speak || (st.title.replace(/\s*\(.*\)/, "") + ". " + st.paragraphs.join(" ")), sp);
     return;
   }
   if (e.target.closest && e.target.closest("[data-stop-speech]")) {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    stopSpeech();
     return;
   }
   const rd = e.target.closest && e.target.closest("[data-read]");
@@ -1374,9 +1671,10 @@ document.addEventListener("click", (e) => {
     if (!card) return;
     const title = card.querySelector(".q-title").textContent.replace(/^Q\d+\.\s*/, "");
     const opts = [...card.querySelectorAll(".opt")].map((o) => o.textContent.trim());
-    speakText([title, ...opts].join(". "), rd);
+    startRead([title, ...opts].join(". "), rd);
   }
 });
+
 let audioCtx = null;
 let soundOn = (() => { try { return localStorage.getItem("saanvi-english-sound") !== "off"; } catch (e) { return true; } })();
 function audio() {
@@ -1422,6 +1720,11 @@ function updateSoundButton() {
   b.setAttribute("aria-pressed", String(soundOn));
 }
 updateSoundButton();
+const voiceSel = $("voice-select");
+voiceSel.innerHTML = KOKORO_VOICES.map(([v, label]) => `<option value="${v}">${escapeHtml(label)}</option>`).join("");
+voiceSel.value = selectedVoice();
+voiceSel.addEventListener("change", (e) => prefSet(VOICE_KEY, e.target.value));
+$("voice-test").addEventListener("click", () => startRead("Hello Saanvi. This is how the read-aloud voice sounds.", null));
 $("sound-toggle").addEventListener("click", () => {
   soundOn = !soundOn;
   try { localStorage.setItem("saanvi-english-sound", soundOn ? "on" : "off"); } catch (e) { /* ignore */ }
@@ -1477,7 +1780,7 @@ const TOPICS = {
     { name: "Use adverbs of time, place and manner correctly", qs: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31] },
     { name: "Complete a passage with adverbs of time, place and manner", qs: [32, 33, 34, 35, 36, 37, 38, 39] },
     { name: "Pronounce the 'ow' sounds in words correctly", qs: [40, 41, 42, 43] },
-    { name: "Listen to a poem, circle the correct word and learn it", qs: [44, 45, 46, 47, 48, 49] },
+    { name: "Read or listen to a poem and choose the correct word", qs: [44, 45, 46, 47, 48, 49] },
     { name: "Recite the poem by heart", qs: [] },
     { name: "Complete an acrostic poem", qs: [50, 51, 52, 53, 54, 55, 56] },
     { name: "Give reasons from the story", qs: [57] },
