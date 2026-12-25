@@ -201,9 +201,11 @@
     <div class="row">
       <b>🔊 Read-aloud:</b>
       <label>Voice <select id="voice-select" aria-label="Read-aloud voice"></select></label>
+      <label>Speed <input type="range" id="speed" min="0.7" max="1.2" step="0.05" value="1" aria-label="Read-aloud speed"></label>
+      <span class="muted" id="speed-label">1.00</span>
       <button type="button" class="secondary" id="voice-test">Test voice</button>
     </div>
-    <p class="muted">The voice is made in your browser by the open-source Kokoro project. It needs internet the first time (the voice model is about 300 MB and is then kept by the browser). Brave, Chrome or Edge work best.</p>
+    <p class="muted">The voice is the one built into your browser or device, so nothing is downloaded. Chrome and Edge usually have the clearest English voices.</p>
   </div>
 
   <nav class="topbar" aria-label="Assessment navigation">
@@ -1371,24 +1373,14 @@ function storiesHtml(key, at) {
     <div class="row"><button type="button" class="read-btn" data-speak="${key}-${si}">🔊 Read story aloud</button>
     <button type="button" class="stop-btn" data-stop-speech="1" aria-label="Stop reading"><span class="stop-icon" aria-hidden="true"></span>Stop</button></div></div>`).join("");
 }
-/* ---------- Read aloud (built into the browser; no files needed) ---------- */
+/* ---------- Read aloud (the voice built into the browser; nothing to download) ---------- */
 let speechRun = 0;          // bumps on every new read or Stop
 const VOICE_KEY = "saanvi-english-voice";
-// Voices of the Kokoro model (see the StreamingKokoroJS project). The female voices are listed first.
-const KOKORO_BASE = "https://rhulha.github.io/StreamingKokoroJS/";
-const KOKORO_VOICES = [
-  ["bf_emma", "Emma (British, female)"], ["bf_lily", "Lily (British, female)"],
-  ["bf_alice", "Alice (British, female)"], ["bf_isabella", "Isabella (British, female)"],
-  ["af_heart", "Heart (American, female)"], ["af_bella", "Bella (American, female)"],
-  ["af_sarah", "Sarah (American, female)"], ["af_nicole", "Nicole (American, female)"],
-];
-let kokoro = null;               // { worker, ready, ctx, nextTime, sources, btn, pendingText, completed, muted, noteEl }
+const SPEED_KEY = "saanvi-english-speed";
+// Voices that sound clearest, best first (names differ by browser and system).
+const PREFERRED_VOICES = [/libby|sonia|maisie|hazel|ryan|uk english female|google uk english/i, /neerja|india|en-in/i, /aria|jenny|ava|samantha|karen|female/i];
 function prefGet(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }
 function prefSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
-function selectedVoice() {
-  const v = prefGet(VOICE_KEY, "bf_emma");
-  return KOKORO_VOICES.some((x) => x[0] === v) ? v : "bf_emma";
-}
 // Quote marks and stray punctuation are removed so the voice does not read them out.
 function cleanSpeech(t) {
   return t.replace(/(^|\s)['‘’"“”]/g, "$1").replace(/['‘’"“”](?=\s|$|[.,!?;:])/g, "")
@@ -1399,17 +1391,24 @@ function sentencesOf(text) {
   const parts = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
   return parts.map(cleanSpeech).filter(Boolean);
 }
+function speedValue() {
+  const n = Number(prefGet(SPEED_KEY, "1"));
+  return Number.isFinite(n) ? Math.min(1.2, Math.max(0.7, n)) : 1;
+}
 function englishVoices() {
-  return window.speechSynthesis.getVoices().slice().sort((a, b) =>
-    (/^en/i.test(b.lang) ? 1 : 0) - (/^en/i.test(a.lang) ? 1 : 0) || a.name.localeCompare(b.name));
+  if (!("speechSynthesis" in window)) return [];
+  const rank = (v) => {
+    const i = PREFERRED_VOICES.findIndex((re) => re.test(v.name));
+    return (i < 0 ? 9 : i) + (/^en[-_]GB/i.test(v.lang) ? 0 : /^en/i.test(v.lang) ? 0.5 : 20);
+  };
+  return window.speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang))
+    .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 }
-function pickVoice() {
-  const v = englishVoices();
-  const is = (re, local) => v.find((x) => re.test(x.lang) && (!local || x.localService));
-  return is(/^en[-_]GB/i, true) || is(/^en[-_]GB/i) || is(/^en[-_]US/i, true) || is(/^en/i) || null;
+function selectedVoice() {
+  const list = englishVoices();
+  const saved = prefGet(VOICE_KEY, "");
+  return list.find((v) => v.name === saved) || list[0] || null;
 }
-function speedValue() { return 0.85; }      // browser-voice fallback only
-
 function markPlaying(btn) {
   if (btn) btn.classList.add("speaking");
   const card = btn && btn.closest(".card");
@@ -1419,232 +1418,50 @@ function clearSpeaking() {
   document.querySelectorAll(".speaking").forEach((b) => b.classList.remove("speaking"));
   document.querySelectorAll("[data-stop-speech]").forEach((b) => b.classList.remove("stop-active"));
 }
-// Shows a short message next to the button that was pressed; returns the message element.
+// Shows a short message next to the button that was pressed.
 function noteAt(btn, msg) {
   const row = btn && btn.parentElement;
-  if (!row) return null;
+  if (!row) return;
   row.querySelectorAll(".speech-note").forEach((n) => n.remove());
+  if (!msg) return;
   row.insertAdjacentHTML("beforeend", '<span class="speech-note"></span>');
-  const el = row.lastElementChild;
-  el.textContent = msg;
-  return el;
-}
-function setNote(msg) {
-  if (!kokoro) return;
-  if (kokoro.noteEl && kokoro.noteEl.isConnected) kokoro.noteEl.textContent = msg;
-  else kokoro.noteEl = noteAt(kokoro.btn, msg);
-}
-
-// ---- Kokoro voice: the worker and model are loaded from the StreamingKokoroJS site on first use ----
-function kokoroStart() {
-  if (kokoro) return kokoro;
-  kokoro = { worker: null, ready: false, ctx: null, nextTime: 0, sources: [], btn: null,
-             pendingText: null, completed: false, muted: false, noteEl: null };
-  // Browsers block workers started from a file:// page, so a page opened by double-click
-  // runs the same engine on the main thread instead.
-  let useWorker = location.protocol !== "file:" && typeof Worker === "function";
-  kokoro.worker = useWorker ? kokoroWorker() : kokoroMainThread(kokoroMessage);
-  return kokoro;
-}
-function kokoroWorker() {
-  const src = `import "${KOKORO_BASE}worker.js";`;
-  const worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })), { type: "module" });
-  worker.onmessage = (e) => kokoroMessage(e.data);
-  worker.onerror = () => kokoroFailed();
-  return worker;
-}
-// Same steps as the StreamingKokoroJS worker.js, run on the main thread. Returns an object with postMessage().
-function kokoroMainThread(onMsg) {
-  let run = 0;                 // a new request or a stop cancels the older one
-  let tts = null, loading = null;
-  const engine = {
-    postMessage(m) {
-      if (m.type === "stop") { run++; return; }
-      if (m.text) { const my = ++run; generate(m.text, m.voice, my); }
-    },
-    terminate() { run++; },
-  };
-  function ensureLoaded() { return loading || (loading = loadModel()); }
-  async function loadModel() {
-    try {
-      const [{ KokoroTTS }, { env }, { splitTextSmart }] = await Promise.all([
-        import(KOKORO_BASE + "kokoro.js"), import(KOKORO_BASE + "transformers.min.js"),
-        import(KOKORO_BASE + "semantic-split.js"),
-      ]);
-      let webgpu = false;
-      try { webgpu = !!(await navigator.gpu.requestAdapter()); } catch (e) { webgpu = false; }
-      const device = webgpu ? "webgpu" : "wasm";
-      onMsg({ status: "loading_model_start", device });
-      tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {
-        dtype: device === "wasm" ? "q8" : "fp32", device,
-        progress_callback: (progress) => onMsg({ status: "loading_model_progress", progress }),
-      });
-      onMsg({ status: "loading_model_ready", device });
-      engine.split = splitTextSmart;
-    } catch (e) {
-      onMsg({ status: "error", error: String(e && e.message || e) });
-    }
-  }
-  async function generate(text, voice, my) {
-    await ensureLoaded();
-    if (!tts) return;
-    const chunks = engine.split(text, 300);
-    for (const chunk of chunks) {
-      if (my !== run) return;
-      const audio = await tts.generate(chunk, { voice });
-      if (my !== run) return;
-      onMsg({ status: "stream_audio_data", audio: audio.audio.buffer, text: chunk });
-    }
-    if (my === run) onMsg({ status: "complete" });
-  }
-  ensureLoaded();
-  return engine;
-}
-function kokoroMessage(d) {
-  const k = kokoro;
-  if (!k) return;
-  switch (d.status) {
-    case "loading_model_start":
-      setNote("Loading the voice (first time only; this can take a few minutes)…");
-      break;
-    case "loading_model_progress": {
-      const pct = d.progress && typeof d.progress.progress === "number" ? Math.round(d.progress.progress) : null;
-      setNote(pct === null ? "Loading the voice…" : `Loading the voice: ${pct}%`);
-      break;
-    }
-    case "loading_model_ready":
-      k.ready = true;
-      setNote("");
-      if (k.pendingText) { const t = k.pendingText; k.pendingText = null; kokoroSend(t); }
-      break;
-    case "stream_audio_data":
-      if (!k.muted) kokoroPlayChunk(d.audio);
-      k.worker.postMessage({ type: "buffer_processed" });
-      break;
-    case "complete":
-      k.completed = true;
-      kokoroFinishCheck();
-      break;
-    case "error":
-      kokoroFailed(d.error);
-      break;
-  }
-}
-function kokoroSend(text) {
-  const k = kokoro;
-  k.completed = false;
-  k.muted = false;
-  k.worker.postMessage({ text: cleanSpeech(text), voice: selectedVoice() });
-}
-function kokoroPlayChunk(buf) {
-  const k = kokoro;
-  if (!k.ctx) k.ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const pcm = new Float32Array(buf);
-  const ab = k.ctx.createBuffer(1, pcm.length, 24000);
-  ab.copyToChannel(pcm, 0);
-  const src = k.ctx.createBufferSource();
-  src.buffer = ab;
-  src.connect(k.ctx.destination);
-  const startAt = Math.max(k.ctx.currentTime + 0.05, k.nextTime);
-  src.start(startAt);
-  k.nextTime = startAt + ab.duration;
-  k.sources.push(src);
-  src.onended = () => {
-    k.sources = k.sources.filter((x) => x !== src);
-    kokoroFinishCheck();
-  };
-  markPlaying(k.btn);
-}
-function kokoroFinishCheck() {
-  const k = kokoro;
-  if (k && k.completed && k.sources.length === 0) { clearSpeaking(); k.btn = null; }
-}
-function kokoroStop() {
-  if (!kokoro) return;
-  kokoro.worker.postMessage({ type: "stop" });
-  kokoro.muted = true;
-  kokoro.sources.forEach((s) => { s.onended = null; try { s.stop(); } catch (e) { /* already stopped */ } });
-  kokoro.sources = [];
-  kokoro.nextTime = 0;
-  kokoro.pendingText = null;
-  kokoro.completed = false;
-  kokoro.btn = null;
-  kokoro.noteEl = null;
-}
-// If the Kokoro voice cannot load, the browser's own voice is used instead.
-function kokoroFailed(msg) {
-  const k = kokoro;
-  if (!k) return;
-  const btn = k.btn, text = k.pendingText;
-  try { k.worker.terminate(); } catch (e) { /* ignore */ }
-  kokoro = null;
-  clearSpeaking();
-  noteAt(btn, "The Kokoro voice could not load (it needs internet; Brave, Chrome or Edge work best). Using the browser voice instead.");
-  if (text && btn) speakText(text, btn);
-  if (msg) console.warn("Kokoro:", msg);
-}
-
-// Starts reading a text aloud with the Kokoro voice.
-function startRead(text, btn) {
-  stopSpeech();
-  const k = kokoroStart();
-  k.btn = btn;
-  k.muted = false;
-  if (!k.ctx) k.ctx = new (window.AudioContext || window.webkitAudioContext)();
-  k.ctx.resume();
-  if (!k.ready) { k.pendingText = text; setNote("Loading the voice…"); }
-  else kokoroSend(text);
+  row.lastElementChild.textContent = msg;
 }
 function stopSpeech() {
   speechRun++;
-  kokoroStop();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   clearSpeaking();
 }
-function speakText(text, btn) {
-  if (!("speechSynthesis" in window)) return;
+// Reads the text one sentence at a time with the chosen browser voice.
+function startRead(text, btn) {
+  stopSpeech();
+  if (!("speechSynthesis" in window)) { noteAt(btn, "This browser cannot read aloud. Please open the page in Chrome, Edge or Firefox."); return; }
   const synth = window.speechSynthesis;
-  const row = btn && btn.parentElement;
-  if (row) row.querySelectorAll(".speech-note").forEach((n) => n.remove());
-  const run = ++speechRun;
-  const note = (msg) => { if (row) row.insertAdjacentHTML("beforeend", `<span class="speech-note">${msg}</span>`); };
-  const speak = () => {
-    if (run !== speechRun) return;
-    if (!synth.getVoices().length) {
-      note("Read-aloud does not work in this browser on this device. Please open this page in Google Chrome, Microsoft Edge or Firefox.");
-      return;
-    }
-    synth.cancel();
-    clearSpeaking();
-    if (btn) btn.classList.add("speaking");
-    const voice = pickVoice();
-    const parts = sentencesOf(text);
-    let i = 0;
-    const next = () => {
-      if (run !== speechRun) return;           // stopped or replaced by another press
-      if (i >= parts.length) { clearSpeaking(); return; }
-      const u = new SpeechSynthesisUtterance(parts[i++]);
-      u.lang = voice ? voice.lang : "en-GB";
-      if (voice) u.voice = voice;
-      u.rate = speedValue();
-      u.pitch = 1;
-      u.volume = 1;
-      u.onend = () => setTimeout(next, 400);
-      u.onerror = (e) => {
-        if (e.error === "interrupted" || e.error === "canceled") return;   // caused by Stop
-        clearSpeaking();
-        note("The read-aloud voice could not speak. Try another voice above, or press the button again.");
-      };
-      synth.speak(u);
+  const run = speechRun;
+  const parts = sentencesOf(text);
+  const voice = selectedVoice();
+  if (!voice) { noteAt(btn, "No English voice was found on this device. Please install an English voice, or use Chrome or Edge."); return; }
+  noteAt(btn, "");
+  markPlaying(btn);
+  let i = 0;
+  const next = () => {
+    if (run !== speechRun) return;                 // stopped, or replaced by another press
+    if (i >= parts.length) { clearSpeaking(); return; }
+    const u = new SpeechSynthesisUtterance(parts[i++]);
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = speedValue();
+    u.pitch = 1;
+    u.volume = 1;
+    u.onend = () => setTimeout(next, 300);
+    u.onerror = (e) => {
+      if (e.error === "interrupted" || e.error === "canceled") return;   // caused by Stop
+      clearSpeaking();
+      noteAt(btn, "The read-aloud voice could not speak. Try another voice above, or press the button again.");
     };
-    next();
+    synth.speak(u);
   };
-  if (synth.getVoices().length) speak();
-  else {
-    // Firefox and some browsers load their voices a moment after the page opens
-    synth.addEventListener("voiceschanged", speak, { once: true });
-    setTimeout(speak, 1000);
-  }
+  next();
 }
 document.addEventListener("click", (e) => {
   const link = e.target.closest && e.target.closest("a.story-link");
@@ -1721,9 +1538,22 @@ function updateSoundButton() {
 }
 updateSoundButton();
 const voiceSel = $("voice-select");
-voiceSel.innerHTML = KOKORO_VOICES.map(([v, label]) => `<option value="${v}">${escapeHtml(label)}</option>`).join("");
-voiceSel.value = selectedVoice();
+function fillVoiceList() {
+  const list = englishVoices();
+  const current = selectedVoice();
+  voiceSel.innerHTML = list.map((v) => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join("")
+    || `<option value="">No English voice found</option>`;
+  if (current) voiceSel.value = current.name;
+}
+fillVoiceList();
+if ("speechSynthesis" in window) window.speechSynthesis.addEventListener("voiceschanged", fillVoiceList);
 voiceSel.addEventListener("change", (e) => prefSet(VOICE_KEY, e.target.value));
+$("speed").value = speedValue();
+$("speed-label").textContent = speedValue().toFixed(2);
+$("speed").addEventListener("input", (e) => {
+  prefSet(SPEED_KEY, e.target.value);
+  $("speed-label").textContent = Number(e.target.value).toFixed(2);
+});
 $("voice-test").addEventListener("click", () => startRead("Hello Saanvi. This is how the read-aloud voice sounds.", null));
 $("sound-toggle").addEventListener("click", () => {
   soundOn = !soundOn;
