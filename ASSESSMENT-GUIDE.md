@@ -73,7 +73,7 @@ When copying the reference file for a new subject or week, change these and noth
 | Header / tab title                       | Use the subject name                                                                                                                                                                                                                                                        |
 | Header subtitle (`<p>` under the `<h1>`) | Chapter titles, e.g. `Chapter 9: … • Chapter 11: …`                                                                                                                                                                                                                         |
 
-- **Update `README.md` (required):** every time an assessment file is generated or revised, add its row to the assessment table in `README.md` (subject, chapters, revision, local file and online link) before handing the file over. A new revision gets its own row.
+- **Update `README.md` and `index.html` (required):** every time an assessment file is generated or revised, add its row to the assessment table in `README.md` (subject, chapters and local file), and add the same entry to the `ASSESSMENTS` list in the root `index.html` (the subject page on the site). A new revision gets its own entry.
 - Keys must include the subject. The science file uses `saanvi-science-…`; reusing those keys in another subject would mix their results and drafts.
 - Do not change the logic sections (3.3, 6, 8.1, 9) when adapting the file. If a bug is fixed in one file, fix the spec and the reference file too.
 
@@ -335,6 +335,7 @@ If a pass finds a problem, fix it and run all three passes again.
 
 ## 12. Change log
 
+- **Spec update 24 (2026-12-25):** the root `index.html` is the subject page on the site: multi-select subject dropdown, newest first, links open in a new tab. It must be updated with each assessment (2.1).
 - **Spec update 23 (2026-12-25):** story placement and story links (3.5b); `README.md` must be updated for every generated or revised assessment (2.1 and 10); Markdown tables aligned.
 - **Spec update 22 (2026-12-25):** added the centred layout and shared button height (3.1a) and the publishing rules (8.3). The assessment list is in `README.md`.
 - **Spec update 21 (2026-12-25):** read aloud uses the browser's built-in voices, read one sentence at a time, with voice, speed and test controls (section 1). The Kokoro voice and its worker are no longer used.

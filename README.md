@@ -2,7 +2,9 @@
 
 Assessments for Saanvi, by subject. Each file is a single HTML page that opens in a browser.
 
-**Published site:** https://saanvidwivedi.github.io/grade3/ (each file below is at that address plus its path, for example `https://saanvidwivedi.github.io/grade3/english/english--chp10-chp12--rev1.html`)
+**Browse by subject:** https://saanvidwivedi.github.io/grade3/ (choose subjects from the dropdown; the newest assessments are listed first).
+
+**Published folder:** https://saanvidwivedi.github.io/grade3/ (each file below is at that address plus its path, for example `https://saanvidwivedi.github.io/grade3/english/english--chp10-chp12--rev1.html`)
 
 The full specification for building assessments (naming, question counts, hints, read-aloud, topics and the checks) is in [ASSESSMENT-GUIDE.md](ASSESSMENT-GUIDE.md).
 
@@ -20,7 +22,7 @@ The full specification for building assessments (naming, question counts, hints,
 
 ## Adding or changing an assessment
 
-Every time an assessment is generated or revised, add its row to the table above. Each revision gets its own row. The rules are in [ASSESSMENT-GUIDE.md](ASSESSMENT-GUIDE.md) (sections 2.1 and 10).
+Every time an assessment is generated or revised, add its row to the table above, and add the same entry to the `ASSESSMENTS` list in `index.html` (the site's subject page). Each revision gets its own row. The rules are in [ASSESSMENT-GUIDE.md](ASSESSMENT-GUIDE.md) (sections 2.1 and 10).
 
 ## Publishing an assessment
 
